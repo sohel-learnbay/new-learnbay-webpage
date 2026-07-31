@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
   { label: "Programs", hasChevron: true },
@@ -8,73 +11,184 @@ const NAV_LINKS = [
 ];
 
 export default function Nav() {
+  const [open, setOpen] = useState(false);
+
+  // Lock body scroll while the drawer is open.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  // Close on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <div className="absolute left-1/2 -translate-x-1/2 top-4 z-50 w-[1280px]">
-      <nav className="h-[70px] rounded-[20px] border border-[#e8edf5] bg-white/75 backdrop-blur-md px-[29px] flex items-center gap-[40px] transition-shadow duration-300 hover:shadow-[0px_8px_30px_rgba(15,23,42,0.08)]">
-        {/* Logo — 146x30 clip window over a 159.664x74.773 source, per design */}
-        <div className="relative h-[30px] w-[146px] shrink-0 overflow-hidden">
-          <Image
-            src="/figma/learnbay-logo.png"
-            alt="Learnbay"
-            width={160}
-            height={75}
-            priority
-            className="absolute h-[74.773px] w-[159.664px] max-w-none left-[-7.48px] top-[-23.73px] object-cover"
-          />
-        </div>
-
-        <div className="flex items-center gap-[6px]">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href="#"
-              className="group relative h-[37px] rounded-[10px] px-[14px] py-[8px] flex items-center gap-[4px] text-[14px] font-medium leading-[21px] text-[#1e293b] whitespace-nowrap hover:bg-slate-100/70 hover:text-[#2563eb] transition-colors"
-            >
-              {link.label}
-              <span className="pointer-events-none absolute left-[14px] right-[14px] bottom-[4px] h-[2px] origin-left scale-x-0 rounded-full bg-[#2563eb] transition-transform duration-300 group-hover:scale-x-100" />
-              {link.hasChevron && (
-                <span className="relative size-[13px] shrink-0">
-                  <span className="absolute left-1/4 right-1/4 top-[37.5%] bottom-[37.5%]">
-                    <Image
-                      src="/figma/chevron-down.svg"
-                      alt=""
-                      width={8}
-                      height={5}
-                      className="absolute inset-[-16.67%_-8.33%] block size-full max-w-none transition-transform duration-300 group-hover:rotate-180"
-                    />
-                  </span>
-                </span>
-              )}
-            </a>
-          ))}
-        </div>
-
-        <div className="ml-auto flex items-center gap-[12px]">
-          <a
-            href="#"
-            className="text-[14px] font-semibold leading-[21px] text-[#0f172a] whitespace-nowrap"
-          >
-            Log in
+    <header className="absolute inset-x-0 top-3 z-50 sm:top-4">
+      <div className="shell">
+        <nav className="relative flex h-16 items-center gap-6 rounded-2xl border border-[#e8edf5] bg-white/80 px-4 backdrop-blur-md transition-shadow duration-300 sm:h-[70px] sm:rounded-[20px] sm:px-6 lg:gap-10 lg:px-[29px] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)]">
+          {/* Logo — 146x30 clip window over a 159.664x74.773 source, per design */}
+          <a href="#" className="relative block h-[26px] w-[126px] shrink-0 overflow-hidden sm:h-[30px] sm:w-[146px]">
+            <Image
+              src="/figma/learnbay-logo.png"
+              alt="Learnbay"
+              width={160}
+              height={75}
+              priority
+              className="absolute left-[-5.12%] top-[-79.1%] h-[249.24%] w-[109.36%] max-w-none object-cover"
+            />
           </a>
-          <a
-            href="#"
-            className="sheen group/cta h-[41px] w-[142px] rounded-[999px] bg-[#2563eb] shadow-[0px_4px_8px_0px_rgba(37,99,235,0.3)] flex items-center justify-center gap-[6px] text-[14px] font-semibold leading-[21px] text-white whitespace-nowrap hover:bg-[#1d4fd7] hover:shadow-[0px_8px_18px_0px_rgba(37,99,235,0.45)] transition-all duration-300"
+
+          {/* Desktop links */}
+          <div className="hidden items-center gap-1.5 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href="#"
+                className="group relative flex h-[37px] items-center gap-1 whitespace-nowrap rounded-[10px] px-3.5 py-2 text-sm font-medium leading-[21px] text-[#1e293b] transition-colors hover:bg-slate-100/70 hover:text-[#2563eb]"
+              >
+                {link.label}
+                <span className="pointer-events-none absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-[#2563eb] transition-transform duration-300 group-hover:scale-x-100" />
+                {link.hasChevron && (
+                  <span className="relative size-[13px] shrink-0">
+                    <span className="absolute left-1/4 right-1/4 top-[37.5%] bottom-[37.5%]">
+                      <Image
+                        src="/figma/chevron-down.svg"
+                        alt=""
+                        width={8}
+                        height={5}
+                        className="absolute inset-[-16.67%_-8.33%] block size-full max-w-none transition-transform duration-300 group-hover:rotate-180"
+                      />
+                    </span>
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
+
+          {/* Desktop actions */}
+          <div className="ml-auto hidden items-center gap-3 lg:flex">
+            <a
+              href="#"
+              className="whitespace-nowrap text-sm font-semibold leading-[21px] text-[#0f172a] transition-colors hover:text-[#2563eb]"
+            >
+              Log in
+            </a>
+            <a
+              href="#"
+              className="sheen group/cta flex h-[41px] w-[142px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#2563eb] text-sm font-semibold leading-[21px] text-white shadow-[0_4px_8px_rgba(37,99,235,0.3)] transition-all duration-300 hover:bg-[#1d4fd7] hover:shadow-[0_8px_18px_rgba(37,99,235,0.45)]"
+            >
+              Get Started
+              <span className="relative size-[13px] shrink-0 transition-transform duration-300 group-hover/cta:translate-x-1">
+                <span className="absolute inset-[20.82%]">
+                  <Image
+                    src="/figma/arrow-right-white.svg"
+                    alt=""
+                    width={9}
+                    height={9}
+                    className="absolute inset-[-7.14%] block size-full max-w-none"
+                  />
+                </span>
+              </span>
+            </a>
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="ml-auto flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#e8edf5] bg-white text-[#0f172a] lg:hidden"
           >
-            Get Started
-            <span className="relative size-[13px] shrink-0 transition-transform duration-300 group-hover/cta:translate-x-1">
-              <span className="absolute inset-[20.82%_20.81%_20.84%_20.85%]">
+            <span className="relative block h-3.5 w-5">
+              <span
+                className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ${
+                  open ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-1.5 h-0.5 w-full rounded-full bg-current transition-opacity duration-200 ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ${
+                  open ? "top-1.5 -rotate-45" : "top-3"
+                }`}
+              />
+            </span>
+          </button>
+        </nav>
+
+        {/* Mobile drawer */}
+        <div
+          id="mobile-nav"
+          aria-hidden={!open}
+          className={`overflow-hidden rounded-2xl transition-[max-height,opacity,margin,visibility] duration-300 ease-out lg:hidden ${
+            open
+              ? "visible mt-2 max-h-[520px] opacity-100"
+              : "invisible mt-0 max-h-0 opacity-0"
+          }`}
+        >
+          <div className="rounded-2xl border border-[#e8edf5] bg-white/95 p-3 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.25)] backdrop-blur-md">
+            <ul className="flex flex-col">
+              {NAV_LINKS.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href="#"
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium text-[#1e293b] transition-colors hover:bg-slate-100"
+                  >
+                    {link.label}
+                    {link.hasChevron && (
+                      <Image
+                        src="/figma/chevron-down.svg"
+                        alt=""
+                        width={10}
+                        height={6}
+                        className="opacity-60"
+                      />
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-2 flex flex-col gap-2 border-t border-[#e8edf5] pt-3">
+              <a
+                href="#"
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-3 text-[15px] font-semibold text-[#0f172a] transition-colors hover:bg-slate-100"
+              >
+                Log in
+              </a>
+              <a
+                href="#"
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#2563eb] text-[15px] font-semibold text-white shadow-[0_4px_8px_rgba(37,99,235,0.3)]"
+              >
+                Get Started
                 <Image
                   src="/figma/arrow-right-white.svg"
                   alt=""
-                  width={9}
-                  height={9}
-                  className="absolute inset-[-7.14%] block size-full max-w-none"
+                  width={10}
+                  height={10}
+                  className="size-2.5"
                 />
-              </span>
-            </span>
-          </a>
+              </a>
+            </div>
+          </div>
         </div>
-      </nav>
-    </div>
+      </div>
+    </header>
   );
 }

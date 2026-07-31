@@ -9,7 +9,6 @@ const STEPS = [
     color: "#2563eb",
     tint: "rgba(37, 99, 235, 0.094)",
     shadow: "rgba(37,99,235,0.13)",
-    left: 0,
   },
   {
     step: "STEP 02",
@@ -19,7 +18,6 @@ const STEPS = [
     color: "#7c3aed",
     tint: "rgba(124, 58, 237, 0.094)",
     shadow: "rgba(124,58,237,0.13)",
-    left: 200.66,
   },
   {
     step: "STEP 03",
@@ -29,7 +27,6 @@ const STEPS = [
     color: "#06b6d4",
     tint: "rgba(6, 182, 212, 0.094)",
     shadow: "rgba(6,182,212,0.13)",
-    left: 401.33,
   },
   {
     step: "STEP 04",
@@ -39,7 +36,6 @@ const STEPS = [
     color: "#f59e0b",
     tint: "rgba(245, 158, 11, 0.094)",
     shadow: "rgba(245,158,11,0.13)",
-    left: 602,
   },
   {
     step: "STEP 05",
@@ -49,7 +45,6 @@ const STEPS = [
     color: "#10b981",
     tint: "rgba(16, 185, 129, 0.094)",
     shadow: "rgba(16,185,129,0.13)",
-    left: 802.66,
   },
   {
     step: "STEP 06",
@@ -59,17 +54,7 @@ const STEPS = [
     color: "#f97316",
     tint: "rgba(249, 115, 22, 0.094)",
     shadow: "rgba(249,115,22,0.13)",
-    left: 1003.33,
   },
-];
-
-/** Gradient connectors between consecutive step medallions. */
-const CONNECTORS = [
-  { left: 129, from: "#2563eb", to: "#7c3aed" },
-  { left: 330, from: "#7c3aed", to: "#06b6d4" },
-  { left: 531, from: "#06b6d4", to: "#f59e0b" },
-  { left: 732, from: "#f59e0b", to: "#10b981" },
-  { left: 933, from: "#10b981", to: "#f97316" },
 ];
 
 const SUMMARY = [
@@ -81,108 +66,79 @@ const SUMMARY = [
 
 export default function PlacementSection() {
   return (
-    <section className="w-[1440px] shrink-0 bg-white py-[120px] flex flex-col items-center">
-      <div className="w-[1280px] max-w-[1280px] px-[48px] flex flex-col items-start">
+    <section className="section-y w-full bg-white">
+      <div className="shell">
         {/* Heading */}
-        <div className="w-[1184px]">
-          <div className="relative h-[25.25px]">
-            <p className="absolute left-[507.88px] top-[8.75px] font-mono font-bold text-[11px] leading-[16.5px] tracking-[1.65px] uppercase text-[#ff8a3d] text-center whitespace-nowrap">
-              Placement Journey
-            </p>
-          </div>
-          <div className="h-[102px] pt-[24px] flex flex-col items-center">
-            <h2 className="font-display font-extrabold text-[52px] leading-[78px] tracking-[-2.08px] text-[#0f172a] text-center whitespace-nowrap">
-              From enrolled to employed
-            </h2>
-          </div>
-          <div className="h-[74px] pt-[20px] flex flex-col items-center">
-            <p className="w-[520px] text-[18px] leading-[27px] text-[#64748b] text-center">
-              A structured 6-step journey that starts on day one of your program.
-            </p>
-          </div>
+        <div className="reveal mx-auto max-w-[640px] text-center">
+          <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.15em] text-[#ff8a3d]">
+            Placement Journey
+          </p>
+          <h2 className="mt-5 font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a]">
+            From enrolled to employed
+          </h2>
+          <p className="mt-5 text-lead text-[#64748b]">
+            A structured 6-step journey that starts on day one of your program.
+          </p>
         </div>
 
         {/* Journey timeline */}
-        <div className="w-[1184px] pt-[72px]">
-          <div className="relative h-[211.5px] w-[1184px]">
-            {CONNECTORS.map((c) => (
-              <div
-                key={c.left}
-                className="absolute top-[39.87px] h-[2px] w-[123px] rounded-[2px]"
-                style={{
-                  left: c.left,
-                  backgroundImage: `linear-gradient(to right, ${c.from} 14.904%, ${c.to} 96.154%)`,
-                }}
-              />
-            ))}
+        <div className="relative mt-14 lg:mt-[72px]">
+          {/* Connector rail — spans medallion centre to medallion centre */}
+          <div
+            className="absolute left-[8.333%] right-[8.333%] top-10 hidden h-0.5 rounded-full lg:block"
+            aria-hidden
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #2563eb 0%, #7c3aed 20%, #06b6d4 40%, #f59e0b 60%, #10b981 80%, #f97316 100%)",
+            }}
+          />
+
+          <div className="relative grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
             {STEPS.map((s) => (
-              <div
-                key={s.step}
-                className="group absolute top-0 flex flex-col items-center"
-                style={{ left: s.left }}
-              >
-                <div className="h-[100px] w-[80px] pb-[20px]">
+              <div key={s.step} className="group flex min-w-0 flex-col items-center text-center">
+                <div
+                  className="relative size-20 shrink-0 rounded-3xl transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105"
+                  style={{
+                    backgroundImage: `linear-gradient(135deg, ${s.tint} 0%, #ffffff 100%)`,
+                  }}
+                >
                   <div
-                    className="relative size-[80px] rounded-[24px] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105"
-                    style={{
-                      backgroundImage: `linear-gradient(135deg, ${s.tint} 0%, rgb(255, 255, 255) 100%)`,
-                    }}
-                  >
-                    <div
-                      className="absolute inset-0 rounded-[24px] border-2"
-                      style={{
-                        borderColor: s.color,
-                        boxShadow: `0px 8px 24px 0px ${s.shadow}`,
-                      }}
-                    />
-                    <Image
-                      src={s.icon}
-                      alt=""
-                      width={26}
-                      height={26}
-                      className="absolute left-[27px] top-[27px] size-[26px]"
-                    />
-                  </div>
+                    className="absolute inset-0 rounded-3xl border-2"
+                    style={{ borderColor: s.color, boxShadow: `0 8px 24px ${s.shadow}` }}
+                  />
+                  <Image
+                    src={s.icon}
+                    alt=""
+                    width={26}
+                    height={26}
+                    className="absolute left-1/2 top-1/2 size-[26px] -translate-x-1/2 -translate-y-1/2"
+                  />
                 </div>
-                <div className="h-[21px] pb-[6px]">
-                  <p className="font-mono text-[10px] leading-[15px] tracking-[1px] text-[#64748b] text-center whitespace-nowrap">
-                    {s.step}
-                  </p>
-                </div>
-                <div className="h-[30.5px] pb-[8px]">
-                  <p className="font-display font-extrabold text-[15px] leading-[22.5px] tracking-[-0.15px] text-[#0f172a] text-center whitespace-nowrap">
-                    {s.title}
-                  </p>
-                </div>
-                <p className="w-[181px] text-[12.5px] leading-[20px] text-[#64748b] text-center">
-                  {s.body}
+                <p className="mt-5 font-mono text-[10px] leading-4 tracking-[0.1em] text-[#64748b]">
+                  {s.step}
                 </p>
+                <p className="mt-1.5 font-display text-[15px] font-extrabold leading-6 tracking-[-0.15px] text-[#0f172a]">
+                  {s.title}
+                </p>
+                <p className="mt-2 max-w-[28ch] text-[12.5px] leading-5 text-[#64748b]">{s.body}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Summary strip */}
-        <div className="reveal w-[1184px] pt-[64px]">
-          <div className="relative h-[163.5px] w-[1184px] rounded-[24px] bg-[#f8fafc] border border-[#e8edf5]">
-            {SUMMARY.map((item, i) => (
-              <div
-                key={item.label}
-                className="absolute top-[33px] h-[97.5px] w-[264.5px] py-[10px] flex flex-col items-center"
-                style={{ left: [33, 317.5, 602, 886.5][i] }}
+        <div className="reveal mt-14 grid grid-cols-2 gap-x-6 gap-y-8 rounded-3xl border border-[#e8edf5] bg-[#f8fafc] px-6 py-8 lg:mt-16 lg:grid-cols-4 lg:px-8">
+          {SUMMARY.map((item) => (
+            <div key={item.label} className="text-center">
+              <p
+                className="font-display text-[clamp(1.5rem,1rem+1.6vw,2.25rem)] font-extrabold leading-tight tracking-[-0.03em]"
+                style={{ color: item.color }}
               >
-                <p
-                  className="h-[54px] font-display font-extrabold text-[36px] leading-[54px] tracking-[-1.08px] text-center whitespace-nowrap"
-                  style={{ color: item.color }}
-                >
-                  {item.value}
-                </p>
-                <p className="pt-[4px] text-[13px] leading-[19.5px] text-[#64748b] text-center whitespace-nowrap">
-                  {item.label}
-                </p>
-              </div>
-            ))}
-          </div>
+                {item.value}
+              </p>
+              <p className="mt-1 text-[13px] leading-5 text-[#64748b]">{item.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

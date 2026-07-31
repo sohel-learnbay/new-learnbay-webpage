@@ -1,25 +1,30 @@
 export default function AiReadyStrip() {
   return (
-    <section className="w-[1440px] shrink-0 bg-white pb-[60px] flex flex-col items-center">
-      <div
-        className="reveal relative h-[109.53px] w-[1144px] rounded-[18px] overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(700px 300px at 1029.6px -43.812px, rgb(22,56,106) 0%, rgb(17,44,82) 35%, rgb(11,31,58) 70%)",
-        }}
-      >
-        <p className="absolute left-[36px] top-[calc(50%-11.65px)] -translate-y-1/2 font-space-mono font-bold text-[11.5px] leading-[18.4px] tracking-[2.3px] uppercase text-[#7fd8ff]">
-          2 minutes · free
-        </p>
-        <p className="absolute left-[36px] top-[calc(50%+15.93px)] -translate-y-1/2 font-grotesk font-bold text-[22.8px] leading-[24.84px] tracking-[-0.46px] text-white">
-          How AI-Ready Is Your Profile?
-        </p>
-        <a
-          href="#"
-          className="sheen absolute left-[914.19px] top-1/2 -translate-y-1/2 h-[52px] w-[193.81px] rounded-[9px] bg-[#1e5fd6] drop-shadow-[0px_8px_11px_rgba(30,95,214,0.26)] flex items-center justify-center font-semibold text-[15px] leading-[24px] text-white text-center transition-all duration-300 hover:bg-[#2a6ce6] hover:-translate-y-[calc(50%+2px)]"
+    <section className="w-full bg-white pb-12 lg:pb-16">
+      <div className="shell">
+        <div
+          className="reveal flex flex-col gap-6 overflow-hidden rounded-[18px] px-6 py-7 sm:px-9 md:flex-row md:items-center md:justify-between md:py-6"
+          style={{
+            backgroundImage:
+              "radial-gradient(120% 260% at 90% -40%, #16386a 0%, #112c52 35%, #0b1f3a 70%)",
+          }}
         >
-          Unlock My Score →
-        </a>
+          <div className="min-w-0">
+            <p className="font-space-mono text-[11.5px] font-bold uppercase leading-[18.4px] tracking-[0.2em] text-[#7fd8ff]">
+              2 minutes · free
+            </p>
+            <p className="mt-1.5 font-grotesk text-[clamp(1.25rem,1rem+0.9vw,1.425rem)] font-bold leading-tight tracking-[-0.02em] text-white">
+              How AI-Ready Is Your Profile?
+            </p>
+          </div>
+
+          <a
+            href="#"
+            className="sheen flex h-13 shrink-0 items-center justify-center rounded-[9px] bg-[#1e5fd6] px-6 py-4 text-center text-[15px] font-semibold leading-6 text-white drop-shadow-[0_8px_11px_rgba(30,95,214,0.26)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2a6ce6]"
+          >
+            Unlock My Score →
+          </a>
+        </div>
       </div>
     </section>
   );

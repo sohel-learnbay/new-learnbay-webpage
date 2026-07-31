@@ -16,15 +16,7 @@ const SOCIALS = [
 const SEO_GROUPS: { title: string; body: React.ReactNode }[] = [
   {
     title: "Flagship Programs",
-    body: (
-      <>
-        GenAI &amp; Agentic AI Master Program, Advanced Data Science and GenAI
-        Master Certification Program, AI Powered Cloud and DevOps Engineering
-        Masters Certification Program,
-        <br />
-        SDE Master Program Generative AI and Agentic AI
-      </>
-    ),
+    body: "GenAI & Agentic AI Master Program, Advanced Data Science and GenAI Master Certification Program, AI Powered Cloud and DevOps Engineering Masters Certification Program, SDE Master Program Generative AI and Agentic AI",
   },
   { title: "All Courses", body: COURSE_CATALOGUE.join(", ") },
   {
@@ -34,26 +26,17 @@ const SEO_GROUPS: { title: string; body: React.ReactNode }[] = [
         <span className="font-bold">
           Domain Specializations For Tech Professionals (With Python Coding):{" "}
         </span>
-        Generative AI and Agentic AI Program
-        <br />
-        For Managers and Leaders, For Cloud and DevOps Professionals, For QA and
-        Test Engineers, For Software Developers, For BFSI Professionals, For
-        Healthcare &amp; Pharma Professionals,
-        <br />
-        For HR Professionals, For Retail &amp; ecommerce Professionals, For
-        Manufacturing &amp; supply chain Professionals
+        Generative AI and Agentic AI Program — For Managers and Leaders, For Cloud and DevOps
+        Professionals, For QA and Test Engineers, For Software Developers, For BFSI Professionals,
+        For Healthcare &amp; Pharma Professionals, For HR Professionals, For Retail &amp; ecommerce
+        Professionals, For Manufacturing &amp; supply chain Professionals
         <br />
         <span className="font-bold">
-          Domain Specialization For Non Tech professionals (With No-Code /
-          Low-Code):{" "}
+          Domain Specialization For Non Tech professionals (With No-Code / Low-Code):{" "}
         </span>
-        Applied AI Practitioner Program
-        <br />
-        For Sales &amp; Marketing Professionals, For BFSI Professionals, For
-        Healthcare &amp; Life Sciences Professionals, For Manufacturing &amp;
-        Supply Chain Professionals,
-        <br />
-        For Product Management Professionals, For Process Management
+        Applied AI Practitioner Program — For Sales &amp; Marketing Professionals, For BFSI
+        Professionals, For Healthcare &amp; Life Sciences Professionals, For Manufacturing &amp;
+        Supply Chain Professionals, For Product Management Professionals, For Process Management
         Professionals, For Telecom Professionals
       </>
     ),
@@ -66,11 +49,9 @@ const SEO_GROUPS: { title: string; body: React.ReactNode }[] = [
     title: "Cloud Computing and DevOps Courses",
     body: (
       <>
-        AI Powered Cloud and DevOps Engineering Program
-        <br />
-        <span className="font-bold">Domain Specialization:</span> For Network
-        Professionals, For System Admins, For IT Support, For Database Admins,
-        For QA &amp; Test Engineers
+        AI Powered Cloud and DevOps Engineering Program —{" "}
+        <span className="font-bold">Domain Specialization:</span> For Network Professionals, For
+        System Admins, For IT Support, For Database Admins, For QA &amp; Test Engineers
       </>
     ),
   },
@@ -78,166 +59,133 @@ const SEO_GROUPS: { title: string; body: React.ReactNode }[] = [
     title: "Analytics Courses",
     body: "Data Analytics and Business Analytics with Generative AI, Applied AI Practitioner Program",
   },
-  {
-    title: "Resources",
-    body: "Python, AWS, Cloud Computing, DevOps, MLOps, LLMOps",
-  },
+  { title: "Resources", body: "Python, AWS, Cloud Computing, DevOps, MLOps, LLMOps" },
   { title: "Projects", body: "AI Agents" },
   { title: "Career Advices", body: "Roadmaps" },
   { title: "Reports", body: "Job Reports" },
 ];
+
+const LEGAL_LINKS = ["Terms & Conditions", "Refund/Cancellation policy", "Privacy Policy"];
 
 export default function Footer() {
   const [officeIndex, setOfficeIndex] = useState(0);
   const office = OFFICES[officeIndex];
 
   return (
-    <footer className="w-[1440px] shrink-0 bg-[#0f172a] pt-[80px] flex flex-col items-start">
-      {/* CTA banner */}
-      <div className="h-[312.5px] w-[1440px] flex flex-col items-center">
-        <div className="w-[1280px] max-w-[1280px] px-[48px] pb-[72px]">
-          <div
-            className="reveal relative h-[240.5px] w-[1184px] rounded-[28px] drop-shadow-[0px_24px_30px_rgba(37,99,235,0.3)] overflow-hidden"
-            style={{
-              backgroundImage:
-                "linear-gradient(177.64deg, rgb(37, 99, 235) 6.727%, rgb(124, 58, 237) 93.273%)",
-            }}
-          >
-            <div className="absolute left-[56px] top-[48px] w-[526.922px] flex flex-col items-start">
-              <p className="h-[16.5px] font-mono text-[11px] leading-[16.5px] tracking-[1.32px] uppercase text-white/65 whitespace-nowrap">
-                Start your AI career
-              </p>
-              <div className="h-[70px] pt-[10px]">
-                <p className="font-display font-extrabold text-[40px] leading-[60px] tracking-[-1.2px] text-white whitespace-nowrap">
-                  Ready to become AI-ready?
-                </p>
-              </div>
-              <div className="h-[58px] w-[440px] pt-[10px]">
-                <p className="w-[440px] text-[16px] leading-[24px] text-white/75">
-                  Talk to an expert and find the right program for your
-                  background, goals, and timeline.
-                </p>
-              </div>
-            </div>
-            <a
-              href="#"
-              className="sheen group absolute left-[872.29px] top-[93px] h-[54.5px] w-[255.711px] rounded-[999px] bg-white drop-shadow-[0px_8px_12px_rgba(0,0,0,0.2)] flex items-center justify-center gap-[10px] transition-transform duration-300 hover:-translate-y-1"
-            >
-              <span className="font-display font-extrabold text-[15px] leading-[22.5px] text-[#2563eb] text-center whitespace-nowrap">
-                Book Free Counselling
-              </span>
-              <Image
-                src="/figma/arrow-right-blue.svg"
-                alt=""
-                width={14}
-                height={14}
-                className="size-[14px] shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </a>
+    <footer className="w-full bg-[#0f172a] pt-16 lg:pt-20">
+      <div className="shell">
+        {/* CTA banner */}
+        <div
+          className="reveal flex flex-col gap-8 overflow-hidden rounded-[28px] p-8 drop-shadow-[0_24px_30px_rgba(37,99,235,0.3)] sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-14"
+          style={{
+            backgroundImage: "linear-gradient(177.64deg, #2563eb 6.7%, #7c3aed 93.3%)",
+          }}
+        >
+          <div className="min-w-0 max-w-[540px]">
+            <p className="font-mono text-eyebrow uppercase leading-4 tracking-[0.12em] text-white/65">
+              Start your AI career
+            </p>
+            <p className="mt-2.5 font-display text-[clamp(1.75rem,1.2rem+2.2vw,2.5rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-white">
+              Ready to become AI-ready?
+            </p>
+            <p className="mt-3 max-w-[440px] text-base leading-6 text-white/75">
+              Talk to an expert and find the right program for your background, goals, and timeline.
+            </p>
           </div>
+          <a
+            href="#"
+            className="sheen group flex h-[54px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-8 drop-shadow-[0_8px_12px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:-translate-y-1"
+          >
+            <span className="whitespace-nowrap font-display text-[15px] font-extrabold text-[#2563eb]">
+              Book Free Counselling
+            </span>
+            <Image
+              src="/figma/arrow-right-blue.svg"
+              alt=""
+              width={14}
+              height={14}
+              className="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </a>
         </div>
-      </div>
 
-      {/* Link columns */}
-      <div className="h-[296px] w-[1440px] flex flex-col items-center">
-        <div className="relative h-[296px] w-[1280px]">
-          <div className="absolute left-[48px] top-[0.5px] w-[288px] flex flex-col gap-[8px] items-start">
-            <div className="relative h-[37px] w-[180px] overflow-hidden">
+        {/* Link columns */}
+        <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,288px)_repeat(4,minmax(0,1fr))] lg:gap-8">
+          <div className="flex flex-col items-start gap-4">
+            <span className="relative block h-[34px] w-[166px] overflow-hidden">
               <Image
                 src="/figma/footer-logo.png"
                 alt="Learnbay"
                 width={190}
                 height={95}
-                className="absolute left-[-9.02px] top-[-31.05px] h-[94.93px] w-[189.461px] max-w-none object-cover"
+                className="absolute left-[-5.01%] top-[-83.92%] h-[256.57%] w-[105.26%] max-w-none object-cover"
               />
-            </div>
+            </span>
 
-            <div className="w-[258px] flex flex-col gap-[15px] items-start">
-              <a
-                href="tel:+917795687988"
-                className="group flex items-end gap-[10px]"
-              >
-                <Image src="/figma/icon-phone.svg" alt="" width={24} height={24} className="size-[24px]" />
-                <span className="text-[13.5px] leading-[22.95px] text-white whitespace-nowrap transition-colors group-hover:text-[#7fd8ff]">
+            <div className="flex flex-col gap-3.5">
+              <a href="tel:+917795687988" className="group flex items-center gap-2.5">
+                <Image src="/figma/icon-phone.svg" alt="" width={24} height={24} className="size-6" />
+                <span className="text-[13.5px] leading-6 text-white transition-colors group-hover:text-[#7fd8ff]">
                   +917795687988
                 </span>
               </a>
-              <a
-                href="mailto:contacts@learnbay.co"
-                className="group flex items-end gap-[10px]"
-              >
-                <Image src="/figma/icon-envelope.svg" alt="" width={24} height={24} className="size-[24px]" />
-                <span className="text-[13.5px] leading-[22.95px] text-white whitespace-nowrap transition-colors group-hover:text-[#7fd8ff]">
+              <a href="mailto:contacts@learnbay.co" className="group flex items-center gap-2.5">
+                <Image src="/figma/icon-envelope.svg" alt="" width={24} height={24} className="size-6" />
+                <span className="break-all text-[13.5px] leading-6 text-white transition-colors group-hover:text-[#7fd8ff]">
                   contacts@learnbay.co
                 </span>
               </a>
-              <div className="relative h-[69px] w-full">
-                <Image
-                  src="/figma/icon-mappin.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="absolute left-0 top-0 size-[24px]"
-                />
-                <p className="absolute left-[34px] top-0 text-[13.5px] leading-[22.95px] text-white whitespace-nowrap">
-                  #1090, 1st Floor, 18th Cross Road,
-                  <br />
-                  Sector 3, HSR Layout, Bengaluru
-                  <br />
-                  560102
+              <div className="flex items-start gap-2.5">
+                <Image src="/figma/icon-mappin.svg" alt="" width={24} height={24} className="size-6 shrink-0" />
+                <p className="text-[13.5px] leading-6 text-white">
+                  #1090, 1st Floor, 18th Cross Road, Sector 3, HSR Layout, Bengaluru 560102
                 </p>
               </div>
             </div>
 
-            <p className="h-[92px] w-[288px] text-[13.5px] leading-[22.95px] text-white/40">
-              Enroll in Learnbay&apos;s AI-tech courses to gain high-demand skills
-              like Gen AI, Agentic AI, Data Science, Cloud &amp; DevOps, SDE, and
-              Data Analytics, with live classes and career support.
+            <p className="text-[13.5px] leading-6 text-white/40">
+              Enroll in Learnbay&apos;s AI-tech courses to gain high-demand skills like Gen AI,
+              Agentic AI, Data Science, Cloud &amp; DevOps, SDE, and Data Analytics, with live
+              classes and career support.
             </p>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
-            <div
-              key={col.title}
-              className="absolute top-0 w-[200px] flex flex-col items-start"
-              style={{ left: col.left }}
-            >
-              <p className="h-[19.5px] font-display font-bold text-[13px] leading-[19.5px] text-white whitespace-nowrap">
-                {col.title}
-              </p>
-              {col.links.map((link, i) => (
-                <a
-                  key={link}
-                  href="#"
-                  className={`w-[200px] text-[13px] leading-[19.5px] text-white/45 transition-colors duration-200 hover:text-white ${
-                    i === 0 ? "pt-[21px] pb-[5px]" : "py-[5px]"
-                  }`}
-                >
-                  {link}
-                </a>
-              ))}
+            <div key={col.title} className="flex flex-col items-start">
+              <p className="font-display text-[13px] font-bold leading-5 text-white">{col.title}</p>
+              <div className="mt-4 flex flex-col gap-2.5">
+                {col.links.map((link) => (
+                  <a
+                    key={link}
+                    href="#"
+                    className="text-[13px] leading-5 text-white/45 transition-colors duration-200 hover:text-white"
+                  >
+                    {link}
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
+        </div>
 
+        <div className="mt-10 flex justify-start lg:justify-end">
           <Image
             src="/figma/footer-app-qr.png"
             alt="Download our app on Google Play"
             width={229}
             height={73}
-            className="absolute left-[1051px] top-[214px] h-[73px] w-[229px] object-cover transition-transform duration-300 hover:scale-105"
+            className="h-[73px] w-[229px] object-cover transition-transform duration-300 hover:scale-105"
           />
         </div>
-      </div>
 
-      {/* Project Innovation Labs — pick a city to see its address */}
-      <div className="w-[1440px] flex flex-col items-center">
-        <div className="relative w-[1280px] max-w-[1280px] border-t border-white/[0.08] pt-[20px] pb-[24px]">
-          <div className="px-[48px] flex items-start justify-between gap-[24px]">
-            <div className="flex-1 min-w-px">
+        {/* Project Innovation Labs — pick a city to see its address */}
+        <div className="mt-10 border-t border-white/[0.08] pt-6">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0 flex-1">
               <div
                 role="tablist"
                 aria-label="Project Innovation Lab locations"
-                className="flex items-center gap-[8px] flex-wrap"
+                className="flex flex-wrap items-center gap-2"
               >
                 {OFFICES.map((item, i) => {
                   const active = i === officeIndex;
@@ -248,10 +196,10 @@ export default function Footer() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setOfficeIndex(i)}
-                      className={`flex items-center gap-[6px] rounded-[999px] px-[12px] py-[5px] cursor-pointer transition-all duration-250 ${
+                      className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 transition-all duration-250 ${
                         active
                           ? "bg-white/[0.12] text-white"
-                          : "text-white/60 hover:text-white hover:bg-white/[0.06]"
+                          : "text-white/60 hover:bg-white/[0.06] hover:text-white"
                       }`}
                     >
                       <Image
@@ -261,30 +209,25 @@ export default function Footer() {
                         height={11}
                         className="size-[11px]"
                       />
-                      <span className="text-[12px] leading-[18px] whitespace-nowrap">
-                        {item.city}
-                      </span>
+                      <span className="whitespace-nowrap text-xs leading-[18px]">{item.city}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <p className="mt-[14px] text-[12px] leading-[18px] text-white">
-                Project Innovation Lab — innovate with AI at our Project
-                Innovation Labs across India.
+              <p className="mt-4 text-xs leading-[18px] text-white">
+                Project Innovation Lab — innovate with AI at our Project Innovation Labs across
+                India.
               </p>
               <p
                 key={office.city}
-                className="mt-[4px] max-w-[760px] text-[12px] leading-[18px] text-white/45 animate-[reveal-up_0.3s_ease-out_both]"
+                className="mt-1 max-w-[760px] animate-[reveal-up_0.3s_ease-out_both] text-xs leading-[18px] text-white/45"
               >
-                <span className="font-semibold text-white/70">
-                  {office.city}:
-                </span>{" "}
-                {office.address}
+                <span className="font-semibold text-white/70">{office.city}:</span> {office.address}
               </p>
             </div>
 
-            <div className="flex items-center gap-[10px] shrink-0 pt-[4px]">
+            <div className="flex shrink-0 items-center gap-2.5">
               {SOCIALS.map((social) => (
                 <a
                   key={social.alt}
@@ -304,44 +247,29 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Legal */}
-      <div className="h-[59px] w-[1440px] flex flex-col items-center">
-        <div className="relative h-[59px] w-[1280px] max-w-[1280px] border-t border-white/[0.08]">
-          <p className="absolute left-[48px] top-[21px] text-[12px] leading-[18px] text-white/30 whitespace-nowrap">
-            © 2015-2026 Learnbay by Learnvista Pvt Ltd. All rights reserved. ·
-            NASSCOM Member
+        {/* Legal */}
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/[0.08] py-6 sm:flex-row sm:items-start sm:justify-between">
+          <p className="text-xs leading-[18px] text-white/30">
+            © 2015-2026 Learnbay by Learnvista Pvt Ltd. All rights reserved. · NASSCOM Member
           </p>
-          <div className="absolute left-[1109px] top-0 w-[171px] text-[12px] leading-[18px] text-[#7b808a]">
-            {["Terms & Conditions", "Refund/Cancellation policy", "Privacy Policy"].map(
-              (item) => (
-                <a
-                  key={item}
-                  href="#"
-                  className="block transition-colors hover:text-white"
-                >
-                  {item}
-                </a>
-              ),
-            )}
+          <div className="flex flex-col gap-1 text-xs leading-[18px] text-[#7b808a] sm:text-right">
+            {LEGAL_LINKS.map((item) => (
+              <a key={item} href="#" className="transition-colors hover:text-white">
+                {item}
+              </a>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* SEO directory */}
-      <div className="min-h-[376px] w-[1440px] pb-[24px] flex flex-col items-center">
-        <div className="w-[1176px] flex flex-col items-start">
+        {/* SEO directory */}
+        <div className="flex flex-col gap-4 border-t border-white/[0.08] py-8">
           {SEO_GROUPS.map((group) => (
-            <div key={group.title} className="flex flex-col items-start">
-              <p className="h-[19.5px] w-[192px] font-display font-bold text-[13px] leading-[19.5px] text-white whitespace-nowrap">
+            <div key={group.title}>
+              <p className="font-display text-[13px] font-bold leading-5 text-white">
                 {group.title}
               </p>
-              <div className="w-[1156px]">
-                <p className="w-full text-[13px] leading-[19.5px] text-white/45">
-                  {group.body}
-                </p>
-              </div>
+              <p className="text-[13px] leading-5 text-white/45">{group.body}</p>
             </div>
           ))}
         </div>

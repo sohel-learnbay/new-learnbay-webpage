@@ -1,5 +1,4 @@
 import Nav from "@/components/Nav";
-import ScaleToFit from "@/components/ScaleToFit";
 import Hero from "@/components/sections/Hero";
 import TrustSection from "@/components/sections/TrustSection";
 import PersonaSection from "@/components/sections/PersonaSection";
@@ -16,25 +15,23 @@ import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="w-full bg-white">
-      <ScaleToFit>
-        <div className="relative w-[1440px] flex flex-col items-start">
-          <Nav />
-          <Hero />
-          <TrustSection />
-          <PersonaSection />
-          <ProgramsSection />
-          <WhyLearnbaySection />
-          <CoLabSection />
-          <PlacementSection />
-          <AiReadyStrip />
-          <AlumniSection />
-          <CredentialsSection />
-          <BlogSection />
-          <FaqSection />
-          <Footer />
-        </div>
-      </ScaleToFit>
-    </main>
+    <div className="relative w-full">
+      <Nav />
+      <main>
+        <Hero />
+        <TrustSection />
+        <PersonaSection />
+        <ProgramsSection />
+        <WhyLearnbaySection />
+        <CoLabSection />
+        <PlacementSection />
+        <AiReadyStrip />
+        <AlumniSection />
+        <CredentialsSection />
+        <BlogSection />
+        <FaqSection />
+      </main>
+      <Footer />
+    </div>
   );
 }

@@ -1,15 +1,90 @@
 import Image from "next/image";
 
-const VIDEO_STORIES = [
+/** Explicit lg placement so the two tall video cards land in columns 2 and 4. */
+type Placed = { place: string };
+
+type OutcomeCard = Placed & {
+  kind: "outcome";
+  hike: string;
+  name: string;
+  role: string;
+  before: string;
+  now: string;
+  cta: string;
+  tone: "white" | "tint";
+};
+
+type QuoteCard = Placed & {
+  kind: "quote";
+  quote: string;
+  name: string;
+  role: string;
+  tone: "white" | "tint";
+};
+
+type VideoCard = Placed & {
+  kind: "video";
+  src: string;
+  name: string;
+  role: string;
+  /** The Figma fill is a square crop offset inside the tall card. */
+  contain: boolean;
+};
+
+type Card = OutcomeCard | QuoteCard | VideoCard;
+
+const CARDS: Card[] = [
   {
-    left: 318.5,
+    kind: "outcome",
+    place: "lg:col-start-1 lg:row-start-1",
+    hike: "214",
+    name: "Amish Baskaran",
+    role: "Computer Scientist · Adobe",
+    before: "Backend Engineer",
+    now: "Data Analyst, Intervue",
+    cta: "3 offers · Explore →",
+    tone: "white",
+  },
+  {
+    kind: "quote",
+    place: "lg:col-start-1 lg:row-start-2",
+    quote:
+      "A remarkable combination of practical projects and real-world artificial intelligence work — it prepared me to make contributions from the very first day.",
+    name: "Amish Baskaran",
+    role: "Data Analyst · Intervue",
+    tone: "tint",
+  },
+  {
+    kind: "video",
+    place: "lg:col-start-2 lg:row-start-1 lg:row-span-2",
     src: "/figma/alumni-video-1.png",
     name: "Amish Baskaran",
     role: "Data Analyst",
     contain: false,
   },
   {
-    left: 899.5,
+    kind: "quote",
+    place: "lg:col-start-3 lg:row-start-1",
+    quote:
+      "The domain projects made a significant impact. I approached interviews with a portfolio that genuinely aligned with the requirements of the position.",
+    name: "Gagan Goavi",
+    role: "Associate Consultant · Amazon",
+    tone: "tint",
+  },
+  {
+    kind: "outcome",
+    place: "lg:col-start-3 lg:row-start-2",
+    hike: "142",
+    name: "Gagan Goavi",
+    role: "Data Engineer · Amazon",
+    before: "Analyst",
+    now: "Associate Consultant, Amazon",
+    cta: "View offer letter →",
+    tone: "white",
+  },
+  {
+    kind: "video",
+    place: "lg:col-start-4 lg:row-start-1 lg:row-span-2",
     src: "/figma/alumni-video-2.png",
     name: "Gagan Goavi",
     role: "Associate Consultant",
@@ -17,165 +92,91 @@ const VIDEO_STORIES = [
   },
 ];
 
-function VideoStory({ story }: { story: (typeof VIDEO_STORIES)[number] }) {
+function VideoStory({ card }: { card: VideoCard }) {
   return (
     <div
-      className="lift group absolute top-[86.31px] h-[570.555px] w-[272.5px] rounded-[18px] overflow-hidden cursor-pointer"
+      className={`lift group relative min-h-[380px] min-w-0 cursor-pointer overflow-hidden rounded-[18px] sm:min-h-[440px] lg:min-h-0 ${card.place}`}
       style={{
-        left: story.left,
-        backgroundImage:
-          "linear-gradient(142.69deg, rgb(27, 48, 82) 8.486%, rgb(11, 31, 58) 91.514%)",
+        backgroundImage: "linear-gradient(142.69deg, #1b3052 8.5%, #0b1f3a 91.5%)",
       }}
     >
-      <div className="absolute inset-0 opacity-[0.78] overflow-hidden">
-        <div className="absolute left-[-149.02px] top-0 size-[570.555px] overflow-hidden">
-          <Image
-            src={story.src}
-            alt={story.name}
-            width={571}
-            height={571}
-            className={
-              story.contain
-                ? "absolute inset-0 size-full max-w-none object-contain"
-                : "absolute left-[-0.02%] top-[-0.08%] h-[101.38%] w-[81.14%] max-w-none"
-            }
-          />
-        </div>
+      <Image
+        src={card.src}
+        alt={card.name}
+        fill
+        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
+        className="object-cover object-top opacity-[0.78]"
+      />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b1f3a] to-transparent" />
+      <div className="absolute left-1/2 top-1/2 flex size-15 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-white/[0.22] backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white/[0.35]">
+        <span className="text-base text-white">▶</span>
       </div>
-      <div className="absolute left-[106.25px] top-[249.27px] size-[60px] rounded-[30px] bg-white/[0.22] border border-white/60 backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-white/[0.35]">
-        <span className="text-[16px] leading-[25.6px] text-white text-center">▶</span>
+      <div className="absolute inset-x-0 bottom-0 p-6">
+        <p className="text-lg font-semibold leading-7 text-white">{card.name}</p>
+        <p className="mt-1 text-[13px] leading-5 text-[#7fd8ff]">{card.role}</p>
       </div>
-      <p className="absolute left-[24.24px] top-[496.87px] font-semibold text-[18px] leading-[28.8px] text-white whitespace-nowrap">
-        {story.name}
+    </div>
+  );
+}
+
+function OutcomeStory({ card }: { card: OutcomeCard }) {
+  return (
+    <div className={`lift flex min-w-0 flex-col rounded-[18px] border border-[#e4eaf2] bg-white p-6 hover:border-[#c7d7f0] hover:shadow-[0_18px_40px_-12px_rgba(11,31,58,0.18)] ${card.place}`}>
+      <p className="flex items-baseline gap-1">
+        <span className="font-grotesk text-[clamp(2rem,1.4rem+1.6vw,2.35rem)] font-bold leading-none tracking-[-0.04em] text-[#ff8a3d]">
+          {card.hike}
+        </span>
+        <span className="font-grotesk text-[15px] font-bold tracking-[-0.04em] text-[#5c6b80]">
+          % hike
+        </span>
       </p>
-      <p className="absolute left-[23.88px] top-[525.67px] text-[13px] leading-[20.8px] text-[#7fd8ff] whitespace-nowrap">
-        {story.role}
-      </p>
+      <p className="mt-4 font-grotesk text-base font-bold leading-6 text-[#0a1a33]">{card.name}</p>
+      <p className="mt-0.5 text-[13px] leading-5 text-[#5c6b80]">{card.role}</p>
+      <div className="mt-4 border-t border-[#eef2f8] pt-4">
+        <p className="text-[12.5px] leading-[21.25px]">
+          <span className="font-bold text-[#0a1a33]">Before:</span>{" "}
+          <span className="text-[#5c6b80]">{card.before}</span>
+        </p>
+        <p className="text-[12.5px] leading-[21.25px]">
+          <span className="font-bold text-[#0a1a33]">Now:</span>{" "}
+          <span className="text-[#5c6b80]">{card.now}</span>
+        </p>
+      </div>
+      <p className="mt-4 text-[12.5px] font-semibold leading-5 text-[#1e5fd6]">{card.cta}</p>
+    </div>
+  );
+}
+
+function QuoteStory({ card }: { card: QuoteCard }) {
+  return (
+    <div className={`lift flex min-w-0 flex-col rounded-[18px] border border-[#e4eaf2] bg-[#f1f5fb] p-6 hover:border-[#c7d7f0] hover:shadow-[0_18px_40px_-12px_rgba(11,31,58,0.18)] ${card.place}`}>
+      <p className="text-[14.5px] leading-[23.2px] text-[#0a1a33]">{card.quote}</p>
+      <p className="mt-auto pt-5 text-sm leading-6 text-[#ff8a3d]">★★★★★</p>
+      <p className="mt-2 text-[15px] font-semibold leading-6 text-[#0a1a33]">{card.name}</p>
+      <p className="mt-0.5 text-[12.5px] leading-5 text-[#5c6b80]">{card.role}</p>
     </div>
   );
 }
 
 export default function AlumniSection() {
   return (
-    <section className="w-[1440px] shrink-0 bg-[#f8fafc] pt-[120px] pb-[144px] flex flex-col items-center">
-      <div className="w-[1280px] max-w-[1280px] px-[48px] flex flex-col items-start">
-        {/* Heading */}
-        <div className="reveal h-[127.25px] w-[1184px]">
-          <div className="relative h-[25.25px]">
-            <p className="absolute left-[520.25px] top-[8.75px] font-mono font-bold text-[11px] leading-[16.5px] tracking-[1.65px] uppercase text-[#ff8a3d] text-center whitespace-nowrap">
-              Success Stories
-            </p>
-          </div>
-          <div className="h-[102px] pt-[24px] flex flex-col items-center">
-            <h2 className="font-display font-extrabold text-[52px] leading-[78px] tracking-[-2.08px] text-[#0f172a] text-center whitespace-nowrap">
-              Real People, Real Impact
-            </h2>
-          </div>
+    <section className="section-y w-full bg-[#f8fafc]">
+      <div className="shell">
+        <div className="reveal mx-auto max-w-[640px] text-center">
+          <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.15em] text-[#ff8a3d]">
+            Success Stories
+          </p>
+          <h2 className="mt-5 font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a]">
+            Real People, Real Impact
+          </h2>
         </div>
 
-        {/* Story grid */}
-        <div className="relative h-[657px] w-[1200px]">
-          {/* Outcome card — Amish */}
-          <div className="lift absolute left-[28px] top-[86.31px] h-[276.273px] w-[272.5px] rounded-[18px] bg-white border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
-            <p className="absolute left-[26.19px] top-[25.9px] font-grotesk font-bold text-[37.1px] leading-[60.8px] tracking-[-1.14px] text-[#ff8a3d] whitespace-nowrap">
-              214
-            </p>
-            <p className="absolute left-[88.36px] top-[54px] font-grotesk font-bold text-[14.6px] leading-[24px] tracking-[-1.14px] text-[#5c6b80] whitespace-nowrap">
-              % hike
-            </p>
-            <p className="absolute left-[26.06px] top-[102.8px] font-grotesk font-bold text-[15.9px] leading-[25.6px] text-[#0a1a33] whitespace-nowrap">
-              Amish Baskaran
-            </p>
-            <p className="absolute left-[26.03px] top-[126.29px] text-[13px] leading-[20.8px] text-[#5c6b80] whitespace-nowrap">
-              Computer Scientist · Adobe
-            </p>
-            <div className="absolute left-[26px] top-[159.19px] h-[55.5px] w-[218.5px] border-t border-[#eef2f8]">
-              <div className="absolute left-0 top-[15.13px] w-[194px]">
-                <p className="text-[12.5px] leading-[21.25px] whitespace-nowrap">
-                  <span className="font-bold text-[#0a1a33]">Before:</span>
-                  <span className="text-[#5c6b80]"> Backend Engineer</span>
-                </p>
-                <p className="text-[12.5px] leading-[21.25px] whitespace-nowrap">
-                  <span className="font-bold text-[#0a1a33]">Now:</span>
-                  <span className="text-[#5c6b80]">&nbsp; Data Analyst, Intervue</span>
-                </p>
-              </div>
-            </div>
-            <p className="absolute left-[25.8px] top-[226.69px] font-semibold text-[12.5px] leading-[20px] text-[#1e5fd6] whitespace-nowrap">
-              3 offers · Explore →
-            </p>
-          </div>
-
-          {/* Quote card — Gagan */}
-          <div className="lift absolute left-[609px] top-[86.09px] h-[276.273px] w-[272.5px] rounded-[18px] bg-[#f1f5fb] border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
-            <p className="absolute left-[26.22px] top-[28.77px] w-[208px] text-[14.5px] leading-[23.2px] text-[#0a1a33]">
-              The domain projects made a significant impact. I approached
-              interviews with a portfolio that genuinely aligned with the
-              requirements of the position.
-            </p>
-            <p className="absolute left-[26px] top-[169px] text-[14px] leading-[22.4px] text-[#ff8a3d] whitespace-nowrap">
-              ★★★★★
-            </p>
-            <p className="absolute left-[25.84px] top-[204.29px] font-semibold text-[15px] leading-[24px] text-[#0a1a33] whitespace-nowrap">
-              Gagan Goavi
-            </p>
-            <p className="absolute left-[26.24px] top-[228.29px] text-[12.5px] leading-[20px] text-[#5c6b80] whitespace-nowrap">
-              Associate Consultant · Amazon
-            </p>
-          </div>
-
-          {/* Quote card — Amish */}
-          <div className="lift absolute left-[28px] top-[380.61px] h-[276.273px] w-[272.5px] rounded-[18px] bg-[#f1f5fb] border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
-            <p className="absolute left-[25.9px] top-[28.77px] w-[207px] text-[14.5px] leading-[23.2px] text-[#0a1a33]">
-              A remarkable combination of practical projects and real-world
-              artificial intelligence work it prepared me to make contributions
-              from the very first day.
-            </p>
-            <p className="absolute left-[26.11px] top-[169.25px] text-[14px] leading-[22.4px] text-[#ff8a3d] whitespace-nowrap">
-              ★★★★★
-            </p>
-            <p className="absolute left-[26.12px] top-[204.27px] font-semibold text-[15px] leading-[24px] text-[#0a1a33] whitespace-nowrap">
-              Amish Baskaran
-            </p>
-            <p className="absolute left-[26.12px] top-[228.27px] text-[12.5px] leading-[20px] text-[#5c6b80] whitespace-nowrap">
-              Data Analyst · Intervue
-            </p>
-          </div>
-
-          {/* Outcome card — Gagan */}
-          <div className="lift absolute left-[609px] top-[380.61px] h-[276.273px] w-[272.5px] rounded-[18px] bg-white border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
-            <p className="absolute left-[26.03px] top-[25.9px] font-semibold text-[38px] leading-[60.8px] tracking-[-1.14px] text-[#ff8a3d] whitespace-nowrap">
-              142
-            </p>
-            <p className="absolute left-[89.41px] top-[55px] font-semibold text-[15px] leading-[24px] tracking-[-1.14px] text-[#5c6b80] whitespace-nowrap">
-              % hike
-            </p>
-            <p className="absolute left-[25.82px] top-[102.8px] font-semibold text-[16px] leading-[25.6px] text-[#0a1a33] whitespace-nowrap">
-              Gagan Goavi
-            </p>
-            <p className="absolute left-[25.9px] top-[126.3px] text-[13px] leading-[20.8px] text-[#5c6b80] whitespace-nowrap">
-              Data Engineer · Amazon
-            </p>
-            <div className="absolute left-[26px] top-[159.19px] h-[55.5px] w-[218.5px] border-t border-[#eef2f8]">
-              <div className="absolute left-0 top-[15.13px] w-[173px]">
-                <p className="text-[12.5px] leading-[21.25px] whitespace-nowrap">
-                  <span className="font-bold text-[#0a1a33]">Before:</span>
-                  <span className="text-[#5c6b80]"> Analyst</span>
-                </p>
-                <p className="text-[12.5px] leading-[21.25px] text-[#5c6b80] whitespace-nowrap">
-                  <span className="font-bold">Now:</span> Associate Consultant,
-                  Amazon
-                </p>
-              </div>
-            </div>
-            <p className="absolute left-[26.03px] top-[226.69px] font-semibold text-[12.5px] leading-[20px] text-[#1e5fd6] whitespace-nowrap">
-              View offer letter →
-            </p>
-          </div>
-
-          {VIDEO_STORIES.map((story) => (
-            <VideoStory key={story.name} story={story} />
-          ))}
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          {CARDS.map((card, i) => {
+            if (card.kind === "video") return <VideoStory key={i} card={card} />;
+            if (card.kind === "outcome") return <OutcomeStory key={i} card={card} />;
+            return <QuoteStory key={i} card={card} />;
+          })}
         </div>
       </div>
     </section>

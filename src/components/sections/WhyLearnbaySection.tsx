@@ -1,17 +1,15 @@
 import Image from "next/image";
 
-/** Shared bento card shell — 20px radius, hairline border, 24.8px padding. */
+/** Shared bento card shell. `span` controls how many grid columns it fills. */
 function FeatureCard({
-  className,
-  style,
+  span = false,
   icon,
   title,
   description,
   dark = false,
   children,
 }: {
-  className?: string;
-  style?: React.CSSProperties;
+  span?: boolean;
   icon: string;
   title: string;
   description: string;
@@ -20,63 +18,47 @@ function FeatureCard({
 }) {
   return (
     <div
-      className={`lift absolute rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] drop-shadow-[0px_4px_6px_rgba(15,23,42,0.05)] hover:drop-shadow-[0px_18px_30px_rgba(15,23,42,0.12)] p-[24.8px] flex flex-col items-start ${
+      className={`lift flex min-w-0 flex-col items-start rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] hover:drop-shadow-[0_18px_30px_rgba(15,23,42,0.12)] sm:p-[24.8px] ${
         dark ? "bg-[#0047e0]" : "bg-white"
-      } ${className ?? ""}`}
-      style={style}
+      } ${span ? "md:col-span-2" : ""}`}
     >
-      <div className="h-[36px] pb-[14px] shrink-0">
-        <Image src={icon} alt="" width={22} height={22} className="size-[22px]" />
-      </div>
+      <Image src={icon} alt="" width={22} height={22} className="size-[22px]" />
       <h3
-        className={`h-[31px] pb-[8px] shrink-0 font-semibold text-[17px] leading-[22.1px] tracking-[-0.425px] whitespace-nowrap ${
+        className={`mt-3.5 text-[17px] font-semibold leading-[22.1px] tracking-[-0.425px] ${
           dark ? "text-white" : "text-[#111827]"
         }`}
       >
         {title}
       </h3>
       <p
-        className={`shrink-0 text-[13.5px] leading-[21.6px] tracking-[-0.0675px] ${
+        className={`mt-2 text-[13.5px] leading-[21.6px] tracking-[-0.0675px] ${
           dark ? "text-white" : "text-[#6b7280]"
         }`}
       >
         {description}
       </p>
-      <div className="flex-1 min-h-px w-full flex flex-col items-start justify-end">
-        {children}
-      </div>
+      {children && <div className="mt-5 w-full">{children}</div>}
     </div>
   );
 }
 
 const LAB_BARS = [
-  { left: 12.8, top: 35.2, h: 20, w: 76.296, color: "#3b82f6", opacity: 0.75 },
-  { left: 94.1, top: 27.2, h: 28, w: 76.304, color: "#6366f1", opacity: 0.95 },
-  { left: 175.4, top: 38.2, h: 17, w: 76.296, color: "#3b82f6", opacity: 0.75 },
-  { left: 256.7, top: 20.2, h: 35, w: 76.304, color: "#06b6d4", opacity: 0.95 },
-  { left: 338, top: 31.2, h: 24, w: 76.296, color: "#3b82f6", opacity: 0.75 },
-  { left: 419.3, top: 15.2, h: 40, w: 76.304, color: "#6366f1", opacity: 0.95 },
-  { left: 500.6, top: 25.2, h: 30, w: 76.296, color: "#06b6d4", opacity: 0.75 },
-  { left: 581.9, top: 19.2, h: 36, w: 76.304, color: "#3b82f6", opacity: 0.95 },
-];
-
-const LAB_LABELS = [
-  { label: "Rag", left: 51, top: 18.8, upper: true },
-  { label: "LLM", left: 132, top: 9.8, upper: true },
-  { label: "SLM", left: 214, top: 22.8, upper: true },
-  { label: "AIOps", left: 295, top: 3.8, upper: false },
-  { label: "MLOps", left: 376, top: 14.8, upper: false },
-  { label: "LLMOps", left: 457.5, top: -0.2, upper: false },
-  { label: "MLFlow", left: 539, top: 7.8, upper: false },
-  { label: "AI", left: 620.5, top: 2.8, upper: false },
+  { label: "RAG", h: 20, color: "#3b82f6", opacity: 0.75 },
+  { label: "LLM", h: 28, color: "#6366f1", opacity: 0.95 },
+  { label: "SLM", h: 17, color: "#3b82f6", opacity: 0.75 },
+  { label: "AIOps", h: 35, color: "#06b6d4", opacity: 0.95 },
+  { label: "MLOps", h: 24, color: "#3b82f6", opacity: 0.75 },
+  { label: "LLMOps", h: 40, color: "#6366f1", opacity: 0.95 },
+  { label: "MLFlow", h: 30, color: "#06b6d4", opacity: 0.75 },
+  { label: "AI", h: 36, color: "#3b82f6", opacity: 0.95 },
 ];
 
 const MENTORS = [
-  { initials: "SR", bg: "#eff6ff", color: "#3b82f6", left: -0.23 },
-  { initials: "KP", bg: "#f5f3ff", color: "#8b5cf6", left: 25.77 },
-  { initials: "AM", bg: "#f0fdf4", color: "#22c55e", left: 51.77 },
-  { initials: "JL", bg: "#fff7ed", color: "#f97316", left: 77.77 },
-  { initials: "+8", bg: "#f3f4f6", color: "#9ca3af", left: 103.77 },
+  { initials: "SR", bg: "#eff6ff", color: "#3b82f6" },
+  { initials: "KP", bg: "#f5f3ff", color: "#8b5cf6" },
+  { initials: "AM", bg: "#f0fdf4", color: "#22c55e" },
+  { initials: "JL", bg: "#fff7ed", color: "#f97316" },
+  { initials: "+8", bg: "#f3f4f6", color: "#9ca3af" },
 ];
 
 const PLACEMENT_ROLES = [
@@ -87,11 +69,11 @@ const PLACEMENT_ROLES = [
 ];
 
 const PLACEMENT_BARS = [
-  { label: ["Capstone", "Projects"], h: 24, color: "#3b82f6", opacity: 0.75 },
-  { label: ["Domain Specialization"], h: 48, color: "#6366f1", opacity: 0.95 },
-  { label: ["Resume", "Preparation"], h: 96, color: "#f59e0b", opacity: 0.95 },
-  { label: ["Mock", "Interviews"], h: 192, color: "#ffd700", opacity: 0.95 },
-  { label: ["Job", "Referrals"], h: 215, color: "#5edf2d", opacity: 0.95 },
+  { label: "Capstone Projects", h: 24, color: "#3b82f6", opacity: 0.75 },
+  { label: "Domain Specialization", h: 48, color: "#6366f1", opacity: 0.95 },
+  { label: "Resume Preparation", h: 96, color: "#f59e0b", opacity: 0.95 },
+  { label: "Mock Interviews", h: 150, color: "#ffd700", opacity: 0.95 },
+  { label: "Job Referrals", h: 172, color: "#5edf2d", opacity: 0.95 },
 ];
 
 const REACH_STATS = [
@@ -101,198 +83,172 @@ const REACH_STATS = [
 ];
 
 const CERT_BADGES = [
-  { src: "/figma/badge-ibm.svg", alt: "IBM", plain: true },
-  { src: "/figma/badge-microsoft.png", alt: "Microsoft", crop: "h-[189.26%] left-[-72.36%] top-[-21.49%] w-[243.9%]" },
-  { src: "/figma/badge-iitpatna-hub.png", alt: "IIT Patna Vishlesan i-Hub", tint: "#dfd2ff" },
-  { src: "/figma/badge-mediakit.png", alt: "Accreditation partner", cover: true },
+  { src: "/figma/badge-ibm.svg", alt: "IBM" },
+  {
+    src: "/figma/badge-microsoft.png",
+    alt: "Microsoft",
+    crop: "h-[189.26%] left-[-72.36%] top-[-21.49%] w-[243.9%]",
+  },
+  {
+    src: "/figma/badge-iitpatna-hub.png",
+    alt: "IIT Patna Vishlesan i-Hub",
+    tint: "#dfd2ff",
+  },
+  { src: "/figma/badge-mediakit.png", alt: "Accreditation partner" },
 ];
 
 export default function WhyLearnbaySection() {
   return (
-    <section className="relative w-[1440px] h-[1703.09px] shrink-0 bg-[#f8fafc]">
-      {/* Section heading */}
-      <div className="reveal absolute left-[32px] top-[80px] w-[1376px] flex flex-col items-start">
-        <div className="h-[16.5px] w-[1376px] flex flex-col items-center">
-          <p className="font-semibold text-[11px] leading-[16.5px] tracking-[1.32px] uppercase text-[#9ca3af] text-center whitespace-nowrap">
+    <section className="section-y w-full bg-[#f8fafc]">
+      <div className="shell">
+        {/* Heading */}
+        <div className="reveal mx-auto max-w-[760px] text-center">
+          <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-[#9ca3af]">
             Why Learnbay
           </p>
-        </div>
-        <div className="h-[170px] w-[1376px] pt-[14px] flex flex-col items-center">
-          {/* 520px box with nowrap lines that overflow evenly, as authored in Figma */}
-          <h2 className="w-[520px] max-w-[520px] flex flex-col items-center font-display font-extrabold text-[52px] leading-[78px] tracking-[-2.08px] text-[#0f172a] text-center">
-            <span className="whitespace-nowrap">
-              Everything You Need to Build
-            </span>
-            <span className="whitespace-nowrap">
-              Deploy, and Lead with an AI-first approach.
-            </span>
+          <h2 className="mt-4 font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a]">
+            Everything You Need to Build, Deploy, and Lead with an AI-first approach.
           </h2>
         </div>
-      </div>
 
-      {/* Bento grid */}
-      <div className="absolute left-[175px] top-[322.5px] w-[1090px] h-[1300.59px]">
-        {/* AI Labs Access */}
-        <FeatureCard
-          className="left-0 top-0 w-[720.125px] h-[267px]"
-          icon="/figma/bento-icon-labs.svg"
-          title="AI Labs Access"
-          description="Utilize enterprise-grade GPU infrastructure for training, develop in cloud-based notebooks, experiment with cutting-edge AI models, and deploy AI applications ready for production."
-        >
-          <div className="pt-[20px] w-[670.523px]">
-            <div className="relative h-[64px] w-[671px] rounded-[12px] bg-[#fafafa] border-[0.5px] border-[rgba(15,23,42,0.05)]">
-              {LAB_BARS.map((bar, i) => (
-                <div
-                  key={i}
-                  className="absolute rounded-[4px]"
-                  style={{
-                    left: bar.left,
-                    top: bar.top,
-                    height: bar.h,
-                    width: bar.w,
-                    backgroundColor: bar.color,
-                    opacity: bar.opacity,
-                  }}
-                />
-              ))}
-              {LAB_LABELS.map((l) => (
-                <p
-                  key={l.label}
-                  className={`absolute -translate-x-1/2 font-display font-medium text-[10px] leading-[16.5px] tracking-[1.32px] text-[#9ca3af] text-center whitespace-nowrap ${
-                    l.upper ? "uppercase" : ""
-                  }`}
-                  style={{ left: l.left, top: l.top }}
-                >
-                  {l.label}
-                </p>
-              ))}
-            </div>
-            <div className="h-[25px] pt-[8px] px-[2px] flex items-center justify-between">
-              <span className="text-[11px] leading-[16.5px] text-[#9ca3af] whitespace-nowrap">
-                Last 8 sessions
-              </span>
-              <span className="font-semibold text-[11px] leading-[16.5px] tracking-[-0.11px] text-[#3b82f6] whitespace-nowrap">
-                100+ GPU hrs available
-              </span>
-            </div>
-          </div>
-        </FeatureCard>
-
-        {/* 1:1 Career Coaching */}
-        <FeatureCard
-          className="left-[734.125px] top-0 w-[353.07px] h-[267px]"
-          icon="/figma/bento-icon-coaching.svg"
-          title="1:1 Career Coaching"
-          description="Professional mentorship provided by employees of Google, Amazon, and Microsoft. Obtain a resume review, salary negotiation advice, and a customized development plan."
-        >
-          <div className="pt-[20px] w-[303.469px]">
-            <div className="relative h-[36px] w-[303.469px]">
-              {MENTORS.map((mentor) => (
-                <div
-                  key={mentor.initials}
-                  className="absolute top-0 size-[36px] rounded-[18px] border-2 border-white flex items-center justify-center"
-                  style={{ left: mentor.left, backgroundColor: mentor.bg }}
-                >
-                  <span
-                    className="font-bold text-[11px] leading-[16.5px]"
-                    style={{ color: mentor.color }}
-                  >
-                    {mentor.initials}
+        {/* Bento grid */}
+        <div className="mt-12 grid gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {/* AI Labs Access */}
+          <FeatureCard
+            span
+            icon="/figma/bento-icon-labs.svg"
+            title="AI Labs Access"
+            description="Utilize enterprise-grade GPU infrastructure for training, develop in cloud-based notebooks, experiment with cutting-edge AI models, and deploy AI applications ready for production."
+          >
+            <div className="flex h-16 items-end gap-[3px] rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] px-3 pb-3">
+              {LAB_BARS.map((bar) => (
+                <div key={bar.label} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                  <span className="truncate font-display text-[9px] font-medium uppercase leading-none tracking-[0.1em] text-[#9ca3af]">
+                    {bar.label}
                   </span>
+                  <div
+                    className="w-full rounded"
+                    style={{ height: bar.h, backgroundColor: bar.color, opacity: bar.opacity }}
+                  />
                 </div>
               ))}
             </div>
-            <p className="h-[26px] pt-[8px] text-[12px] leading-[18px] text-[#9ca3af] whitespace-nowrap">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-0.5">
+              <span className="text-[11px] leading-4 text-[#9ca3af]">Last 8 sessions</span>
+              <span className="text-[11px] font-semibold leading-4 tracking-[-0.11px] text-[#3b82f6]">
+                100+ GPU hrs available
+              </span>
+            </div>
+          </FeatureCard>
+
+          {/* 1:1 Career Coaching */}
+          <FeatureCard
+            icon="/figma/bento-icon-coaching.svg"
+            title="1:1 Career Coaching"
+            description="Professional mentorship provided by employees of Google, Amazon, and Microsoft. Obtain a resume review, salary negotiation advice, and a customized development plan."
+          >
+            <div className="flex items-center">
+              {MENTORS.map((mentor, i) => (
+                <span
+                  key={mentor.initials}
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-white text-[11px] font-bold ${
+                    i === 0 ? "" : "-ml-2.5"
+                  }`}
+                  style={{ backgroundColor: mentor.bg, color: mentor.color }}
+                >
+                  {mentor.initials}
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-xs leading-[18px] text-[#9ca3af]">
               12 mentors · ex-Google, Amazon, Microsoft
             </p>
-          </div>
-        </FeatureCard>
+          </FeatureCard>
 
-        {/* IBM Certification */}
-        <FeatureCard
-          className="left-0 top-[281.4px] w-[353.063px] h-[399px]"
-          icon="/figma/bento-icon-cert.svg"
-          title="IBM Certification"
-          description="IBM's network and course completion with a prestigious certification valued by Fortune 500 companies."
-        >
-          <div className="relative h-[163px] w-[303px] overflow-hidden shrink-0">
-            <Image
-              src="/figma/cert-iitpatna.png"
-              alt="IIT Patna certificate"
-              width={132}
-              height={93}
-              className="absolute left-[160.2px] top-[3.39px] h-[93px] w-[131.535px] object-cover shadow-[4px_4px_8px_0px_rgba(0,0,0,0.25)]"
-            />
-            <Image
-              src="/figma/cert-azure.png"
-              alt="Azure AI Fundamentals certificate"
-              width={148}
-              height={98}
-              className="absolute left-[3.2px] top-[32.39px] h-[98.172px] w-[148.374px] object-cover shadow-[4px_4px_8px_0px_rgba(0,0,0,0.25)]"
-            />
-            <Image
-              src="/figma/cert-dataanalytics.png"
-              alt="Data Analytics with Generative AI certificate"
-              width={131}
-              height={96}
-              className="absolute left-[97.2px] top-[53.39px] h-[96px] w-[131px] object-cover shadow-[4px_4px_10px_0px_rgba(0,0,0,0.25)]"
-            />
-          </div>
-          <div className="h-[73px] pt-[20px] flex items-center gap-[8px] w-[303.461px]">
-            {CERT_BADGES.map((badge) => (
-              <div
-                key={badge.alt}
-                className="relative size-[38px] shrink-0 rounded-[5px] overflow-hidden"
-                style={badge.tint ? { backgroundColor: badge.tint } : undefined}
-              >
-                <Image
-                  src={badge.src}
-                  alt={badge.alt}
-                  width={38}
-                  height={38}
-                  className={
-                    badge.crop
-                      ? `absolute max-w-none ${badge.crop}`
-                      : "absolute inset-0 size-full object-cover"
-                  }
-                />
-              </div>
-            ))}
-            <div className="h-[53px] w-[119px] pl-[4px] shrink-0">
-              <p className="font-semibold text-[12px] leading-[18px] tracking-[-0.12px] text-[#374151] whitespace-nowrap">
-                Verified credential
-              </p>
-              <p className="pt-[2px] text-[11px] leading-[16.5px] text-[#9ca3af]">
-                Fortune 500 recognised
-              </p>
+          {/* IBM Certification */}
+          <FeatureCard
+            icon="/figma/bento-icon-cert.svg"
+            title="IBM Certification"
+            description="IBM's network and course completion with a prestigious certification valued by Fortune 500 companies."
+          >
+            <div className="relative aspect-[303/163] w-full overflow-hidden">
+              <Image
+                src="/figma/cert-iitpatna.png"
+                alt="IIT Patna certificate"
+                width={132}
+                height={93}
+                sizes="(max-width: 768px) 90vw, 350px"
+                className="absolute left-[53%] top-[2%] w-[43.4%] shadow-[4px_4px_8px_rgba(0,0,0,0.25)]"
+              />
+              <Image
+                src="/figma/cert-azure.png"
+                alt="Azure AI Fundamentals certificate"
+                width={148}
+                height={98}
+                sizes="(max-width: 768px) 90vw, 350px"
+                className="absolute left-[1%] top-[20%] w-[49%] shadow-[4px_4px_8px_rgba(0,0,0,0.25)]"
+              />
+              <Image
+                src="/figma/cert-dataanalytics.png"
+                alt="Data Analytics with Generative AI certificate"
+                width={131}
+                height={96}
+                sizes="(max-width: 768px) 90vw, 350px"
+                className="absolute left-[32%] top-[33%] w-[43.2%] shadow-[4px_4px_10px_rgba(0,0,0,0.25)]"
+              />
             </div>
-          </div>
-        </FeatureCard>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {CERT_BADGES.map((badge) => (
+                <div
+                  key={badge.alt}
+                  className="relative size-[38px] shrink-0 overflow-hidden rounded-[5px]"
+                  style={badge.tint ? { backgroundColor: badge.tint } : undefined}
+                >
+                  <Image
+                    src={badge.src}
+                    alt={badge.alt}
+                    width={38}
+                    height={38}
+                    className={
+                      badge.crop
+                        ? `absolute max-w-none ${badge.crop}`
+                        : "absolute inset-0 size-full object-cover"
+                    }
+                  />
+                </div>
+              ))}
+              <div className="min-w-0 pl-1">
+                <p className="text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#374151]">
+                  Verified credential
+                </p>
+                <p className="text-[11px] leading-4 text-[#9ca3af]">Fortune 500 recognised</p>
+              </div>
+            </div>
+          </FeatureCard>
 
-        {/* Placement Support */}
-        <FeatureCard
-          className="left-[367.05px] top-[281.4px] w-[720.133px] h-[399px]"
-          icon="/figma/bento-icon-placement.svg"
-          title="Placement Support"
-          description="From your resume build-up to interview preparation, we manage the entire process. Our dedicated placement team will continue their efforts until you are successfully employed."
-        >
-          <div className="relative h-[240px] w-[670.531px] overflow-hidden">
-            <div className="absolute left-[0.15px] top-[-36.4px] h-[276px] flex items-end gap-[103px]">
-              <div className="flex flex-col gap-[4px] items-start w-[133.625px] shrink-0">
+          {/* Placement Support */}
+          <FeatureCard
+            span
+            icon="/figma/bento-icon-placement.svg"
+            title="Placement Support"
+            description="From your resume build-up to interview preparation, we manage the entire process. Our dedicated placement team will continue their efforts until you are successfully employed."
+          >
+            <div className="grid gap-5 sm:grid-cols-[minmax(0,150px)_minmax(0,1fr)]">
+              <div className="flex flex-col gap-1">
                 {PLACEMENT_ROLES.map((item) => (
                   <div
                     key={item.company}
-                    className="relative h-[52px] w-[134px] rounded-[10px] bg-[#fafafa] border-[0.5px] border-[rgba(15,23,42,0.04)] flex items-center gap-[10px] px-[10.8px] py-[8.8px]"
+                    className="flex items-center gap-2.5 rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-2.5 py-2"
                   >
                     <span
-                      className="h-[28px] w-[3px] rounded-[3px] shrink-0"
+                      className="h-7 w-[3px] shrink-0 rounded-sm"
                       style={{ backgroundColor: item.accent }}
                     />
-                    <span className="flex-1 min-w-px">
-                      <span className="block font-semibold text-[12px] leading-[18px] tracking-[-0.12px] text-[#111827] whitespace-nowrap">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#111827]">
                         {item.company}
                       </span>
-                      <span className="block text-[11px] leading-[16.5px] text-[#9ca3af] whitespace-nowrap">
+                      <span className="block truncate text-[11px] leading-4 text-[#9ca3af]">
                         {item.role}
                       </span>
                     </span>
@@ -301,249 +257,197 @@ export default function WhyLearnbaySection() {
                       alt=""
                       width={9}
                       height={9}
-                      className="size-[8.667px] shrink-0 max-w-none"
+                      className="size-2 max-w-none shrink-0"
                     />
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-end gap-[5px] h-[276px] shrink-0">
+              <div className="flex items-end gap-1.5 sm:gap-2">
                 {PLACEMENT_BARS.map((bar) => (
-                  <div
-                    key={bar.label.join(" ")}
-                    className="flex flex-col gap-[8px] items-start w-[76px] shrink-0"
-                  >
-                    <p className="w-full font-bold text-[11px] leading-[16.5px] tracking-[-0.11px] text-[#6b7280]">
-                      {bar.label.map((line, i) => (
-                        <span key={i} className="block">
-                          {line}
-                        </span>
-                      ))}
+                  <div key={bar.label} className="flex min-w-0 flex-1 flex-col gap-2">
+                    <p className="text-[10px] font-bold leading-[13px] tracking-[-0.11px] text-[#6b7280] sm:text-[11px] sm:leading-4">
+                      {bar.label}
                     </p>
                     <div
-                      className="w-full rounded-[4px]"
-                      style={{
-                        height: bar.h,
-                        backgroundColor: bar.color,
-                        opacity: bar.opacity,
-                      }}
+                      className="w-full rounded"
+                      style={{ height: bar.h, backgroundColor: bar.color, opacity: bar.opacity }}
                     />
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        </FeatureCard>
+          </FeatureCard>
 
-        {/* Real World Projects */}
-        <FeatureCard
-          dark
-          className="left-0 top-[694.7px] w-[353.063px] h-[289px]"
-          icon="/figma/bento-icon-projects.svg"
-          title="Real World Projects"
-          description="Collaborate on real business issues with our partner companies. Your completed projects will attract the attention of potential employers."
-        >
-          <div className="pt-[20px] w-[303.461px] flex flex-col gap-[6px]">
-            {[
-              { name: "Churn Prediction", status: "Active", bg: "#f0fdf4", color: "#22c55e" },
-              { name: "NLP Pipeline", status: "Review", bg: "#fffbeb", color: "#f59e0b" },
-            ].map((project) => (
-              <div
-                key={project.name}
-                className="h-[41.344px] rounded-[10px] bg-[#fafafa] border-[0.5px] border-[rgba(15,23,42,0.04)] flex items-center justify-between px-[12.8px] py-[9.8px]"
-              >
-                <span className="font-semibold text-[12px] leading-[18px] tracking-[-0.12px] text-[#374151] whitespace-nowrap">
-                  {project.name}
-                </span>
-                <span
-                  className="rounded-[999px] px-[8px] py-[3px] font-semibold text-[10.5px] leading-[15.75px] tracking-[0.105px] whitespace-nowrap"
-                  style={{ backgroundColor: project.bg, color: project.color }}
+          {/* Real World Projects */}
+          <FeatureCard
+            dark
+            icon="/figma/bento-icon-projects.svg"
+            title="Real World Projects"
+            description="Collaborate on real business issues with our partner companies. Your completed projects will attract the attention of potential employers."
+          >
+            <div className="flex flex-col gap-1.5">
+              {[
+                { name: "Churn Prediction", status: "Active", bg: "#f0fdf4", color: "#22c55e" },
+                { name: "NLP Pipeline", status: "Review", bg: "#fffbeb", color: "#f59e0b" },
+              ].map((project) => (
+                <div
+                  key={project.name}
+                  className="flex items-center justify-between gap-2 rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-3 py-2.5"
                 >
-                  {project.status}
-                </span>
-              </div>
-            ))}
-          </div>
-        </FeatureCard>
+                  <span className="text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#374151]">
+                    {project.name}
+                  </span>
+                  <span
+                    className="whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-semibold leading-4 tracking-[0.105px]"
+                    style={{ backgroundColor: project.bg, color: project.color }}
+                  >
+                    {project.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </FeatureCard>
 
-        {/* Mock Interviews */}
-        <FeatureCard
-          className="left-[367.05px] top-[694.7px] w-[353.063px] h-[289px]"
-          icon="/figma/bento-icon-interviews.svg"
-          title="Mock Interviews"
-          description="Participate in a live technical and behavioral interview with senior engineers and receive structured feedback after each round."
-        >
-          <div className="pt-[20px] w-[303px] flex items-start gap-[8px]">
-            {[
-              { label: "Interview Round", bg: "#f5f3ff", border: "rgba(124,58,237,0.13)", accent: "#7c3aed" },
-              { label: "Coding Round", bg: "#ecfeff", border: "rgba(6,182,212,0.13)", accent: "#06b6d4" },
-            ].map((block) => (
-              <div
-                key={block.label}
-                className="flex-1 min-w-px h-[47px] rounded-[12px] px-[12.8px] py-[10.8px] flex flex-col items-start"
-                style={{
-                  backgroundColor: block.bg,
-                  border: `0.5px solid ${block.border}`,
-                }}
-              >
-                <span
-                  className="h-[3px] w-[20px] rounded-[2px] shrink-0"
-                  style={{ backgroundColor: block.accent }}
-                />
-                <span className="pt-[8px] font-bold text-[12px] leading-[15.6px] tracking-[-0.18px] text-[#111827] whitespace-nowrap">
-                  {block.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </FeatureCard>
+          {/* Mock Interviews */}
+          <FeatureCard
+            icon="/figma/bento-icon-interviews.svg"
+            title="Mock Interviews"
+            description="Participate in a live technical and behavioral interview with senior engineers and receive structured feedback after each round."
+          >
+            <div className="flex items-start gap-2">
+              {[
+                { label: "Interview Round", bg: "#f5f3ff", border: "rgba(124,58,237,0.13)", accent: "#7c3aed" },
+                { label: "Coding Round", bg: "#ecfeff", border: "rgba(6,182,212,0.13)", accent: "#06b6d4" },
+              ].map((block) => (
+                <div
+                  key={block.label}
+                  className="flex min-w-0 flex-1 flex-col items-start rounded-xl px-3 py-2.5"
+                  style={{ backgroundColor: block.bg, border: `0.5px solid ${block.border}` }}
+                >
+                  <span
+                    className="h-[3px] w-5 shrink-0 rounded-sm"
+                    style={{ backgroundColor: block.accent }}
+                  />
+                  <span className="mt-2 truncate text-xs font-bold leading-[15.6px] tracking-[-0.18px] text-[#111827]">
+                    {block.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </FeatureCard>
 
-        {/* Live Cohorts */}
-        <FeatureCard
-          className="left-[734.125px] top-[694.7px] w-[353.07px] h-[289px]"
-          icon="/figma/bento-icon-cohorts.svg"
-          title="Live Cohorts"
-          description="Participate in simultaneous lessons with your chosen peer group. Join us in the connected network for group activities and lessons on an ever-increasing basis."
-        >
-          <div className="pt-[20px] w-[303.469px]">
-            <div className="h-[58.594px] rounded-[12px] bg-[#fafafa] border-[0.5px] border-[rgba(15,23,42,0.05)] flex items-center justify-between px-[12.8px] py-[10.8px]">
-              <div className="w-[98px] shrink-0">
-                <p className="font-semibold text-[12px] leading-[18px] tracking-[-0.12px] text-[#111827] whitespace-nowrap">
+          {/* Live Cohorts */}
+          <FeatureCard
+            icon="/figma/bento-icon-cohorts.svg"
+            title="Live Cohorts"
+            description="Participate in simultaneous lessons with your chosen peer group. Join us in the connected network for group activities and lessons on an ever-increasing basis."
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] px-3 py-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#111827]">
                   Upcoming Cohort
                 </p>
-                <p className="pt-[2px] text-[11px] leading-[16.5px] text-[#9ca3af] whitespace-nowrap">
-                  Enrolling now
-                </p>
+                <p className="mt-0.5 text-[11px] leading-4 text-[#9ca3af]">Enrolling now</p>
               </div>
-              <div className="flex items-center gap-[6px] shrink-0">
-                <div className="relative h-[24px] w-[75px]">
-                  <div className="absolute left-0 top-0 size-[24px] rounded-[12px] border-[1.5px] border-[#fafafa] overflow-hidden">
+              <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex items-center">
+                  <span className="relative block size-6 overflow-hidden rounded-full border-[1.5px] border-[#fafafa]">
                     <Image
                       src="/figma/cohort-avatar.png"
                       alt=""
                       width={24}
                       height={40}
-                      className="absolute left-[-0.1%] top-[1.4%] h-[165.16%] w-full max-w-none"
+                      className="absolute left-0 top-[1.4%] h-[165.16%] w-full max-w-none"
                     />
-                  </div>
-                  <div className="absolute left-[17px] top-0 size-[24px] rounded-[12px] border-[1.5px] border-[#fafafa] bg-[#d5cdff]" />
-                  <div className="absolute left-[34px] top-0 size-[24px] rounded-[12px] border-[1.5px] border-[#fafafa] bg-[#bdffd1]" />
-                  <div className="absolute left-[51px] top-0 size-[24px] rounded-[12px] border-[1.5px] border-[#fafafa] bg-[#ffefb1]" />
+                  </span>
+                  <span className="-ml-2 block size-6 rounded-full border-[1.5px] border-[#fafafa] bg-[#d5cdff]" />
+                  <span className="-ml-2 block size-6 rounded-full border-[1.5px] border-[#fafafa] bg-[#bdffd1]" />
+                  <span className="-ml-2 block size-6 rounded-full border-[1.5px] border-[#fafafa] bg-[#ffefb1]" />
                 </div>
-                <span className="font-semibold text-[11px] leading-[16.5px] text-[#6b7280] whitespace-nowrap">
+                <span className="whitespace-nowrap text-[11px] font-semibold leading-4 text-[#6b7280]">
                   28 members
                 </span>
               </div>
             </div>
-          </div>
-        </FeatureCard>
+          </FeatureCard>
 
-        {/* Global Recognized MSc Degree */}
-        <FeatureCard
-          className="left-0 top-[997.9px] w-[720.125px] h-[303px]"
-          icon="/figma/bento-icon-degree.svg"
-          title="Global Recognized MSc Degree"
-          description="Pursue a fully online, internationally accredited Master's degree in Data Science or Artificial Intelligence at your convenience, while maintaining your employment."
-        >
-          <div className="pt-[20px] w-[670.523px]">
-            <div className="relative h-[124.094px] rounded-[12px] bg-[#fafafa] border-[0.5px] border-[rgba(15,23,42,0.05)] pt-[14.8px] pb-[12.8px] px-[14.8px]">
-              <div className="flex items-start gap-[12px] h-[57.5px]">
-                <div className="flex-1 min-w-px">
-                  <p className="font-medium text-[11px] leading-[16.5px] tracking-[0.77px] uppercase text-[#9ca3af] whitespace-nowrap">
+          {/* Global Recognized MSc Degree */}
+          <FeatureCard
+            span
+            icon="/figma/bento-icon-degree.svg"
+            title="Global Recognized MSc Degree"
+            description="Pursue a fully online, internationally accredited Master's degree in Data Science or Artificial Intelligence at your convenience, while maintaining your employment."
+          >
+            <div className="rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] p-3.5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase leading-4 tracking-[0.07em] text-[#9ca3af]">
                     Degree Programme
                   </p>
-                  <p className="pt-[4px] font-bold text-[13px] leading-[16.9px] tracking-[-0.26px] text-[#111827] whitespace-nowrap">
+                  <p className="mt-1 text-[13px] font-bold leading-[16.9px] tracking-[-0.26px] text-[#111827]">
                     MSc in Data Science &amp; AI
                   </p>
-                  <p className="pt-[3px] text-[11px] leading-[16.5px] text-[#9ca3af] whitespace-nowrap">
+                  <p className="mt-0.5 text-[11px] leading-4 text-[#9ca3af]">
                     Internationally accredited · 100% online
                   </p>
                 </div>
-                <span className="h-[27.344px] rounded-[999px] bg-[#f0fdf4] border-[0.5px] border-[#bbf7d0] px-[10.8px] py-[5.8px] flex items-center gap-[5px] shrink-0">
-                  <Image
-                    src="/figma/icon-check-green.svg"
-                    alt=""
-                    width={11}
-                    height={11}
-                    className="size-[11px] shrink-0"
-                  />
-                  <span className="font-bold text-[10.5px] leading-[15.75px] tracking-[0.105px] text-[#22c55e] whitespace-nowrap">
+                <span className="flex shrink-0 items-center gap-1.5 rounded-full border-[0.5px] border-[#bbf7d0] bg-[#f0fdf4] px-2.5 py-1.5">
+                  <Image src="/figma/icon-check-green.svg" alt="" width={11} height={11} className="size-[11px] shrink-0" />
+                  <span className="whitespace-nowrap text-[10.5px] font-bold leading-4 tracking-[0.105px] text-[#22c55e]">
                     Accredited
                   </span>
                 </span>
               </div>
-              <div className="mt-[12px] pt-[10.8px] border-t-[0.5px] border-[rgba(15,23,42,0.05)] flex items-center gap-[16px]">
-                <span className="flex items-center gap-[5px]">
-                  <Image
-                    src="/figma/icon-clock.svg"
-                    alt=""
-                    width={11}
-                    height={11}
-                    className="size-[11px] shrink-0"
-                  />
-                  <span className="text-[11px] leading-[16.5px] text-[#9ca3af] whitespace-nowrap">
-                    12–18 months
-                  </span>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t-[0.5px] border-[rgba(15,23,42,0.05)] pt-2.5">
+                <span className="flex items-center gap-1.5">
+                  <Image src="/figma/icon-clock.svg" alt="" width={11} height={11} className="size-[11px] shrink-0" />
+                  <span className="text-[11px] leading-4 text-[#9ca3af]">12–18 months</span>
                 </span>
-                <span className="flex items-center gap-[5px]">
-                  <Image
-                    src="/figma/icon-users.svg"
-                    alt=""
-                    width={11}
-                    height={11}
-                    className="size-[11px] shrink-0"
-                  />
-                  <span className="text-[11px] leading-[16.5px] text-[#9ca3af] whitespace-nowrap">
-                    Working professionals
-                  </span>
+                <span className="flex items-center gap-1.5">
+                  <Image src="/figma/icon-users.svg" alt="" width={11} height={11} className="size-[11px] shrink-0" />
+                  <span className="text-[11px] leading-4 text-[#9ca3af]">Working professionals</span>
                 </span>
-              </div>
-              <div className="absolute left-[578.2px] top-[98.14px] h-[17px] w-[78px] overflow-hidden">
-                <Image
-                  src="/figma/logo-woolf-small.png"
-                  alt="Woolf"
-                  width={78}
-                  height={41}
-                  className="absolute left-0 top-[-72.6%] h-[241.02%] w-full max-w-none"
-                />
+                <span className="relative ml-auto block h-[17px] w-[78px] shrink-0 overflow-hidden">
+                  <Image
+                    src="/figma/logo-woolf-small.png"
+                    alt="Woolf"
+                    width={78}
+                    height={41}
+                    className="absolute left-0 top-[-72.6%] h-[241.02%] w-full max-w-none"
+                  />
+                </span>
               </div>
             </div>
-          </div>
-        </FeatureCard>
+          </FeatureCard>
 
-        {/* Global reach */}
-        <div className="absolute left-[734.125px] top-[997.9px] w-[353.07px] h-[302.695px] rounded-[20px] bg-white border-[0.5px] border-[rgba(15,23,42,0.06)] drop-shadow-[0px_4px_6px_rgba(15,23,42,0.05)]">
-          <div className="absolute left-[24.8px] top-[24.8px] w-[303.477px]">
-            <p className="font-semibold text-[11px] leading-[16.5px] tracking-[1.1px] uppercase text-[#9ca3af] whitespace-nowrap">
+          {/* Global reach */}
+          <div className="lift flex min-w-0 flex-col rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] bg-white p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] sm:p-[24.8px]">
+            <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.1em] text-[#9ca3af]">
               Global reach
             </p>
-            <p className="pt-[12px] font-serif italic text-[42px] leading-[42px] tracking-[-2.1px] text-[#111827] whitespace-nowrap">
+            <p className="mt-3 font-serif text-[42px] italic leading-none tracking-[-0.05em] text-[#111827]">
               40+
             </p>
-            <p className="pt-[4px] text-[14px] leading-[21px] tracking-[-0.14px] text-[#9ca3af] whitespace-nowrap">
+            <p className="mt-1 text-sm leading-5 tracking-[-0.14px] text-[#9ca3af]">
               countries represented
             </p>
-          </div>
-          <div className="absolute left-[24.8px] top-[126.6px] w-[303.469px] pt-[20px] flex flex-col gap-[10px]">
-            {REACH_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="h-[37.094px] rounded-[10px] bg-[#fafafa] border-[0.5px] border-[rgba(15,23,42,0.04)] flex items-center justify-between px-[12.8px] py-[8.8px]"
-              >
-                <span className="flex items-center gap-[8px]">
-                  <span
-                    className="size-[6px] rounded-[3px]"
-                    style={{ backgroundColor: stat.dot }}
-                  />
-                  <span className="text-[12px] leading-[18px] text-[#6b7280] whitespace-nowrap">
-                    {stat.label}
+            <div className="mt-5 flex flex-col gap-2.5">
+              {REACH_STATS.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex items-center justify-between rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-3 py-2"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="size-1.5 rounded-sm" style={{ backgroundColor: stat.dot }} />
+                    <span className="text-xs leading-[18px] text-[#6b7280]">{stat.label}</span>
                   </span>
-                </span>
-                <span className="font-bold text-[13px] leading-[19.5px] tracking-[-0.26px] text-[#111827] whitespace-nowrap">
-                  {stat.value}
-                </span>
-              </div>
-            ))}
+                  <span className="text-[13px] font-bold leading-5 tracking-[-0.26px] text-[#111827]">
+                    {stat.value}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
