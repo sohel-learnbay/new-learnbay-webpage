@@ -49,9 +49,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Learnbay — Become AI-Ready with industry-led, domain-specific training",
+  title: "Learnbay | AI-First Online Courses for Professionals",
   description:
-    "Achieve AI readiness with Learnbay's AI-first online courses designed for working professionals.",
+    "Achieve AI readiness with Learnbay's AI-first online courses designed for working professionals. Gain domain-specific expertise through industry-led training, live mentorship, hands-on projects, and real-world AI applications to build, deploy, and lead with AI.",
 };
 
 export default function RootLayout({

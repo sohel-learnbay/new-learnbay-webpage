@@ -20,7 +20,7 @@ const VIDEO_STORIES = [
 function VideoStory({ story }: { story: (typeof VIDEO_STORIES)[number] }) {
   return (
     <div
-      className="absolute top-[86.31px] h-[570.555px] w-[272.5px] rounded-[18px] overflow-hidden"
+      className="lift group absolute top-[86.31px] h-[570.555px] w-[272.5px] rounded-[18px] overflow-hidden cursor-pointer"
       style={{
         left: story.left,
         backgroundImage:
@@ -42,7 +42,7 @@ function VideoStory({ story }: { story: (typeof VIDEO_STORIES)[number] }) {
           />
         </div>
       </div>
-      <div className="absolute left-[106.25px] top-[249.27px] size-[60px] rounded-[30px] bg-white/[0.22] border border-white/60 backdrop-blur-sm flex items-center justify-center">
+      <div className="absolute left-[106.25px] top-[249.27px] size-[60px] rounded-[30px] bg-white/[0.22] border border-white/60 backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-white/[0.35]">
         <span className="text-[16px] leading-[25.6px] text-white text-center">▶</span>
       </div>
       <p className="absolute left-[24.24px] top-[496.87px] font-semibold text-[18px] leading-[28.8px] text-white whitespace-nowrap">
@@ -60,7 +60,7 @@ export default function AlumniSection() {
     <section className="w-[1440px] shrink-0 bg-[#f8fafc] pt-[120px] pb-[144px] flex flex-col items-center">
       <div className="w-[1280px] max-w-[1280px] px-[48px] flex flex-col items-start">
         {/* Heading */}
-        <div className="h-[127.25px] w-[1184px]">
+        <div className="reveal h-[127.25px] w-[1184px]">
           <div className="relative h-[25.25px]">
             <p className="absolute left-[520.25px] top-[8.75px] font-mono font-bold text-[11px] leading-[16.5px] tracking-[1.65px] uppercase text-[#ff8a3d] text-center whitespace-nowrap">
               Success Stories
@@ -76,7 +76,7 @@ export default function AlumniSection() {
         {/* Story grid */}
         <div className="relative h-[657px] w-[1200px]">
           {/* Outcome card — Amish */}
-          <div className="absolute left-[28px] top-[86.31px] h-[276.273px] w-[272.5px] rounded-[18px] bg-white border border-[#e4eaf2]">
+          <div className="lift absolute left-[28px] top-[86.31px] h-[276.273px] w-[272.5px] rounded-[18px] bg-white border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
             <p className="absolute left-[26.19px] top-[25.9px] font-grotesk font-bold text-[37.1px] leading-[60.8px] tracking-[-1.14px] text-[#ff8a3d] whitespace-nowrap">
               214
             </p>
@@ -107,7 +107,7 @@ export default function AlumniSection() {
           </div>
 
           {/* Quote card — Gagan */}
-          <div className="absolute left-[609px] top-[86.09px] h-[276.273px] w-[272.5px] rounded-[18px] bg-[#f1f5fb] border border-[#e4eaf2]">
+          <div className="lift absolute left-[609px] top-[86.09px] h-[276.273px] w-[272.5px] rounded-[18px] bg-[#f1f5fb] border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
             <p className="absolute left-[26.22px] top-[28.77px] w-[208px] text-[14.5px] leading-[23.2px] text-[#0a1a33]">
               The domain projects made a significant impact. I approached
               interviews with a portfolio that genuinely aligned with the
@@ -125,7 +125,7 @@ export default function AlumniSection() {
           </div>
 
           {/* Quote card — Amish */}
-          <div className="absolute left-[28px] top-[380.61px] h-[276.273px] w-[272.5px] rounded-[18px] bg-[#f1f5fb] border border-[#e4eaf2]">
+          <div className="lift absolute left-[28px] top-[380.61px] h-[276.273px] w-[272.5px] rounded-[18px] bg-[#f1f5fb] border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
             <p className="absolute left-[25.9px] top-[28.77px] w-[207px] text-[14.5px] leading-[23.2px] text-[#0a1a33]">
               A remarkable combination of practical projects and real-world
               artificial intelligence work it prepared me to make contributions
@@ -143,7 +143,7 @@ export default function AlumniSection() {
           </div>
 
           {/* Outcome card — Gagan */}
-          <div className="absolute left-[609px] top-[380.61px] h-[276.273px] w-[272.5px] rounded-[18px] bg-white border border-[#e4eaf2]">
+          <div className="lift absolute left-[609px] top-[380.61px] h-[276.273px] w-[272.5px] rounded-[18px] bg-white border border-[#e4eaf2] hover:border-[#c7d7f0] hover:shadow-[0px_18px_40px_-12px_rgba(11,31,58,0.18)]">
             <p className="absolute left-[26.03px] top-[25.9px] font-semibold text-[38px] leading-[60.8px] tracking-[-1.14px] text-[#ff8a3d] whitespace-nowrap">
               142
             </p>

@@ -65,10 +65,10 @@ function CtaLink({ label }: { label: string }) {
   return (
     <a
       href="#"
-      className="flex items-center gap-[4px] font-display font-semibold text-[13px] leading-[19.5px] text-[#2563eb] whitespace-nowrap"
+      className="group/cta flex items-center gap-[4px] font-display font-semibold text-[13px] leading-[19.5px] text-[#2563eb] whitespace-nowrap"
     >
       {label}
-      <span>→</span>
+      <span className="transition-transform duration-300 group-hover/cta:translate-x-1">→</span>
     </a>
   );
 }
@@ -78,7 +78,7 @@ export default function ProgramsSection() {
     <section className="relative w-[1440px] h-[785px] shrink-0 bg-[#0f172a]">
       <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%+0.5px)] -translate-y-1/2 w-[1280px] h-[598px] px-[48px]">
         {/* Heading */}
-        <div className="relative h-[25.25px] w-[1184px]">
+        <div className="reveal relative h-[25.25px] w-[1184px]">
           <p className="absolute left-[528.5px] top-[8.75px] font-mono font-bold text-[11px] leading-[16.5px] tracking-[1.65px] uppercase text-[#7fd8ff] text-center whitespace-nowrap">
             Our Programs
           </p>
@@ -107,7 +107,7 @@ export default function ProgramsSection() {
         {/* Program cards */}
         <div className="absolute left-[48px] top-[254px] w-[1184px] h-[299px]">
           {/* Featured card */}
-          <div className="absolute left-0 top-0 w-[490.273px] h-[298.5px] rounded-[28px] bg-white border border-[#e8edf5] shadow-[0px_2px_12px_0px_rgba(15,23,42,0.04)] overflow-hidden px-[41px] py-[23px] flex flex-col items-start">
+          <div className="lift absolute left-0 top-0 z-10 w-[490.273px] h-[298.5px] rounded-[28px] bg-white border border-[#e8edf5] shadow-[0px_2px_12px_0px_rgba(15,23,42,0.04)] hover:z-30 hover:scale-[1.03] hover:shadow-[0px_28px_60px_-12px_rgba(2,6,23,0.55)] overflow-hidden px-[41px] py-[23px] flex flex-col items-start">
             <div
               className="h-[3px] rounded-[2px] shrink-0"
               style={{
@@ -157,7 +157,7 @@ export default function ProgramsSection() {
           {SECONDARY.map((program, i) => (
             <div
               key={program.title}
-              className="absolute top-[-0.25px] w-[327px] h-[299px] rounded-[28px] bg-white border border-[#e8edf5] shadow-[0px_2px_12px_0px_rgba(15,23,42,0.04)] overflow-hidden p-[29px] flex flex-col items-start"
+              className="lift absolute top-[-0.25px] z-10 w-[327px] h-[299px] rounded-[28px] bg-white border border-[#e8edf5] shadow-[0px_2px_12px_0px_rgba(15,23,42,0.04)] hover:z-30 hover:scale-[1.03] hover:shadow-[0px_28px_60px_-12px_rgba(2,6,23,0.55)] overflow-hidden p-[29px] flex flex-col items-start"
               style={{ left: i === 0 ? 511 : 857 }}
             >
               <div

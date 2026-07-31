@@ -113,7 +113,7 @@ function MarqueeLogo({ item, index }: { item: MarqueeItem; index: number }) {
   }
   return (
     <span
-      className={`relative block h-[30px] shrink-0 overflow-hidden ${
+      className={`relative block h-[30px] shrink-0 overflow-hidden transition-opacity duration-300 hover:opacity-100 ${
         item.dim === false ? "" : "opacity-35"
       }`}
       style={{ width: item.width }}
@@ -151,7 +151,7 @@ export default function TrustSection() {
 
           {/* Logo marquee */}
           <div className="w-[1184px] pt-[60px]">
-            <div className="h-[30px] w-full overflow-hidden">
+            <div className="marquee-host h-[30px] w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
               <div className="flex w-max animate-marquee">
                 {[0, 1].map((copy) => (
                   <div key={copy} className="flex items-center gap-[60px] pr-[60px]">
@@ -169,7 +169,7 @@ export default function TrustSection() {
           </div>
 
           {/* Stat counters */}
-          <div className="w-[1184px] pt-[72px]">
+          <div className="reveal w-[1184px] pt-[72px]">
             <div className="relative h-[85px] w-full">
               {STATS.map((stat, i) => (
                 <div

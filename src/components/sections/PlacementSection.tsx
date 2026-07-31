@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     step: "STEP 02",
-    title: "Portfolio Build",
+    title: "Portfolio Development",
     body: "A GitHub profile and project portfolio curated by career coaches.",
     icon: "/figma/journey-02.svg",
     color: "#7c3aed",
@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     step: "STEP 03",
-    title: "Capstone Project",
+    title: "Capstone",
     body: "An industry-partnered project that will be the centrepiece of your portfolio.",
     icon: "/figma/journey-03.svg",
     color: "#06b6d4",
@@ -34,7 +34,7 @@ const STEPS = [
   {
     step: "STEP 04",
     title: "Mock Interviews",
-    body: "5 interview rounds with industry experts covering technical skills, system design, and HR.",
+    body: "Five interview rounds with industry experts covering technical skills, system design, and HR.",
     icon: "/figma/journey-04.svg",
     color: "#f59e0b",
     tint: "rgba(245, 158, 11, 0.094)",
@@ -118,12 +118,12 @@ export default function PlacementSection() {
             {STEPS.map((s) => (
               <div
                 key={s.step}
-                className="absolute top-0 flex flex-col items-center"
+                className="group absolute top-0 flex flex-col items-center"
                 style={{ left: s.left }}
               >
                 <div className="h-[100px] w-[80px] pb-[20px]">
                   <div
-                    className="relative size-[80px] rounded-[24px]"
+                    className="relative size-[80px] rounded-[24px] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105"
                     style={{
                       backgroundImage: `linear-gradient(135deg, ${s.tint} 0%, rgb(255, 255, 255) 100%)`,
                     }}
@@ -163,7 +163,7 @@ export default function PlacementSection() {
         </div>
 
         {/* Summary strip */}
-        <div className="w-[1184px] pt-[64px]">
+        <div className="reveal w-[1184px] pt-[64px]">
           <div className="relative h-[163.5px] w-[1184px] rounded-[24px] bg-[#f8fafc] border border-[#e8edf5]">
             {SUMMARY.map((item, i) => (
               <div

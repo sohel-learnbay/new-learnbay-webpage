@@ -40,9 +40,9 @@ const PARTNER_LOGOS = [
 ];
 
 const GLASS_CHIPS = [
-  { label: "GenAI", color: "#2563eb", left: 638, top: 120.19, width: 75 },
-  { label: "Agentic AI", color: "#7c3aed", left: 1288.8, top: 116.7, width: 108 },
-  { label: "LLMOps", color: "#06b6d4", left: 733.8, top: 985.19, width: 82 },
+  { label: "GenAI", color: "#2563eb", left: 638, top: 120.19, width: 75, delay: 0 },
+  { label: "Agentic AI", color: "#7c3aed", left: 1288.8, top: 116.7, width: 108, delay: 1.2 },
+  { label: "LLMOps", color: "#06b6d4", left: 733.8, top: 985.19, width: 82, delay: 2.4 },
 ];
 
 const SKILL_BARS = [
@@ -92,15 +92,17 @@ function GlassChip({
   left,
   top,
   width,
+  delay,
 }: (typeof GLASS_CHIPS)[number]) {
   return (
     <div
-      className="absolute h-[33px] rounded-[999px] bg-white/82 shadow-[0px_4px_20px_0px_rgba(15,23,42,0.07)] flex items-center gap-[6px] pl-[15px]"
+      className="animate-float absolute h-[33px] rounded-[999px] bg-white/82 shadow-[0px_4px_20px_0px_rgba(15,23,42,0.07)] flex items-center gap-[6px] pl-[15px] backdrop-blur-sm"
       style={{
         left,
         top,
         width,
         border: `1px solid ${color}30`,
+        animationDelay: `${delay}s`,
       }}
     >
       <span
@@ -119,7 +121,7 @@ function GlassChip({
 
 function HeroDashboard() {
   return (
-    <div className="absolute left-[832px] top-[217.19px] w-[552px] h-[758px] rounded-[28px] bg-white border border-[#e8edf5] p-px overflow-hidden shadow-[0px_40px_100px_0px_rgba(15,23,42,0.12),0px_8px_30px_0px_rgba(15,23,42,0.06)] flex flex-col items-start">
+    <div className="lift absolute left-[832px] top-[217.19px] w-[552px] h-[758px] rounded-[28px] bg-white border border-[#e8edf5] p-px overflow-hidden shadow-[0px_40px_100px_0px_rgba(15,23,42,0.12),0px_8px_30px_0px_rgba(15,23,42,0.06)] hover:shadow-[0px_52px_120px_0px_rgba(15,23,42,0.18),0px_8px_30px_0px_rgba(15,23,42,0.06)] flex flex-col items-start">
       {/* Browser chrome */}
       <div className="w-[550px] bg-[#0f172a] px-[20px] py-[14px] flex items-center gap-[8px] shrink-0">
         <span className="size-[10px] rounded-[5px] bg-[#ff5f57] shrink-0" />
@@ -221,7 +223,7 @@ function HeroDashboard() {
         {/* Live mentor session */}
         <div className="absolute left-[282px] top-[199.5px] w-[244px] h-[176.5px] rounded-[20px] bg-[#f8fafc] border border-[#e8edf5] p-[19px]">
           <div className="flex items-center gap-[8px]">
-            <span className="size-[8px] rounded-[4px] bg-[#10b981] shadow-[0px_0px_0px_0px_rgba(16,185,129,0.25)]" />
+            <span className="animate-pulse-ring size-[8px] rounded-[4px] bg-[#10b981]" />
             <span className="font-mono font-bold text-[10px] leading-[15px] tracking-[1px] uppercase text-[#10b981] whitespace-nowrap">
               Live Now
             </span>
@@ -387,7 +389,7 @@ export default function Hero() {
               <span className="absolute left-[18.86px] top-[13px] font-bold text-[13.5px] leading-[20.25px] text-[#2563eb]">
                 ▸
               </span>
-              <p className="absolute left-[36px] top-[14px] w-[347px] font-bold text-[13.5px] leading-[20.25px] text-[#64748b]">
+              <p className="absolute left-[36px] top-[13px] font-bold text-[13.5px] leading-[20.25px] text-[#64748b] whitespace-nowrap">
                 India&apos;s Leading{" "}
                 <span className="text-[#2861eb]">
                   Project-Based AI Upskilling Platform
@@ -399,7 +401,7 @@ export default function Hero() {
           <div className="h-[56px] w-full flex items-center gap-[12px]">
             <a
               href="#"
-              className="h-[56px] px-[32px] rounded-[999px] flex items-center gap-[9px] drop-shadow-[0px_8px_14px_rgba(37,99,235,0.32)]"
+              className="sheen group h-[56px] px-[32px] rounded-[999px] flex items-center gap-[9px] drop-shadow-[0px_8px_14px_rgba(37,99,235,0.32)] transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-[0px_14px_22px_rgba(37,99,235,0.42)]"
               style={{
                 backgroundImage:
                   "linear-gradient(177.82deg, rgb(37, 99, 235) 6.57%, rgb(79, 70, 229) 93.43%)",
@@ -408,7 +410,7 @@ export default function Hero() {
               <span className="font-display font-bold text-[15px] leading-[22.5px] text-white whitespace-nowrap">
                 Get a Free Expert Callback
               </span>
-              <span className="size-[21px] rounded-[10.5px] bg-white/20 flex items-center justify-center shrink-0">
+              <span className="size-[21px] rounded-[10.5px] bg-white/20 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-1">
                 <Image
                   src="/figma/arrow-right-white.svg"
                   alt=""
@@ -421,7 +423,7 @@ export default function Hero() {
 
             <a
               href="#"
-              className="h-[56px] w-[200px] rounded-[999px] bg-white border-[1.5px] border-[#e8edf5] drop-shadow-[0px_2px_5px_rgba(15,23,42,0.05)] flex items-center justify-center gap-[8px]"
+              className="group h-[56px] w-[200px] rounded-[999px] bg-white border-[1.5px] border-[#e8edf5] drop-shadow-[0px_2px_5px_rgba(15,23,42,0.05)] flex items-center justify-center gap-[8px] transition-all duration-300 hover:-translate-y-1 hover:border-[#2563eb]"
             >
               <span className="font-display font-semibold text-[15px] leading-[22.5px] text-[#0f172a] whitespace-nowrap">
                 Find My Program
@@ -443,7 +445,7 @@ export default function Hero() {
         {PARTNER_LOGOS.map((logo) => (
           <span
             key={logo.alt}
-            className="absolute top-[855px] block h-[30px] overflow-hidden"
+            className="group/logo absolute top-[855px] block h-[30px] overflow-hidden"
             style={{ left: logo.left, width: logo.width }}
           >
             <Image
@@ -451,7 +453,7 @@ export default function Hero() {
               alt={logo.alt}
               width={logo.width}
               height={30}
-              className={`absolute max-w-none pointer-events-none ${logo.inner}`}
+              className={`absolute max-w-none pointer-events-none grayscale opacity-70 transition duration-300 group-hover/logo:grayscale-0 group-hover/logo:opacity-100 ${logo.inner}`}
             />
           </span>
         ))}

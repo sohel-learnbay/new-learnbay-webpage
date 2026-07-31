@@ -1,55 +1,8 @@
+"use client";
+
 import Image from "next/image";
-
-const LINK_COLUMNS = [
-  {
-    title: "Programs",
-    left: 368,
-    links: [
-      "GenAI & Agentic AI",
-      "Data Science",
-      "SDE & Cloud",
-      "For Managers",
-      "MSc Degree",
-    ],
-  },
-  {
-    title: "Company",
-    left: 592,
-    links: ["About Us", "Faculty", "Blog", "Careers", "Press"],
-  },
-  {
-    title: "Resources",
-    left: 816,
-    links: [
-      "Curriculum",
-      "Reviews",
-      "Comparison",
-      "Free Webinars",
-      "Community",
-      "Demo Videos",
-    ],
-  },
-  {
-    title: "Support",
-    left: 1040,
-    links: [
-      "Free Counselling",
-      "Student Login",
-      "Placement Support",
-      "Contact Us",
-    ],
-  },
-];
-
-const CITIES = [
-  "Bengaluru",
-  "Mumbai",
-  "Delhi NCR",
-  "Hyderabad",
-  "Pune",
-  "Chennai",
-  "Kolkata",
-];
+import { useState } from "react";
+import { COURSE_CATALOGUE, FOOTER_COLUMNS, OFFICES } from "@/data/offices";
 
 const SOCIALS = [
   { src: "/figma/social-facebook.png", alt: "Facebook" },
@@ -73,10 +26,7 @@ const SEO_GROUPS: { title: string; body: React.ReactNode }[] = [
       </>
     ),
   },
-  {
-    title: "Trending Courses",
-    body: "GenAI & Agentic AI Master Program, AI Powered Cloud and DevOps Engineering Masters Certification Program, Applied AI Practitioner Program, AI Engineering Master Program",
-  },
+  { title: "All Courses", body: COURSE_CATALOGUE.join(", ") },
   {
     title: "AI Courses",
     body: (
@@ -132,19 +82,22 @@ const SEO_GROUPS: { title: string; body: React.ReactNode }[] = [
     title: "Resources",
     body: "Python, AWS, Cloud Computing, DevOps, MLOps, LLMOps",
   },
-  { title: "Projects", body: "AI Agents," },
+  { title: "Projects", body: "AI Agents" },
   { title: "Career Advices", body: "Roadmaps" },
-  { title: "Reports ", body: "Job Reports" },
+  { title: "Reports", body: "Job Reports" },
 ];
 
 export default function Footer() {
+  const [officeIndex, setOfficeIndex] = useState(0);
+  const office = OFFICES[officeIndex];
+
   return (
     <footer className="w-[1440px] shrink-0 bg-[#0f172a] pt-[80px] flex flex-col items-start">
       {/* CTA banner */}
       <div className="h-[312.5px] w-[1440px] flex flex-col items-center">
         <div className="w-[1280px] max-w-[1280px] px-[48px] pb-[72px]">
           <div
-            className="relative h-[240.5px] w-[1184px] rounded-[28px] drop-shadow-[0px_24px_30px_rgba(37,99,235,0.3)]"
+            className="reveal relative h-[240.5px] w-[1184px] rounded-[28px] drop-shadow-[0px_24px_30px_rgba(37,99,235,0.3)] overflow-hidden"
             style={{
               backgroundImage:
                 "linear-gradient(177.64deg, rgb(37, 99, 235) 6.727%, rgb(124, 58, 237) 93.273%)",
@@ -168,7 +121,7 @@ export default function Footer() {
             </div>
             <a
               href="#"
-              className="absolute left-[872.29px] top-[93px] h-[54.5px] w-[255.711px] rounded-[999px] bg-white drop-shadow-[0px_8px_12px_rgba(0,0,0,0.2)] flex items-center justify-center gap-[10px]"
+              className="sheen group absolute left-[872.29px] top-[93px] h-[54.5px] w-[255.711px] rounded-[999px] bg-white drop-shadow-[0px_8px_12px_rgba(0,0,0,0.2)] flex items-center justify-center gap-[10px] transition-transform duration-300 hover:-translate-y-1"
             >
               <span className="font-display font-extrabold text-[15px] leading-[22.5px] text-[#2563eb] text-center whitespace-nowrap">
                 Book Free Counselling
@@ -178,7 +131,7 @@ export default function Footer() {
                 alt=""
                 width={14}
                 height={14}
-                className="size-[14px] shrink-0"
+                className="size-[14px] shrink-0 transition-transform duration-300 group-hover:translate-x-1"
               />
             </a>
           </div>
@@ -200,18 +153,24 @@ export default function Footer() {
             </div>
 
             <div className="w-[258px] flex flex-col gap-[15px] items-start">
-              <div className="flex items-end gap-[10px]">
+              <a
+                href="tel:+917795687988"
+                className="group flex items-end gap-[10px]"
+              >
                 <Image src="/figma/icon-phone.svg" alt="" width={24} height={24} className="size-[24px]" />
-                <span className="text-[13.5px] leading-[22.95px] text-white whitespace-nowrap">
+                <span className="text-[13.5px] leading-[22.95px] text-white whitespace-nowrap transition-colors group-hover:text-[#7fd8ff]">
                   +917795687988
                 </span>
-              </div>
-              <div className="flex items-end gap-[10px]">
+              </a>
+              <a
+                href="mailto:contacts@learnbay.co"
+                className="group flex items-end gap-[10px]"
+              >
                 <Image src="/figma/icon-envelope.svg" alt="" width={24} height={24} className="size-[24px]" />
-                <span className="text-[13.5px] leading-[22.95px] text-white whitespace-nowrap">
+                <span className="text-[13.5px] leading-[22.95px] text-white whitespace-nowrap transition-colors group-hover:text-[#7fd8ff]">
                   contacts@learnbay.co
                 </span>
-              </div>
+              </a>
               <div className="relative h-[69px] w-full">
                 <Image
                   src="/figma/icon-mappin.svg"
@@ -232,15 +191,15 @@ export default function Footer() {
 
             <p className="h-[92px] w-[288px] text-[13.5px] leading-[22.95px] text-white/40">
               Enroll in Learnbay&apos;s AI-tech courses to gain high-demand skills
-              like Gen AI, Agentic AI, Data Science, Cloud &amp; DevOps, SDE,
-              &amp; Data Analytics, with live classes &amp; career support.
+              like Gen AI, Agentic AI, Data Science, Cloud &amp; DevOps, SDE, and
+              Data Analytics, with live classes and career support.
             </p>
           </div>
 
-          {LINK_COLUMNS.map((col) => (
+          {FOOTER_COLUMNS.map((col) => (
             <div
               key={col.title}
-              className="absolute top-0 h-[205.273px] w-[192px] flex flex-col items-start"
+              className="absolute top-0 w-[200px] flex flex-col items-start"
               style={{ left: col.left }}
             >
               <p className="h-[19.5px] font-display font-bold text-[13px] leading-[19.5px] text-white whitespace-nowrap">
@@ -250,8 +209,8 @@ export default function Footer() {
                 <a
                   key={link}
                   href="#"
-                  className={`w-[192px] text-[13px] leading-[19.5px] text-white/45 whitespace-nowrap hover:text-white transition-colors ${
-                    i === 0 ? "h-[46px] pt-[21px] pb-[5px]" : "h-[29.5px] py-[5px]"
+                  className={`w-[200px] text-[13px] leading-[19.5px] text-white/45 transition-colors duration-200 hover:text-white ${
+                    i === 0 ? "pt-[21px] pb-[5px]" : "py-[5px]"
                   }`}
                 >
                   {link}
@@ -265,46 +224,84 @@ export default function Footer() {
             alt="Download our app on Google Play"
             width={229}
             height={73}
-            className="absolute left-[1051px] top-[214px] h-[73px] w-[229px] object-cover"
+            className="absolute left-[1051px] top-[214px] h-[73px] w-[229px] object-cover transition-transform duration-300 hover:scale-105"
           />
         </div>
       </div>
 
-      {/* Cities + socials */}
-      <div className="h-[75px] w-[1440px] flex flex-col items-center">
-        <div className="relative h-[75px] w-[1280px] max-w-[1280px] border-t border-white/[0.08]">
-          <div className="absolute left-[47px] top-[20px] flex items-center gap-[32px]">
-            {CITIES.map((city) => (
-              <span key={city} className="flex items-center gap-[6px] shrink-0">
-                <Image
-                  src="/figma/icon-globe-sm.svg"
-                  alt=""
-                  width={11}
-                  height={11}
-                  className="size-[11px]"
-                />
-                <span className="text-[12px] leading-[18px] text-white whitespace-nowrap">
-                  {city}
-                </span>
-              </span>
-            ))}
-          </div>
-          <p className="absolute left-[48px] top-[47px] text-[12px] leading-[18px] text-white whitespace-nowrap">
-            Project Innovation Lab (Innovate with AI at our Projects Labs across
-            India.
-          </p>
-          <div className="absolute left-[1046px] top-1/2 -translate-y-1/2 flex items-center gap-[10px]">
-            {SOCIALS.map((social) => (
-              <a key={social.alt} href="#" aria-label={social.alt}>
-                <Image
-                  src={social.src}
-                  alt={social.alt}
-                  width={30}
-                  height={30}
-                  className="size-[30px] object-cover"
-                />
-              </a>
-            ))}
+      {/* Project Innovation Labs — pick a city to see its address */}
+      <div className="w-[1440px] flex flex-col items-center">
+        <div className="relative w-[1280px] max-w-[1280px] border-t border-white/[0.08] pt-[20px] pb-[24px]">
+          <div className="px-[48px] flex items-start justify-between gap-[24px]">
+            <div className="flex-1 min-w-px">
+              <div
+                role="tablist"
+                aria-label="Project Innovation Lab locations"
+                className="flex items-center gap-[8px] flex-wrap"
+              >
+                {OFFICES.map((item, i) => {
+                  const active = i === officeIndex;
+                  return (
+                    <button
+                      key={item.city}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setOfficeIndex(i)}
+                      className={`flex items-center gap-[6px] rounded-[999px] px-[12px] py-[5px] cursor-pointer transition-all duration-250 ${
+                        active
+                          ? "bg-white/[0.12] text-white"
+                          : "text-white/60 hover:text-white hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      <Image
+                        src="/figma/icon-globe-sm.svg"
+                        alt=""
+                        width={11}
+                        height={11}
+                        className="size-[11px]"
+                      />
+                      <span className="text-[12px] leading-[18px] whitespace-nowrap">
+                        {item.city}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="mt-[14px] text-[12px] leading-[18px] text-white">
+                Project Innovation Lab — innovate with AI at our Project
+                Innovation Labs across India.
+              </p>
+              <p
+                key={office.city}
+                className="mt-[4px] max-w-[760px] text-[12px] leading-[18px] text-white/45 animate-[reveal-up_0.3s_ease-out_both]"
+              >
+                <span className="font-semibold text-white/70">
+                  {office.city}:
+                </span>{" "}
+                {office.address}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-[10px] shrink-0 pt-[4px]">
+              {SOCIALS.map((social) => (
+                <a
+                  key={social.alt}
+                  href="#"
+                  aria-label={social.alt}
+                  className="transition-transform duration-250 hover:-translate-y-1"
+                >
+                  <Image
+                    src={social.src}
+                    alt={social.alt}
+                    width={30}
+                    height={30}
+                    className="size-[30px] object-cover"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -317,9 +314,17 @@ export default function Footer() {
             NASSCOM Member
           </p>
           <div className="absolute left-[1109px] top-0 w-[171px] text-[12px] leading-[18px] text-[#7b808a]">
-            <p>Terms &amp; Conditions</p>
-            <p>Refund/Cancellation policy</p>
-            <p>Privacy Policy</p>
+            {["Terms & Conditions", "Refund/Cancellation policy", "Privacy Policy"].map(
+              (item) => (
+                <a
+                  key={item}
+                  href="#"
+                  className="block transition-colors hover:text-white"
+                >
+                  {item}
+                </a>
+              ),
+            )}
           </div>
         </div>
       </div>
@@ -332,7 +337,7 @@ export default function Footer() {
               <p className="h-[19.5px] w-[192px] font-display font-bold text-[13px] leading-[19.5px] text-white whitespace-nowrap">
                 {group.title}
               </p>
-              <div className="w-[1156px] overflow-hidden">
+              <div className="w-[1156px]">
                 <p className="w-full text-[13px] leading-[19.5px] text-white/45">
                   {group.body}
                 </p>

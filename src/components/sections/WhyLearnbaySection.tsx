@@ -20,7 +20,7 @@ function FeatureCard({
 }) {
   return (
     <div
-      className={`absolute rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] drop-shadow-[0px_4px_6px_rgba(15,23,42,0.05)] p-[24.8px] flex flex-col items-start ${
+      className={`lift absolute rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] drop-shadow-[0px_4px_6px_rgba(15,23,42,0.05)] hover:drop-shadow-[0px_18px_30px_rgba(15,23,42,0.12)] p-[24.8px] flex flex-col items-start ${
         dark ? "bg-[#0047e0]" : "bg-white"
       } ${className ?? ""}`}
       style={style}
@@ -111,7 +111,7 @@ export default function WhyLearnbaySection() {
   return (
     <section className="relative w-[1440px] h-[1703.09px] shrink-0 bg-[#f8fafc]">
       {/* Section heading */}
-      <div className="absolute left-[32px] top-[80px] w-[1376px] flex flex-col items-start">
+      <div className="reveal absolute left-[32px] top-[80px] w-[1376px] flex flex-col items-start">
         <div className="h-[16.5px] w-[1376px] flex flex-col items-center">
           <p className="font-semibold text-[11px] leading-[16.5px] tracking-[1.32px] uppercase text-[#9ca3af] text-center whitespace-nowrap">
             Why Learnbay

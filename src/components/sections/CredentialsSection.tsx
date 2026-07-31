@@ -86,7 +86,7 @@ export default function CredentialsSection() {
     <section className="w-[1440px] shrink-0 bg-white py-[120px] flex flex-col items-center">
       <div className="relative h-[656.727px] w-[1200px]">
         {/* Heading */}
-        <div className="absolute left-[8px] top-[0.63px] w-[1184px] flex flex-col items-start">
+        <div className="reveal absolute left-[8px] top-[0.63px] w-[1184px] flex flex-col items-start">
           <div className="relative h-[25px] w-[1184px]">
             <p className="absolute left-[507.75px] top-[8.38px] font-mono font-bold text-[11px] leading-[16.5px] tracking-[1.65px] uppercase text-[#ff8a3d] text-center whitespace-nowrap">
               Industry recognized Credentials
@@ -139,7 +139,7 @@ export default function CredentialsSection() {
         </div>
 
         {/* Card 1 — IBM / Microsoft / nasscom */}
-        <div className="absolute left-[28px] top-[379.36px] h-[235.375px] w-[365.336px] rounded-[16px] bg-white border border-[#e4eaf2] drop-shadow-[0px_10px_20px_rgba(11,31,58,0.07)]">
+        <div className="lift absolute left-[28px] top-[379.36px] h-[235.375px] w-[365.336px] rounded-[16px] bg-white border border-[#e4eaf2] drop-shadow-[0px_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0px_20px_36px_rgba(11,31,58,0.14)]">
           <CardTab
             icon="/figma/cred-tab-icon-1.svg"
             label="Industry-Recognized Certifications"
@@ -188,7 +188,7 @@ export default function CredentialsSection() {
         </div>
 
         {/* Card 2 — Woolf / IIT Patna */}
-        <div className="absolute left-[417.33px] top-[379.36px] h-[235.375px] w-[365.336px] rounded-[16px] bg-white border border-[#e4eaf2] drop-shadow-[0px_10px_20px_rgba(11,31,58,0.07)]">
+        <div className="lift absolute left-[417.33px] top-[379.36px] h-[235.375px] w-[365.336px] rounded-[16px] bg-white border border-[#e4eaf2] drop-shadow-[0px_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0px_20px_36px_rgba(11,31,58,0.14)]">
           <CardTab
             icon="/figma/cred-tab-icon-2.svg"
             label="Globally Recognized Credentials"
@@ -236,7 +236,7 @@ export default function CredentialsSection() {
         </div>
 
         {/* Card 3 — AI CoLab partners */}
-        <div className="absolute left-[806.66px] top-[379.36px] h-[235.375px] w-[365.344px] rounded-[16px] bg-white border border-[#e4eaf2] drop-shadow-[0px_10px_20px_rgba(11,31,58,0.07)]">
+        <div className="lift absolute left-[806.66px] top-[379.36px] h-[235.375px] w-[365.344px] rounded-[16px] bg-white border border-[#e4eaf2] drop-shadow-[0px_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0px_20px_36px_rgba(11,31,58,0.14)]">
           <CardTab
             icon="/figma/cred-tab-icon-3.svg"
             label="Co-Designed with Industry Leaders"
@@ -289,6 +289,9 @@ export default function CredentialsSection() {
               height={18}
               className="absolute left-[275.98px] top-[9.5px] h-[18px] w-[38px]"
             />
+            <p className="absolute left-0 top-[36px] font-semibold text-[9.5px] leading-[11px] text-[#5c6b80] whitespace-nowrap">
+              AI-CoLab partnered with 30+ real AI startups
+            </p>
           </div>
           <BulletRow
             top={121.73}
