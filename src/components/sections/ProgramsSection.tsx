@@ -1,14 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import StarRating from "@/components/StarRating";
 
 type Program = {
   title: string;
-  description: React.ReactNode;
+  description: string;
   faculty: string;
   tags: string[];
   cta: string;
   accent: string;
   accentBg: string;
-  featured?: boolean;
 };
 
 const PROGRAMS: Program[] = [
@@ -21,7 +23,6 @@ const PROGRAMS: Program[] = [
     cta: "View program",
     accent: "#2563eb",
     accentBg: "rgba(37, 99, 235, 0.08)",
-    featured: true,
   },
   {
     title: "Cloud & DevOps",
@@ -45,17 +46,33 @@ const PROGRAMS: Program[] = [
   },
 ];
 
-function ProgramCard({ program }: { program: Program }) {
-  const featured = program.featured;
+/** Grid tracks for each active index — the active card gets the wide one. */
+const TRACKS = PROGRAMS.map((_, active) =>
+  PROGRAMS.map((__, i) => (i === active ? "minmax(0, 1.5fr)" : "minmax(0, 1fr)")).join(" "),
+);
+
+function ProgramCard({
+  program,
+  expanded,
+  onActivate,
+}: {
+  program: Program;
+  expanded: boolean;
+  onActivate: () => void;
+}) {
   return (
     <article
-      className={`lift group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border border-[#e8edf5] bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:z-30 hover:shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-7 lg:hover:scale-[1.03] ${
-        featured ? "md:col-span-2 lg:col-span-1 lg:p-10" : ""
+      onMouseEnter={onActivate}
+      onFocus={onActivate}
+      className={`lift group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border border-[#e8edf5] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition-[padding,box-shadow,transform] duration-500 ease-out hover:z-30 focus-within:z-30 ${
+        expanded
+          ? "p-6 shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-8 md:col-span-2 lg:col-span-1 lg:p-10"
+          : "p-6 sm:p-7"
       }`}
     >
       <div
-        className="h-[3px] rounded-sm"
-        style={{ width: featured ? 163 : 108, backgroundColor: program.accent }}
+        className="h-[3px] rounded-sm transition-[width] duration-500 ease-out"
+        style={{ width: expanded ? 163 : 108, backgroundColor: program.accent }}
       />
 
       <span
@@ -66,8 +83,8 @@ function ProgramCard({ program }: { program: Program }) {
       </span>
 
       <h3
-        className={`mt-4 font-display font-extrabold tracking-[-0.025em] text-[#0f172a] ${
-          featured ? "text-h4" : "text-xl leading-[1.15]"
+        className={`mt-4 font-display font-extrabold tracking-[-0.025em] text-[#0f172a] transition-[font-size,line-height] duration-500 ease-out ${
+          expanded ? "text-h4" : "text-xl leading-[1.15]"
         }`}
       >
         {program.title}
@@ -104,6 +121,8 @@ function ProgramCard({ program }: { program: Program }) {
 }
 
 export default function ProgramsSection() {
+  const [active, setActive] = useState(0);
+
   return (
     <section className="section-y w-full bg-[#0f172a]">
       <div className="shell">
@@ -126,9 +145,18 @@ export default function ProgramsSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-[1.5fr_1fr_1fr]">
-          {PROGRAMS.map((program) => (
-            <ProgramCard key={program.title} program={program} />
+        <div
+          className="program-grid mt-12 lg:mt-14"
+          style={{ "--program-cols": TRACKS[active] } as React.CSSProperties}
+          onMouseLeave={() => setActive(0)}
+        >
+          {PROGRAMS.map((program, i) => (
+            <ProgramCard
+              key={program.title}
+              program={program}
+              expanded={i === active}
+              onActivate={() => setActive(i)}
+            />
           ))}
         </div>
       </div>

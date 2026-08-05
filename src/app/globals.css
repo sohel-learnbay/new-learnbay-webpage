@@ -82,6 +82,33 @@ h4 {
   padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem);
 }
 
+/* Program tracks: from lg up the hovered/focused card takes the wide track and
+   the others give way. `--program-cols` is set inline per active index. */
+.program-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (width >= 768px) {
+  .program-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .program-grid {
+    grid-template-columns: var(--program-cols, minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr));
+    transition: grid-template-columns 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-grid {
+    transition: none;
+  }
+}
+
 /* ---------------------------------------------------------------- *
  * Keyframes
  * ---------------------------------------------------------------- */
