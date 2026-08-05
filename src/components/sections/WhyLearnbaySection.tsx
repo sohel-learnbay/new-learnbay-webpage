@@ -82,6 +82,40 @@ const REACH_STATS = [
   { label: "Partners", value: "450+", dot: "#6366f1" },
 ];
 
+/** Overlapping certificate stack. `z` is the resting order, bottom to top. */
+const CERTIFICATES = [
+  {
+    src: "/figma/cert-iitpatna.png",
+    alt: "IIT Patna certificate",
+    width: 132,
+    height: 93,
+    left: "53%",
+    top: "2%",
+    w: "43.4%",
+    z: "z-10",
+  },
+  {
+    src: "/figma/cert-azure.png",
+    alt: "Azure AI Fundamentals certificate",
+    width: 148,
+    height: 98,
+    left: "1%",
+    top: "20%",
+    w: "49%",
+    z: "z-20",
+  },
+  {
+    src: "/figma/cert-dataanalytics.png",
+    alt: "Data Analytics with Generative AI certificate",
+    width: 131,
+    height: 96,
+    left: "32%",
+    top: "33%",
+    w: "43.2%",
+    z: "z-30",
+  },
+];
+
 const CERT_BADGES = [
   { src: "/figma/badge-ibm.svg", alt: "IBM" },
   {
@@ -171,31 +205,21 @@ export default function WhyLearnbaySection() {
             title="IBM Certification"
             description="IBM's network and course completion with a prestigious certification valued by Fortune 500 companies."
           >
-            <div className="relative aspect-[303/163] w-full overflow-hidden">
-              <Image
-                src="/figma/cert-iitpatna.png"
-                alt="IIT Patna certificate"
-                width={132}
-                height={93}
-                sizes="(max-width: 768px) 90vw, 350px"
-                className="absolute left-[53%] top-[2%] w-[43.4%] shadow-[4px_4px_8px_rgba(0,0,0,0.25)]"
-              />
-              <Image
-                src="/figma/cert-azure.png"
-                alt="Azure AI Fundamentals certificate"
-                width={148}
-                height={98}
-                sizes="(max-width: 768px) 90vw, 350px"
-                className="absolute left-[1%] top-[20%] w-[49%] shadow-[4px_4px_8px_rgba(0,0,0,0.25)]"
-              />
-              <Image
-                src="/figma/cert-dataanalytics.png"
-                alt="Data Analytics with Generative AI certificate"
-                width={131}
-                height={96}
-                sizes="(max-width: 768px) 90vw, 350px"
-                className="absolute left-[32%] top-[33%] w-[43.2%] shadow-[4px_4px_10px_rgba(0,0,0,0.25)]"
-              />
+            {/* Each certificate keeps its own position; hovering one raises it
+                above the others without moving it. */}
+            <div className="cert-stack relative aspect-[303/163] w-full overflow-hidden">
+              {CERTIFICATES.map((cert) => (
+                <Image
+                  key={cert.src}
+                  src={cert.src}
+                  alt={cert.alt}
+                  width={cert.width}
+                  height={cert.height}
+                  sizes="(max-width: 768px) 90vw, 350px"
+                  style={{ left: cert.left, top: cert.top, width: cert.w }}
+                  className={`absolute shadow-[4px_4px_8px_rgba(0,0,0,0.25)] hover:z-40 hover:shadow-[8px_14px_28px_rgba(0,0,0,0.34)] ${cert.z}`}
+                />
+              ))}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               {CERT_BADGES.map((badge) => (

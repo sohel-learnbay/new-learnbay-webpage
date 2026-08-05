@@ -85,14 +85,19 @@ function HeroDashboard() {
               <p className="font-display text-2xl font-extrabold leading-tight text-white sm:text-[26px]">₹12L</p>
             </div>
             <div className="relative h-0.5 min-w-0 flex-1 rounded-full bg-white/15">
-              <div className="absolute inset-y-0 left-0 w-[72%] rounded-full bg-gradient-to-r from-[#2563eb] to-[#06b6d4]" />
-              <Image
-                src="/figma/spark-node.svg"
-                alt=""
-                width={16}
-                height={16}
-                className="absolute left-[calc(72%-8px)] top-1/2 size-4 max-w-none -translate-y-1/2"
-              />
+              {/* The arrow sits inside the fill, so it rides the end as it grows */}
+              <div
+                className="bar-fill absolute inset-y-0 left-0 w-[72%] rounded-full bg-gradient-to-r from-[#2563eb] to-[#06b6d4]"
+                style={{ animationDelay: "220ms" }}
+              >
+                <Image
+                  src="/figma/spark-node.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="absolute right-0 top-1/2 size-4 max-w-none -translate-y-1/2 translate-x-1/2"
+                />
+              </div>
             </div>
             <div className="shrink-0 text-right">
               <p className="font-mono text-[11px] leading-4 text-white/50">Potential</p>
@@ -126,8 +131,12 @@ function HeroDashboard() {
                 </div>
                 <div className="mt-1 h-1.5 w-full rounded-full bg-[#e8edf5]">
                   <div
-                    className="h-1.5 rounded-full"
-                    style={{ width: `${bar.pct}%`, backgroundColor: bar.color }}
+                    className="bar-fill h-1.5 rounded-full"
+                    style={{
+                      width: `${bar.pct}%`,
+                      backgroundColor: bar.color,
+                      animationDelay: `${380 + i * 130}ms`,
+                    }}
                   />
                 </div>
               </div>

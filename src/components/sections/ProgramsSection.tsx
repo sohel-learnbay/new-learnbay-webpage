@@ -64,14 +64,14 @@ function ProgramCard({
     <article
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className={`lift group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border border-[#e8edf5] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition-[padding,box-shadow,transform] duration-500 ease-out hover:z-30 focus-within:z-30 ${
+      className={`program-card group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border bg-white hover:z-30 focus-within:z-30 ${
         expanded
-          ? "p-6 shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-8 md:col-span-2 lg:col-span-1 lg:p-10"
-          : "p-6 sm:p-7"
+          ? "border-[#dbe4f2] p-6 shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-8 md:col-span-2 lg:col-span-1 lg:p-10"
+          : "border-[#e8edf5] p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:p-7"
       }`}
     >
       <div
-        className="h-[3px] rounded-sm transition-[width] duration-500 ease-out"
+        className="program-card__bar h-[3px] rounded-sm"
         style={{ width: expanded ? 163 : 108, backgroundColor: program.accent }}
       />
 
@@ -82,9 +82,10 @@ function ProgramCard({
         Advanced
       </span>
 
+      {/* leading is pinned so only font-size interpolates — one moving value */}
       <h3
-        className={`mt-4 font-display font-extrabold tracking-[-0.025em] text-[#0f172a] transition-[font-size,line-height] duration-500 ease-out ${
-          expanded ? "text-h4" : "text-xl leading-[1.15]"
+        className={`program-card__title mt-4 font-display font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0f172a] ${
+          expanded ? "text-h4" : "text-xl"
         }`}
       >
         {program.title}

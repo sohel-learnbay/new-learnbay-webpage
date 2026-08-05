@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CountUp from "@/components/CountUp";
 
 type MarqueeItem =
   | { kind: "text"; label: string }
@@ -41,10 +42,10 @@ const MARQUEE: MarqueeItem[] = [
 ];
 
 const STATS = [
-  { value: "89", suffix: "%", label: "Report career success" },
-  { value: "25,914", suffix: "+", label: "Careers transitioned" },
-  { value: "129", suffix: "%", label: "Average salary hike" },
-  { value: "450", suffix: "+", label: "Hiring partners" },
+  { value: 89, suffix: "%", label: "Report career success" },
+  { value: 25914, suffix: "+", label: "Careers transitioned" },
+  { value: 129, suffix: "%", label: "Average salary hike" },
+  { value: 450, suffix: "+", label: "Hiring partners" },
 ];
 
 function MarqueeLogo({ item, index }: { item: MarqueeItem; index: number }) {
@@ -111,11 +112,11 @@ export default function TrustSection() {
         <div className="reveal mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-[72px] lg:grid-cols-4">
           {STATS.map((stat) => (
             <div key={stat.label} className="text-center">
-              <p className="flex items-end justify-center gap-0.5">
-                <span className="font-display text-stat font-extrabold tracking-[-0.04em] text-[#0f172a]">
-                  {stat.value}
-                </span>
-                <span className="font-display text-[0.72em] font-extrabold leading-[1.4] tracking-[-0.04em] text-[#d96a18]">
+              {/* text-stat sits on the row so the suffix's 0.72em resolves
+                  against the number, not against the inherited body size */}
+              <p className="flex items-end justify-center gap-0.5 font-display text-stat font-extrabold tracking-[-0.04em]">
+                <CountUp value={stat.value} className="text-[#0f172a]" />
+                <span className="text-[0.72em] leading-[1.35] text-[#d96a18]">
                   {stat.suffix}
                 </span>
               </p>
