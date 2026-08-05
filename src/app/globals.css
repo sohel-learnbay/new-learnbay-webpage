@@ -232,6 +232,51 @@ h4 {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes gpu-loop {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  12% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  68% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes gpu-label {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  16%,
+  64% {
+    opacity: 1;
+    transform: none;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 @keyframes sheen {
   from {
     transform: translateX(-120%) skewX(-18deg);
@@ -269,14 +314,91 @@ h4 {
   animation: bar-fill 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Scroll-driven reveal, with a graceful no-op fallback. */
-@supports (animation-timeline: view()) {
-  @media (width >= 768px) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 22%;
-    }
+/* Scroll reveal. `.fx-ready` is set by ScrollFx once JS is running, so the
+   content is never hidden if the script fails or is blocked. Works in every
+   browser, unlike the scroll-driven `animation-timeline` this replaces. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-ready .reveal {
+    opacity: 0;
+  }
+
+  .fx-ready .reveal.in {
+    opacity: 1;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0s) backwards;
+  }
+}
+
+/* ---- Looping GPU meter (AI Labs card) ---- */
+.gpu-bar > i {
+  transform-origin: bottom;
+  animation: gpu-loop 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.gpu-bar > span {
+  animation: gpu-label 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+/* ---- Columns that grow each time they scroll into view ---- */
+.grow-chart > * > i {
+  height: 0;
+  transition: height 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.grow-chart.grown > * > i {
+  height: var(--h);
+}
+
+.grow-chart > *:nth-child(2) > i {
+  transition-delay: 0.08s;
+}
+.grow-chart > *:nth-child(3) > i {
+  transition-delay: 0.16s;
+}
+.grow-chart > *:nth-child(4) > i {
+  transition-delay: 0.24s;
+}
+.grow-chart > *:nth-child(5) > i {
+  transition-delay: 0.32s;
+}
+
+/* ---- Bento card that fills with brand blue on hover ---- */
+.b-hoverblue {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.b-hoverblue h3,
+.b-hoverblue p,
+.b-hoverblue .b-icon,
+.b-hoverblue .b-panel {
+  transition:
+    color 0.3s ease,
+    filter 0.3s ease,
+    background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .b-hoverblue:hover {
+    background: #0047e0;
+    box-shadow: 0 18px 44px -12px rgba(0, 71, 224, 0.5);
+  }
+
+  .b-hoverblue:hover h3,
+  .b-hoverblue:hover p {
+    color: #fff;
+  }
+
+  /* The icons are <img> so they can't be re-stroked — knock them to white. */
+  .b-hoverblue:hover .b-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  .b-hoverblue:hover .b-panel {
+    background: #fff;
   }
 }
 
@@ -335,8 +457,15 @@ h4 {
   .animate-caret,
   .bar-fill,
   .reveal,
+  .gpu-bar > i,
+  .gpu-bar > span,
   .sheen:hover::after {
     animation: none !important;
+  }
+
+  .grow-chart > * > i {
+    transition: none;
+    height: var(--h);
   }
 
   .lift,

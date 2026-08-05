@@ -83,7 +83,7 @@ export default function CredentialsSection() {
         </div>
 
         {/* Credential cards */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="fx-stagger mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Card 1 */}
           <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0_20px_36px_rgba(11,31,58,0.14)]">
             <CardTab icon="/figma/cred-tab-icon-1.svg" label="Industry-Recognized Certifications" />

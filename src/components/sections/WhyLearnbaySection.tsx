@@ -7,6 +7,7 @@ function FeatureCard({
   title,
   description,
   dark = false,
+  hoverBlue = false,
   children,
 }: {
   span?: boolean;
@@ -14,15 +15,16 @@ function FeatureCard({
   title: string;
   description: string;
   dark?: boolean;
+  hoverBlue?: boolean;
   children?: React.ReactNode;
 }) {
   return (
     <div
       className={`lift flex min-w-0 flex-col items-start rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] hover:drop-shadow-[0_18px_30px_rgba(15,23,42,0.12)] sm:p-[24.8px] ${
         dark ? "bg-[#0047e0]" : "bg-white"
-      } ${span ? "md:col-span-2" : ""}`}
+      } ${hoverBlue ? "b-hoverblue" : ""} ${span ? "md:col-span-2" : ""}`}
     >
-      <Image src={icon} alt="" width={22} height={22} className="size-[22px]" />
+      <Image src={icon} alt="" width={22} height={22} className="b-icon size-[22px]" />
       <h3
         className={`mt-3.5 text-[17px] font-semibold leading-[22.1px] tracking-[-0.425px] ${
           dark ? "text-white" : "text-[#111827]"
@@ -43,14 +45,14 @@ function FeatureCard({
 }
 
 const LAB_BARS = [
-  { label: "RAG", h: 20, color: "#3b82f6", opacity: 0.75 },
-  { label: "LLM", h: 28, color: "#6366f1", opacity: 0.95 },
-  { label: "SLM", h: 17, color: "#3b82f6", opacity: 0.75 },
-  { label: "AIOps", h: 35, color: "#06b6d4", opacity: 0.95 },
-  { label: "MLOps", h: 24, color: "#3b82f6", opacity: 0.75 },
-  { label: "LLMOps", h: 40, color: "#6366f1", opacity: 0.95 },
-  { label: "MLFlow", h: 30, color: "#06b6d4", opacity: 0.75 },
-  { label: "AI", h: 36, color: "#3b82f6", opacity: 0.95 },
+  { label: "RAG", h: 20, color: "#6b9af7" },
+  { label: "LLM", h: 33, color: "#6a5cf0" },
+  { label: "SLM", h: 19, color: "#6b9af7" },
+  { label: "AIOps", h: 40, color: "#18c2ce" },
+  { label: "MLOps", h: 23, color: "#6b9af7" },
+  { label: "LLMOps", h: 45, color: "#6a5cf0" },
+  { label: "MLFlow", h: 35, color: "#54c8dd" },
+  { label: "AI", h: 39, color: "#3b7af5" },
 ];
 
 const MENTORS = [
@@ -68,12 +70,13 @@ const PLACEMENT_ROLES = [
   { company: "Stripe", role: "Analytics Lead", accent: "#7c3aed" },
 ];
 
+/** Heights are % of the chart box so the grow-in animation scales with it. */
 const PLACEMENT_BARS = [
-  { label: "Capstone Projects", h: 24, color: "#3b82f6", opacity: 0.75 },
-  { label: "Domain Specialization", h: 48, color: "#6366f1", opacity: 0.95 },
-  { label: "Resume Preparation", h: 96, color: "#f59e0b", opacity: 0.95 },
-  { label: "Mock Interviews", h: 150, color: "#ffd700", opacity: 0.95 },
-  { label: "Job Referrals", h: 172, color: "#5edf2d", opacity: 0.95 },
+  { label: "Capstone Projects", h: "10%", color: "#6ba3f8" },
+  { label: "Domain Specialization", h: "26%", color: "#6a5cf0" },
+  { label: "Resume Preparation", h: "47%", color: "#f5990b" },
+  { label: "Mock Interviews", h: "66%", color: "#fdd41c" },
+  { label: "Job Referrals", h: "81%", color: "#55d33b" },
 ];
 
 const REACH_STATS = [
@@ -146,7 +149,7 @@ export default function WhyLearnbaySection() {
         </div>
 
         {/* Bento grid */}
-        <div className="mt-12 grid gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        <div className="fx-stagger mt-12 grid gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {/* AI Labs Access */}
           <FeatureCard
             span
@@ -154,15 +157,19 @@ export default function WhyLearnbaySection() {
             title="AI Labs Access"
             description="Utilize enterprise-grade GPU infrastructure for training, develop in cloud-based notebooks, experiment with cutting-edge AI models, and deploy AI applications ready for production."
           >
-            <div className="flex h-16 items-end gap-[3px] rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] px-3 pb-3">
-              {LAB_BARS.map((bar) => (
-                <div key={bar.label} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+            <div className="flex h-24 items-end gap-[3px] rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] px-3 pb-3">
+              {LAB_BARS.map((bar, i) => (
+                <div
+                  key={bar.label}
+                  className="gpu-bar flex min-w-0 flex-1 flex-col items-center gap-1"
+                  style={{ "--d": `${i * 0.35}s` } as React.CSSProperties}
+                >
                   <span className="truncate font-display text-[9px] font-medium uppercase leading-none tracking-[0.1em] text-[#9ca3af]">
                     {bar.label}
                   </span>
-                  <div
-                    className="w-full rounded"
-                    style={{ height: bar.h, backgroundColor: bar.color, opacity: bar.opacity }}
+                  <i
+                    className="block w-full rounded"
+                    style={{ height: bar.h, backgroundColor: bar.color }}
                   />
                 </div>
               ))}
@@ -287,15 +294,18 @@ export default function WhyLearnbaySection() {
                 ))}
               </div>
 
-              <div className="flex items-end gap-1.5 sm:gap-2">
+              <div className="grow-chart flex h-[200px] items-stretch gap-1.5 sm:h-[240px] sm:gap-2">
                 {PLACEMENT_BARS.map((bar) => (
-                  <div key={bar.label} className="flex min-w-0 flex-1 flex-col gap-2">
+                  <div
+                    key={bar.label}
+                    className="flex min-w-0 flex-1 flex-col justify-end gap-2"
+                  >
                     <p className="text-[10px] font-bold leading-[13px] tracking-[-0.11px] text-[#6b7280] sm:text-[11px] sm:leading-4">
                       {bar.label}
                     </p>
-                    <div
-                      className="w-full rounded"
-                      style={{ height: bar.h, backgroundColor: bar.color, opacity: bar.opacity }}
+                    <i
+                      className="block w-full shrink-0 rounded"
+                      style={{ "--h": bar.h, backgroundColor: bar.color } as React.CSSProperties}
                     />
                   </div>
                 ))}
@@ -335,6 +345,7 @@ export default function WhyLearnbaySection() {
 
           {/* Mock Interviews */}
           <FeatureCard
+            hoverBlue
             icon="/figma/bento-icon-interviews.svg"
             title="Mock Interviews"
             description="Participate in a live technical and behavioral interview with senior engineers and receive structured feedback after each round."
@@ -346,7 +357,7 @@ export default function WhyLearnbaySection() {
               ].map((block) => (
                 <div
                   key={block.label}
-                  className="flex min-w-0 flex-1 flex-col items-start rounded-xl px-3 py-2.5"
+                  className="b-panel flex min-w-0 flex-1 flex-col items-start rounded-xl px-3 py-2.5"
                   style={{ backgroundColor: block.bg, border: `0.5px solid ${block.border}` }}
                 >
                   <span
@@ -363,11 +374,12 @@ export default function WhyLearnbaySection() {
 
           {/* Live Cohorts */}
           <FeatureCard
+            hoverBlue
             icon="/figma/bento-icon-cohorts.svg"
             title="Live Cohorts"
             description="Participate in simultaneous lessons with your chosen peer group. Join us in the connected network for group activities and lessons on an ever-increasing basis."
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] px-3 py-3">
+            <div className="b-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border-[0.5px] border-[rgba(15,23,42,0.05)] bg-[#fafafa] px-3 py-3">
               <div className="min-w-0">
                 <p className="text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#111827]">
                   Upcoming Cohort

@@ -7,8 +7,9 @@ const STEPS = [
     body: "Resume built with your new AI skill stack, tailored for ATS.",
     icon: "/figma/journey-01.svg",
     color: "#2563eb",
-    tint: "rgba(37, 99, 235, 0.094)",
-    shadow: "rgba(37,99,235,0.13)",
+    tint: "#e3ebfd",
+    border: "#5b8bf3",
+    glow: "rgba(59,110,240,0.35)",
   },
   {
     step: "STEP 02",
@@ -16,8 +17,9 @@ const STEPS = [
     body: "A GitHub profile and project portfolio curated by career coaches.",
     icon: "/figma/journey-02.svg",
     color: "#7c3aed",
-    tint: "rgba(124, 58, 237, 0.094)",
-    shadow: "rgba(124,58,237,0.13)",
+    tint: "#efe8fd",
+    border: "#9d75f0",
+    glow: "rgba(139,92,246,0.30)",
   },
   {
     step: "STEP 03",
@@ -25,8 +27,9 @@ const STEPS = [
     body: "An industry-partnered project that will be the centrepiece of your portfolio.",
     icon: "/figma/journey-03.svg",
     color: "#06b6d4",
-    tint: "rgba(6, 182, 212, 0.094)",
-    shadow: "rgba(6,182,212,0.13)",
+    tint: "#e2f7fb",
+    border: "#3ec9df",
+    glow: "rgba(34,193,220,0.30)",
   },
   {
     step: "STEP 04",
@@ -34,8 +37,9 @@ const STEPS = [
     body: "Five interview rounds with industry experts covering technical skills, system design, and HR.",
     icon: "/figma/journey-04.svg",
     color: "#f59e0b",
-    tint: "rgba(245, 158, 11, 0.094)",
-    shadow: "rgba(245,158,11,0.13)",
+    tint: "#fdf3e0",
+    border: "#f0b357",
+    glow: "rgba(242,165,22,0.30)",
   },
   {
     step: "STEP 05",
@@ -43,8 +47,9 @@ const STEPS = [
     body: "1,200+ applications through our automated placement pipeline.",
     icon: "/figma/journey-05.svg",
     color: "#10b981",
-    tint: "rgba(16, 185, 129, 0.094)",
-    shadow: "rgba(16,185,129,0.13)",
+    tint: "#e4f8ee",
+    border: "#41cd8c",
+    glow: "rgba(18,183,106,0.30)",
   },
   {
     step: "STEP 06",
@@ -52,8 +57,9 @@ const STEPS = [
     body: "6 weeks on average to your first offer letter post-graduation.",
     icon: "/figma/journey-06.svg",
     color: "#f97316",
-    tint: "rgba(249, 115, 22, 0.094)",
-    shadow: "rgba(249,115,22,0.13)",
+    tint: "#fdeee2",
+    border: "#f0913c",
+    glow: "rgba(232,119,46,0.35)",
   },
 ];
 
@@ -85,42 +91,43 @@ export default function PlacementSection() {
         <div className="relative mt-14 lg:mt-[72px]">
           {/* Connector rail — spans medallion centre to medallion centre */}
           <div
-            className="absolute left-[8.333%] right-[8.333%] top-10 hidden h-0.5 rounded-full lg:block"
+            className="absolute left-[8.333%] right-[8.333%] top-[44px] hidden h-0.5 rounded-full lg:block"
             aria-hidden
             style={{
               backgroundImage:
-                "linear-gradient(to right, #2563eb 0%, #7c3aed 20%, #06b6d4 40%, #f59e0b 60%, #10b981 80%, #f97316 100%)",
+                "linear-gradient(to right, #3b82f6 0%, #8b5cf6 20%, #22c1dc 40%, #f2a516 60%, #12b76a 80%, #e8772e 100%)",
             }}
           />
 
-          <div className="relative grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="fx-stagger relative grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
             {STEPS.map((s) => (
               <div key={s.step} className="group flex min-w-0 flex-col items-center text-center">
                 <div
-                  className="relative size-20 shrink-0 rounded-3xl transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105"
+                  className="relative flex size-[76px] shrink-0 items-center justify-center rounded-[26px] border-2 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 sm:size-[88px]"
                   style={{
-                    backgroundImage: `linear-gradient(135deg, ${s.tint} 0%, #ffffff 100%)`,
+                    backgroundColor: s.tint,
+                    borderColor: s.border,
+                    boxShadow: `0 0 34px ${s.glow}`,
                   }}
                 >
-                  <div
-                    className="absolute inset-0 rounded-3xl border-2"
-                    style={{ borderColor: s.color, boxShadow: `0 8px 24px ${s.shadow}` }}
-                  />
                   <Image
                     src={s.icon}
                     alt=""
-                    width={26}
-                    height={26}
-                    className="absolute left-1/2 top-1/2 size-[26px] -translate-x-1/2 -translate-y-1/2"
+                    width={34}
+                    height={34}
+                    className="size-[30px] sm:size-[34px]"
                   />
                 </div>
-                <p className="mt-5 font-mono text-[10px] leading-4 tracking-[0.1em] text-[#64748b]">
+                <p className="mt-6 font-mono text-[11px] uppercase leading-4 tracking-[0.25em] text-[#98a2b3] sm:text-xs">
                   {s.step}
                 </p>
-                <p className="mt-1.5 font-display text-[15px] font-extrabold leading-6 tracking-[-0.15px] text-[#0f172a]">
+                {/* two lines reserved so every description starts on the same baseline */}
+                <h3 className="mt-2.5 flex min-h-[2.5em] items-start justify-center font-display text-[clamp(1rem,0.82rem+0.5vw,1.25rem)] font-extrabold leading-[1.25] text-[#0f172a]">
                   {s.title}
+                </h3>
+                <p className="mt-2.5 max-w-[26ch] text-[clamp(0.8125rem,0.75rem+0.25vw,0.9375rem)] leading-[1.55] text-[#64748b]">
+                  {s.body}
                 </p>
-                <p className="mt-2 max-w-[28ch] text-[12.5px] leading-5 text-[#64748b]">{s.body}</p>
               </div>
             ))}
           </div>

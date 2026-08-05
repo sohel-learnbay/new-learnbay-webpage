@@ -147,7 +147,7 @@ export default function ProgramsSection() {
         </div>
 
         <div
-          className="program-grid mt-12 lg:mt-14"
+          className="program-grid fx-stagger mt-12 lg:mt-14"
           style={{ "--program-cols": TRACKS[active] } as React.CSSProperties}
           onMouseLeave={() => setActive(0)}
         >

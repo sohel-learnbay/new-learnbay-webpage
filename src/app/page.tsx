@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import ScrollFx from "@/components/ScrollFx";
 import Hero from "@/components/sections/Hero";
 import TrustSection from "@/components/sections/TrustSection";
 import PersonaSection from "@/components/sections/PersonaSection";
@@ -16,6 +17,7 @@ import Footer from "@/components/sections/Footer";
 export default function Home() {
   return (
     <div className="relative w-full">
+      <ScrollFx />
       <Nav />
       <main>
         <Hero />

@@ -171,7 +171,7 @@ export default function AlumniSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <div className="fx-stagger mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {CARDS.map((card, i) => {
             if (card.kind === "video") return <VideoStory key={i} card={card} />;
             if (card.kind === "outcome") return <OutcomeStory key={i} card={card} />;
