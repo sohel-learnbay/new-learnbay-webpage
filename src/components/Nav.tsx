@@ -33,7 +33,7 @@ export default function Nav() {
 
   return (
     <header className="absolute inset-x-0 top-3 z-50 sm:top-4">
-      <div className="shell">
+      <div className="shell-wide">
         <nav className="relative flex h-16 items-center gap-6 rounded-2xl border border-[#e8edf5] bg-white/80 px-4 backdrop-blur-md transition-shadow duration-300 sm:h-[70px] sm:rounded-[20px] sm:px-6 lg:gap-10 lg:px-[29px] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)]">
           {/* Logo — 146x30 clip window over a 159.664x74.773 source, per design */}
           <a href="#" className="relative block h-[26px] w-[126px] shrink-0 overflow-hidden sm:h-[30px] sm:w-[146px]">

@@ -2,11 +2,36 @@ import Image from "next/image";
 
 /** Inner crop geometry captured from each Figma image fill (145:2273–2277). */
 const PARTNER_LOGOS = [
-  { src: "/figma/logo-nasscom.png", alt: "nasscom", ratio: 178 / 30, inner: "inset-0 size-full object-cover" },
-  { src: "/figma/logo-ibm.png", alt: "IBM", ratio: 80 / 30, inner: "inset-0 size-full object-cover" },
-  { src: "/figma/logo-woolf.png", alt: "Woolf", ratio: 138 / 30, inner: "h-[241.02%] left-0 top-[-72.6%] w-full" },
-  { src: "/figma/logo-microsoft.png", alt: "Microsoft", ratio: 122 / 30, inner: "h-[479.45%] left-[-9.09%] top-[-190.41%] w-[117.85%]" },
-  { src: "/figma/logo-iitpatna.png", alt: "IIT Patna", ratio: 104 / 30, inner: "inset-0 size-full object-cover" },
+  {
+    src: "/figma/logo-nasscom.png",
+    alt: "nasscom",
+    ratio: 178 / 30,
+    inner: "inset-0 size-full object-cover",
+  },
+  {
+    src: "/figma/logo-ibm.png",
+    alt: "IBM",
+    ratio: 80 / 30,
+    inner: "inset-0 size-full object-cover",
+  },
+  {
+    src: "/figma/logo-woolf.png",
+    alt: "Woolf",
+    ratio: 138 / 30,
+    inner: "h-[241.02%] left-0 top-[-72.6%] w-full",
+  },
+  {
+    src: "/figma/logo-microsoft.png",
+    alt: "Microsoft",
+    ratio: 122 / 30,
+    inner: "h-[479.45%] left-[-9.09%] top-[-190.41%] w-[117.85%]",
+  },
+  {
+    src: "/figma/logo-iitpatna.png",
+    alt: "IIT Patna",
+    ratio: 104 / 30,
+    inner: "inset-0 size-full object-cover",
+  },
 ];
 
 const SKILL_BARS = [
@@ -22,31 +47,69 @@ const MENTOR_AVATARS = [
   { initial: "+8", color: "#f59e0b" },
 ];
 
-const HIRING_PARTNERS = ["Google", "Microsoft", "Amazon", "IBM", "Adobe", "Salesforce", "450+"];
+const HIRING_PARTNERS = [
+  "Google",
+  "Microsoft",
+  "Amazon",
+  "IBM",
+  "Adobe",
+  "Salesforce",
+  "450+",
+];
 
+/* Top offsets are fixed px (design y=117/120) so the chips always clear the
+   nav card, which floats over the hero and is 1280px wide on desktop. */
 const GLASS_CHIPS = [
-  { label: "GenAI", color: "#2563eb", className: "left-[42%] top-[6%]", delay: 0 },
-  { label: "Agentic AI", color: "#7c3aed", className: "right-[2%] top-[5%]", delay: 1.2 },
-  { label: "LLMOps", color: "#06b6d4", className: "left-[46%] bottom-[3%]", delay: 2.4 },
+  {
+    label: "GenAI",
+    color: "#2563eb",
+    className: "left-[44%] top-[118px]",
+    delay: 0,
+  },
+  {
+    label: "Agentic AI",
+    color: "#7c3aed",
+    className: "right-[3%] top-[116px]",
+    delay: 1.2,
+  },
+  {
+    label: "LLMOps",
+    color: "#06b6d4",
+    className: "left-[51%] bottom-[4%]",
+    delay: 2.4,
+  },
 ];
 
 function Blob({ className, color }: { className: string; color: string }) {
   return (
     <div
       className={`pointer-events-none absolute rounded-full ${className}`}
-      style={{ background: `radial-gradient(closest-side, ${color} 0%, transparent 100%)` }}
+      style={{
+        background: `radial-gradient(closest-side, ${color} 0%, transparent 100%)`,
+      }}
     />
   );
 }
 
-function GlassChip({ label, color, className, delay }: (typeof GLASS_CHIPS)[number]) {
+function GlassChip({
+  label,
+  color,
+  className,
+  delay,
+}: (typeof GLASS_CHIPS)[number]) {
   return (
     <div
       className={`animate-float absolute z-10 hidden items-center gap-1.5 rounded-full bg-white/80 px-4 py-2 shadow-[0_4px_20px_rgba(15,23,42,0.07)] backdrop-blur-sm md:flex ${className}`}
       style={{ border: `1px solid ${color}30`, animationDelay: `${delay}s` }}
     >
-      <span className="size-1.5 shrink-0 rounded-sm" style={{ backgroundColor: color }} />
-      <span className="whitespace-nowrap font-mono text-[11px] font-bold leading-4" style={{ color }}>
+      <span
+        className="size-1.5 shrink-0 rounded-sm"
+        style={{ backgroundColor: color }}
+      />
+      <span
+        className="whitespace-nowrap font-mono text-[11px] font-bold leading-4"
+        style={{ color }}
+      >
         {label}
       </span>
     </div>
@@ -72,17 +135,27 @@ function HeroDashboard() {
         {/* Salary growth projection */}
         <div
           className="relative overflow-hidden rounded-2xl p-5"
-          style={{ backgroundImage: "linear-gradient(162.17deg, #0f172a 0%, #1e293b 100%)" }}
+          style={{
+            backgroundImage:
+              "linear-gradient(162.17deg, #0f172a 0%, #1e293b 100%)",
+          }}
         >
-          <div className="absolute -top-5 right-2 size-28 rounded-full bg-[rgba(37,99,235,0.3)] blur-[30px]" aria-hidden />
+          <div
+            className="absolute -top-5 right-2 size-28 rounded-full bg-[rgba(37,99,235,0.3)] blur-[30px]"
+            aria-hidden
+          />
           <p className="relative font-mono text-[10px] uppercase leading-4 tracking-[1.2px] text-white/50">
             Salary Growth Projection
           </p>
 
           <div className="relative mt-3 flex items-center gap-3 sm:gap-5">
             <div className="shrink-0">
-              <p className="font-mono text-[11px] leading-4 text-white/50">Current</p>
-              <p className="font-display text-2xl font-extrabold leading-tight text-white sm:text-[26px]">₹12L</p>
+              <p className="font-mono text-[11px] leading-4 text-white/50">
+                Current
+              </p>
+              <p className="font-display text-2xl font-extrabold leading-tight text-white sm:text-[26px]">
+                ₹12L
+              </p>
             </div>
             <div className="relative h-0.5 min-w-0 flex-1 rounded-full bg-white/15">
               {/* The arrow sits inside the fill, so it rides the end as it grows */}
@@ -100,8 +173,12 @@ function HeroDashboard() {
               </div>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-mono text-[11px] leading-4 text-white/50">Potential</p>
-              <p className="font-display text-2xl font-extrabold leading-tight text-[#06b6d4] sm:text-[26px]">₹35L+</p>
+              <p className="font-mono text-[11px] leading-4 text-white/50">
+                Potential
+              </p>
+              <p className="font-display text-2xl font-extrabold leading-tight text-[#06b6d4] sm:text-[26px]">
+                ₹35L+
+              </p>
             </div>
           </div>
 
@@ -126,8 +203,12 @@ function HeroDashboard() {
             {SKILL_BARS.map((bar, i) => (
               <div key={bar.label} className={i === 0 ? "mt-3.5" : "mt-2.5"}>
                 <div className="flex items-start justify-between">
-                  <span className="text-[11px] font-medium leading-4 text-[#0f172a]">{bar.label}</span>
-                  <span className="font-mono text-[10px] leading-4 text-[#64748b]">{bar.pct}%</span>
+                  <span className="text-[11px] font-medium leading-4 text-[#0f172a]">
+                    {bar.label}
+                  </span>
+                  <span className="font-mono text-[10px] leading-4 text-[#64748b]">
+                    {bar.pct}%
+                  </span>
                 </div>
                 <div className="mt-1 h-1.5 w-full rounded-full bg-[#e8edf5]">
                   <div
@@ -150,8 +231,12 @@ function HeroDashboard() {
                 Live Now
               </span>
             </div>
-            <p className="mt-3.5 font-display text-sm font-bold leading-5 text-[#0f172a]">Mentor Session</p>
-            <p className="mt-1 text-xs leading-[18px] text-[#64748b]">Agentic AI — RAG Pipelines</p>
+            <p className="mt-3.5 font-display text-sm font-bold leading-5 text-[#0f172a]">
+              Mentor Session
+            </p>
+            <p className="mt-1 text-xs leading-[18px] text-[#64748b]">
+              Agentic AI — RAG Pipelines
+            </p>
             <div className="mt-3.5 flex items-start">
               {MENTOR_AVATARS.map((avatar, i) => (
                 <span
@@ -170,14 +255,28 @@ function HeroDashboard() {
 
         {/* IBM SkillsBuild certificate */}
         <div className="flex items-center gap-4 rounded-2xl border-2 border-[#e8edf5] bg-white p-4 sm:p-5">
-          <Image src="/figma/ibm-skillsbuild.svg" alt="IBM SkillsBuild" width={48} height={48} className="size-12 shrink-0" />
+          <Image
+            src="/figma/ibm-skillsbuild.svg"
+            alt="IBM SkillsBuild"
+            width={48}
+            height={48}
+            className="size-12 shrink-0"
+          />
           <div className="min-w-0 flex-1">
-            <p className="font-display text-[13px] font-bold leading-5 text-[#0f172a]">IBM SkillsBuild Certificate</p>
+            <p className="font-display text-[13px] font-bold leading-5 text-[#0f172a]">
+              IBM SkillsBuild Certificate
+            </p>
             <p className="mt-0.5 text-[11px] leading-4 text-[#64748b]">
               Applied AI Professional · Issued upon graduation
             </p>
           </div>
-          <Image src="/figma/icon-award.svg" alt="" width={18} height={18} className="size-[18px] shrink-0" />
+          <Image
+            src="/figma/icon-award.svg"
+            alt=""
+            width={18}
+            height={18}
+            className="size-[18px] shrink-0"
+          />
         </div>
 
         {/* Latest placement */}
@@ -214,7 +313,10 @@ function HeroDashboard() {
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
           {HIRING_PARTNERS.map((name) => (
-            <span key={name} className="font-display text-xs font-bold leading-[18px] text-[#1e293b] opacity-60">
+            <span
+              key={name}
+              className="font-display text-xs font-bold leading-[18px] text-[#1e293b] opacity-60"
+            >
               {name}
             </span>
           ))}
@@ -228,16 +330,27 @@ export default function Hero() {
   return (
     <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-12 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
       {/* Ambient gradient blobs */}
-      <Blob className="right-[-20%] top-[-30%] size-[min(900px,110vw)] blur-[50px]" color="rgba(37,99,235,0.09)" />
-      <Blob className="bottom-[-10%] left-[-25%] size-[min(700px,90vw)] blur-[70px]" color="rgba(124,58,237,0.07)" />
-      <Blob className="bottom-[10%] right-[10%] size-[min(480px,70vw)] blur-[48px]" color="rgba(37,99,235,0.1)" />
+      <Blob
+        className="right-[-20%] top-[-30%] size-[min(900px,110vw)] blur-[50px]"
+        color="rgba(37,99,235,0.09)"
+      />
+      <Blob
+        className="bottom-[-10%] left-[-25%] size-[min(700px,90vw)] blur-[70px]"
+        color="rgba(124,58,237,0.07)"
+      />
+      <Blob
+        className="bottom-[10%] right-[10%] size-[min(480px,70vw)] blur-[48px]"
+        color="rgba(37,99,235,0.1)"
+      />
 
       {GLASS_CHIPS.map((chip) => (
         <GlassChip key={chip.label} {...chip} />
       ))}
 
-      <div className="shell relative">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:gap-12 xl:gap-16">
+      <div className="shell-wide relative">
+        {/* Design insets the copy to x=108 and runs the dashboard out to x=1384,
+            so the band is deliberately asymmetric on large screens. */}
+        <div className="grid items-center gap-10 lg:-mr-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:gap-12 lg:pl-7 xl:gap-[112px]">
           {/* Copy */}
           <div className="min-w-0 max-w-[620px]">
             <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.18em] text-[#ff8a3d]">
@@ -259,19 +372,30 @@ export default function Hero() {
             </h1>
 
             <p className="mt-6 text-lead text-[#64748b]">
-              Achieve <span className="font-semibold text-[#0f172a]">AI readiness</span> with{" "}
-              <span className="font-semibold text-[#0f172a]">Learnbay&apos;s AI-first</span> online
-              courses designed for working professionals. Gain{" "}
-              <span className="font-semibold text-[#0f172a]">domain-specific</span> expertise through
-              industry-led training, live mentorship, hands-on projects, and real-world AI
-              applications to build, deploy, and lead with AI.
+              Achieve{" "}
+              <span className="font-semibold text-[#0f172a]">AI readiness</span>{" "}
+              with{" "}
+              <span className="font-semibold text-[#0f172a]">
+                Learnbay&apos;s AI-first
+              </span>{" "}
+              online courses designed for working professionals. Gain{" "}
+              <span className="font-semibold text-[#0f172a]">
+                domain-specific
+              </span>{" "}
+              expertise through industry-led training, live mentorship, hands-on
+              projects, and real-world AI applications to build, deploy, and
+              lead with AI.
             </p>
 
             <div className="mt-7 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#e8edf5] bg-white/90 px-4 py-3 shadow-[0_4px_20px_rgba(15,23,42,0.07)]">
-              <span className="shrink-0 text-sm font-bold leading-5 text-[#2563eb]">▸</span>
+              <span className="shrink-0 text-sm font-bold leading-5 text-[#2563eb]">
+                ▸
+              </span>
               <p className="text-[13.5px] font-bold leading-5 text-[#64748b]">
                 India&apos;s Leading{" "}
-                <span className="text-[#2861eb]">Project-Based AI Upskilling Platform</span>
+                <span className="text-[#2861eb]">
+                  Project-Based AI Upskilling Platform
+                </span>
               </p>
             </div>
 
@@ -280,14 +404,21 @@ export default function Hero() {
                 href="#"
                 className="sheen group flex h-14 items-center justify-center gap-2.5 rounded-full px-8 drop-shadow-[0_8px_14px_rgba(37,99,235,0.32)] transition-all duration-300 hover:-translate-y-1"
                 style={{
-                  backgroundImage: "linear-gradient(177.82deg, #2563eb 6.57%, #4f46e5 93.43%)",
+                  backgroundImage:
+                    "linear-gradient(177.82deg, #2563eb 6.57%, #4f46e5 93.43%)",
                 }}
               >
                 <span className="whitespace-nowrap font-display text-[15px] font-bold text-white">
                   Get a Free Expert Callback
                 </span>
                 <span className="flex size-[21px] shrink-0 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1">
-                  <Image src="/figma/arrow-right-white.svg" alt="" width={9} height={9} className="size-2 max-w-none" />
+                  <Image
+                    src="/figma/arrow-right-white.svg"
+                    alt=""
+                    width={9}
+                    height={9}
+                    className="size-2 max-w-none"
+                  />
                 </span>
               </a>
 
@@ -298,7 +429,13 @@ export default function Hero() {
                 <span className="whitespace-nowrap font-display text-[15px] font-semibold text-[#0f172a]">
                   Find My Program
                 </span>
-                <Image src="/figma/arrow-right-dark.svg" alt="" width={9} height={9} className="size-2 max-w-none shrink-0" />
+                <Image
+                  src="/figma/arrow-right-dark.svg"
+                  alt=""
+                  width={9}
+                  height={9}
+                  className="size-2 max-w-none shrink-0"
+                />
               </a>
             </div>
           </div>
@@ -310,7 +447,7 @@ export default function Hero() {
         </div>
 
         {/* Accreditation logos */}
-        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-6 sm:gap-x-12 lg:mt-16">
+        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-6 sm:gap-x-12 lg:-ml-8 lg:mt-16">
           {PARTNER_LOGOS.map((logo) => (
             <span
               key={logo.alt}
