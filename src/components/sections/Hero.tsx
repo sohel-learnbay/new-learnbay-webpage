@@ -328,7 +328,7 @@ function HeroDashboard() {
 
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-12 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
+    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-12 pt-28 sm:pt-32 lg:pb-20 lg:pt-[152px]">
       {/* Ambient gradient blobs */}
       <Blob
         className="right-[-20%] top-[-30%] size-[min(900px,110vw)] blur-[50px]"
@@ -350,9 +350,9 @@ export default function Hero() {
       <div className="shell-wide relative">
         {/* Design insets the copy to x=108 and runs the dashboard out to x=1384,
             so the band is deliberately asymmetric on large screens. */}
-        <div className="grid items-center gap-10 lg:-mr-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:gap-12 lg:pl-7 xl:gap-[112px]">
+        <div className="grid items-start gap-10 lg:-mr-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0 lg:pl-7 xl:gap-x-[112px]">
           {/* Copy */}
-          <div className="min-w-0 max-w-[620px]">
+          <div className="min-w-0 max-w-[620px] lg:col-start-1 lg:row-start-1">
             <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.18em] text-[#ff8a3d]">
               AI Is Now a Core Workplace Skill
             </p>
@@ -440,30 +440,31 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Dashboard */}
-          <div className="w-full min-w-0 lg:justify-self-end">
+          {/* Dashboard — spans both rows so the logos tuck in beside it */}
+          <div className="relative z-10 w-full min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[65px] lg:justify-self-end">
             <HeroDashboard />
+          </div>
+
+          {/* Accreditation logos — under the copy, beside the dashboard */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-6 sm:gap-x-12 lg:col-start-1 lg:row-start-2 lg:-ml-8 lg:mt-[69px] lg:w-max lg:flex-nowrap">
+            {PARTNER_LOGOS.map((logo) => (
+              <span
+                key={logo.alt}
+                className="group/logo relative block h-6 shrink-0 overflow-hidden sm:h-[30px]"
+                style={{ aspectRatio: logo.ratio }}
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={200}
+                  height={30}
+                  className={`pointer-events-none absolute max-w-none opacity-70 grayscale transition duration-300 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 ${logo.inner}`}
+                />
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Accreditation logos */}
-        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-6 sm:gap-x-12 lg:-ml-8 lg:mt-16">
-          {PARTNER_LOGOS.map((logo) => (
-            <span
-              key={logo.alt}
-              className="group/logo relative block h-6 shrink-0 overflow-hidden sm:h-[30px]"
-              style={{ aspectRatio: logo.ratio }}
-            >
-              <Image
-                src={logo.src}
-                alt={logo.alt}
-                width={200}
-                height={30}
-                className={`pointer-events-none absolute max-w-none opacity-70 grayscale transition duration-300 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 ${logo.inner}`}
-              />
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );
