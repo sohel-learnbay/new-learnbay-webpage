@@ -357,8 +357,8 @@ export default function Hero() {
               AI Is Now a Core Workplace Skill
             </p>
 
-            <h1 className="mt-5 font-display text-hero font-extrabold tracking-[-0.035em] text-[#0f172a]">
-              Become{" "}
+            <h1 className="mt-5 font-display text-hero font-semibold tracking-[-0.035em] text-[#0f172a]">
+              Build{" "}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -368,7 +368,7 @@ export default function Hero() {
               >
                 AI-Ready
               </span>{" "}
-              with industry-led, domain-specific training.
+              Skills with Domain-Specific Training
             </h1>
 
             <p className="mt-6 text-lead text-[#64748b]">
@@ -378,13 +378,12 @@ export default function Hero() {
               <span className="font-semibold text-[#0f172a]">
                 Learnbay&apos;s AI-first
               </span>{" "}
-              online courses designed for working professionals. Gain{" "}
+              online courses tailored for professionals.{" "}
               <span className="font-semibold text-[#0f172a]">
-                domain-specific
+                Develop domain expertise
               </span>{" "}
-              expertise through industry-led training, live mentorship, hands-on
-              projects, and real-world AI applications to build, deploy, and
-              lead with AI.
+              through industry-led training, mentorship, and real-world AI
+              projects.
             </p>
 
             <div className="mt-7 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#e8edf5] bg-white/90 px-4 py-3 shadow-[0_4px_20px_rgba(15,23,42,0.07)]">
@@ -464,7 +463,6 @@ export default function Hero() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

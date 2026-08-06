@@ -5,23 +5,58 @@ import { useEffect, useRef, useState } from "react";
 
 const FEATURES = [
   { icon: "/figma/colab-icon-terminal.svg", label: "Prompt Engineering Lab" },
-  { icon: "/figma/colab-icon-branch.svg", label: "Agent Orchestration Workshop" },
-  { icon: "/figma/colab-icon-box.svg", label: "Deploy to production with AWS / GCP" },
+  {
+    icon: "/figma/colab-icon-branch.svg",
+    label: "Agent Orchestration Workshop",
+  },
+  {
+    icon: "/figma/colab-icon-box.svg",
+    label: "Deploy to production with AWS / GCP",
+  },
 ];
 
 const FRAMEWORKS = [
   { src: "/figma/fw-langchain.svg", alt: "LangChain", ratio: 122.219 / 22.117 },
-  { src: "/figma/fw-llamaindex.svg", alt: "LlamaIndex", ratio: 135.594 / 20.664 },
+  {
+    src: "/figma/fw-llamaindex.svg",
+    alt: "LlamaIndex",
+    ratio: 135.594 / 20.664,
+  },
   { src: "/figma/fw-crewai.svg", alt: "CrewAI", ratio: 82.93 / 28.438 },
   { src: "/figma/fw-openai.png", alt: "OpenAI", ratio: 108.031 / 29.367 },
 ];
 
 const PIPELINE = [
-  { icon: "/figma/step-prompt.svg", label: "Prompt", accent: "#2563eb", border: "rgba(37,99,235,0.19)" },
-  { icon: "/figma/step-model.svg", label: "Model", accent: "#7c3aed", border: "rgba(124,58,237,0.19)" },
-  { icon: "/figma/step-agent.svg", label: "Agent", accent: "#06b6d4", border: "rgba(6,182,212,0.19)" },
-  { icon: "/figma/step-output.svg", label: "Output", accent: "#10b981", border: "rgba(16,185,129,0.19)" },
-  { icon: "/figma/step-deploy.svg", label: "Deploy", accent: "#f59e0b", border: "rgba(245,158,11,0.19)" },
+  {
+    icon: "/figma/step-prompt.svg",
+    label: "Prompt",
+    accent: "#2563eb",
+    border: "rgba(37,99,235,0.19)",
+  },
+  {
+    icon: "/figma/step-model.svg",
+    label: "Model",
+    accent: "#7c3aed",
+    border: "rgba(124,58,237,0.19)",
+  },
+  {
+    icon: "/figma/step-agent.svg",
+    label: "Agent",
+    accent: "#06b6d4",
+    border: "rgba(6,182,212,0.19)",
+  },
+  {
+    icon: "/figma/step-output.svg",
+    label: "Output",
+    accent: "#10b981",
+    border: "rgba(16,185,129,0.19)",
+  },
+  {
+    icon: "/figma/step-deploy.svg",
+    label: "Deploy",
+    accent: "#f59e0b",
+    border: "rgba(245,158,11,0.19)",
+  },
 ];
 
 /** Scripted demo log — illustrative of an AI Co-Lab run, not a live execution. */
@@ -57,10 +92,13 @@ export default function CoLabSection() {
     setRunning(true);
     RUN_LOG.forEach((_, i) => {
       timers.current.push(
-        setTimeout(() => {
-          setLines(i + 1);
-          if (i === RUN_LOG.length - 1) setRunning(false);
-        }, 420 * (i + 1)),
+        setTimeout(
+          () => {
+            setLines(i + 1);
+            if (i === RUN_LOG.length - 1) setRunning(false);
+          },
+          420 * (i + 1),
+        ),
       );
     });
   };
@@ -74,9 +112,18 @@ export default function CoLabSection() {
             <div className="flex items-center gap-2.5">
               <span
                 className="flex size-[22px] shrink-0 items-center justify-center rounded-[7px] drop-shadow-[0_2px_4px_rgba(37,99,235,0.3)]"
-                style={{ backgroundImage: "linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)" }}
+                style={{
+                  backgroundImage:
+                    "linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)",
+                }}
               >
-                <Image src="/figma/colab-eyebrow.svg" alt="" width={11} height={11} className="size-[11px]" />
+                <Image
+                  src="/figma/colab-eyebrow.svg"
+                  alt=""
+                  width={11}
+                  height={11}
+                  className="size-[11px]"
+                />
               </span>
               <span className="font-mono text-[10px] leading-4 tracking-[0.5px] text-[#94a3b8]">
                 Build • Test • Deploy AI
@@ -85,7 +132,10 @@ export default function CoLabSection() {
 
             <h2
               className="mt-6 bg-clip-text font-display text-section font-extrabold tracking-[-0.04em] text-transparent"
-              style={{ backgroundImage: "linear-gradient(99.61deg, #355ceb 14%, #584bec 34%)" }}
+              style={{
+                backgroundImage:
+                  "linear-gradient(99.61deg, #355ceb 14%, #584bec 34%)",
+              }}
             >
               AI Co-Lab
             </h2>
@@ -95,15 +145,25 @@ export default function CoLabSection() {
             </p>
 
             <p className="mt-5 max-w-[52ch] text-lead text-[#64748b]">
-              A practical AI workspace designed for deploying production-level projects using real
-              frameworks such as LangChain, LlamaIndex, CrewAI, AutoGen, and more.
+              Hands-on AI workspace where you ship production-grade projects
+              using real frameworks - LangChain, LlamaIndex, CrewAI, AutoGen,
+              and more.
             </p>
 
             <div className="mt-9 flex flex-col gap-3.5">
               {FEATURES.map((feature) => (
-                <div key={feature.label} className="group flex items-center gap-3.5">
+                <div
+                  key={feature.label}
+                  className="group flex items-center gap-3.5"
+                >
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[rgba(37,99,235,0.1)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[rgba(37,99,235,0.18)]">
-                    <Image src={feature.icon} alt="" width={16} height={16} className="size-4" />
+                    <Image
+                      src={feature.icon}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="size-4"
+                    />
                   </span>
                   <span className="text-[15px] font-semibold leading-6 text-[#0f172a] transition-colors duration-300 group-hover:text-[#2563eb]">
                     {feature.label}
@@ -119,7 +179,13 @@ export default function CoLabSection() {
                   className="relative block h-5 shrink-0 opacity-80 transition-opacity duration-300 hover:opacity-100 sm:h-[22px]"
                   style={{ aspectRatio: fw.ratio }}
                 >
-                  <Image src={fw.src} alt={fw.alt} fill sizes="140px" className="object-contain" />
+                  <Image
+                    src={fw.src}
+                    alt={fw.alt}
+                    fill
+                    sizes="140px"
+                    className="object-contain"
+                  />
                 </span>
               ))}
             </div>
@@ -142,8 +208,8 @@ export default function CoLabSection() {
               </p>
               <div className="mt-2 rounded-xl border border-[rgba(37,99,235,0.25)] bg-[rgba(37,99,235,0.1)] px-4 py-3.5 transition-colors duration-300 hover:border-[rgba(37,99,235,0.5)]">
                 <p className="font-mono text-[12px] leading-[20.8px] text-[#7dd3fc] sm:text-[13px]">
-                  &gt; Build a RAG pipeline with LangChain and OpenAI, ingest PDF docs, and expose a
-                  FastAPI endpoint
+                  &gt; Build a RAG pipeline with LangChain and OpenAI, ingest
+                  PDF docs, and expose a FastAPI endpoint
                   <span className="animate-caret ml-0.5 inline-block w-[7px] border-b-2 border-[#7dd3fc] align-middle" />
                 </p>
               </div>
@@ -157,7 +223,10 @@ export default function CoLabSection() {
                 {PIPELINE.map((step, i) => {
                   const active = i === activeStep;
                   return (
-                    <div key={step.label} className="flex min-w-0 flex-1 items-center gap-1.5">
+                    <div
+                      key={step.label}
+                      className="flex min-w-0 flex-1 items-center gap-1.5"
+                    >
                       <button
                         type="button"
                         role="tab"
@@ -169,13 +238,25 @@ export default function CoLabSection() {
                           backgroundColor: active
                             ? `color-mix(in srgb, ${step.accent} 16%, transparent)`
                             : "rgba(255,255,255,0.04)",
-                          boxShadow: active ? `0 6px 18px -8px ${step.accent}` : "none",
+                          boxShadow: active
+                            ? `0 6px 18px -8px ${step.accent}`
+                            : "none",
                         }}
                       >
-                        <Image src={step.icon} alt="" width={14} height={14} className="size-3.5 shrink-0" />
+                        <Image
+                          src={step.icon}
+                          alt=""
+                          width={14}
+                          height={14}
+                          className="size-3.5 shrink-0"
+                        />
                         <span
                           className="truncate font-mono text-[8px] leading-[13.5px] tracking-[0.04em] transition-colors duration-300 sm:text-[9px]"
-                          style={{ color: active ? step.accent : "rgba(255,255,255,0.4)" }}
+                          style={{
+                            color: active
+                              ? step.accent
+                              : "rgba(255,255,255,0.4)",
+                          }}
                         >
                           {step.label}
                         </span>
@@ -184,7 +265,10 @@ export default function CoLabSection() {
                         <span
                           className="hidden h-px w-3 shrink-0 transition-colors duration-300 sm:block"
                           style={{
-                            backgroundColor: i < activeStep ? step.accent : "rgba(255,255,255,0.1)",
+                            backgroundColor:
+                              i < activeStep
+                                ? step.accent
+                                : "rgba(255,255,255,0.1)",
                           }}
                         />
                       )}
@@ -195,7 +279,9 @@ export default function CoLabSection() {
 
               {/* Output */}
               <div className="mt-5 flex min-h-[120px] flex-col overflow-hidden rounded-xl bg-black/30 px-4 py-4 sm:px-5">
-                <p className="font-mono text-[11px] leading-4 text-white/25">{"// Output"}</p>
+                <p className="font-mono text-[11px] leading-4 text-white/25">
+                  {"// Output"}
+                </p>
                 {lines === 0 ? (
                   <p className="mt-2.5 font-mono text-xs leading-[18px] text-white/20">
                     Click Run to execute…
@@ -220,7 +306,8 @@ export default function CoLabSection() {
                 disabled={running}
                 className="sheen mt-4 flex h-11 cursor-pointer items-center justify-center gap-2 self-start rounded-xl px-6 drop-shadow-[0_8px_12px_rgba(37,99,235,0.3)] transition-all duration-300 hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-wait disabled:opacity-70"
                 style={{
-                  backgroundImage: "linear-gradient(176.5deg, #2563eb 7.38%, #7c3aed 92.62%)",
+                  backgroundImage:
+                    "linear-gradient(176.5deg, #2563eb 7.38%, #7c3aed 92.62%)",
                 }}
               >
                 <Image

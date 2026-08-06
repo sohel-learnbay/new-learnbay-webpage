@@ -25,12 +25,13 @@ export default function PersonaSection() {
           <p className="font-mono text-eyebrow font-medium uppercase tracking-[0.3em] text-[#98a2b3]">
             Who is this for · Salary Intelligence
           </p>
-          <h2 className="mt-5 font-manrope text-section-lg font-extrabold tracking-[-0.035em] text-[#101828]">
-            AI Programs Built for Your Career
+          <h2 className="mt-5 font-manrope text-section-lg font-semibold tracking-[-0.035em] text-[#101828]">
+            AI Programs Designed to Support Your Career
           </h2>
           <p className="mt-5 text-lead text-[#667085]">
-            Discover AI-ready skills compensation in your role with industry-verified salary data
-            from over 50 companies, updated quarterly from our placement database.
+            Discover AI-ready skills compensation in your role with
+            industry-verified salary data from over 50 companies, updated
+            quarterly from our placement database.
           </p>
         </div>
 
@@ -79,15 +80,26 @@ export default function PersonaSection() {
             </span>
 
             {/* Re-keyed so the copy re-animates on every selection */}
-            <div key={role.id} className="w-full animate-[reveal-up_0.4s_ease-out_both]">
+            <div
+              key={role.id}
+              className="w-full animate-[reveal-up_0.4s_ease-out_both]"
+            >
               <h3 className="mt-5 font-manrope text-h3 font-extrabold tracking-[-0.032em] text-[#101828]">
                 {role.title}
               </h3>
-              <p className="mt-4 max-w-[46ch] text-lead text-[#667085]">{role.description}</p>
+              <p className="mt-4 max-w-[46ch] text-lead text-[#667085]">
+                {role.description}
+              </p>
             </div>
 
             <div className="mt-8 flex w-full max-w-[440px] items-center gap-4 rounded-2xl border border-[#eaecf0] bg-white px-5 py-4 transition-shadow duration-300 hover:shadow-[0_8px_20px_rgba(16,24,40,0.08)] sm:gap-[18px] sm:px-[26px]">
-              <Image src="/figma/icon-book.svg" alt="" width={26} height={26} className="size-6 shrink-0 sm:size-[26px]" />
+              <Image
+                src="/figma/icon-book.svg"
+                alt=""
+                width={26}
+                height={26}
+                className="size-6 shrink-0 sm:size-[26px]"
+              />
               <div className="min-w-0">
                 <p className="font-mono text-[10px] uppercase leading-4 tracking-[0.25em] text-[#98a2b3]">
                   Recommended Path
@@ -127,14 +139,18 @@ export default function PersonaSection() {
 
               <div className="mt-4 flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-sm text-[#94a3b8]">{SALARY_SNAPSHOT.currentLabel}</p>
+                  <p className="text-sm text-[#94a3b8]">
+                    {SALARY_SNAPSHOT.currentLabel}
+                  </p>
                   <p className="font-manrope text-[clamp(1.75rem,1rem+2.4vw,2.5rem)] font-extrabold leading-tight text-white">
                     {SALARY_SNAPSHOT.current}
                   </p>
                 </div>
                 <span className="pb-2 text-xl text-[#3ed3e8]">📈</span>
                 <div className="text-right">
-                  <p className="text-sm text-[#94a3b8]">{SALARY_SNAPSHOT.potentialLabel}</p>
+                  <p className="text-sm text-[#94a3b8]">
+                    {SALARY_SNAPSHOT.potentialLabel}
+                  </p>
                   <p className="font-manrope text-[clamp(1.75rem,1rem+2.4vw,2.5rem)] font-extrabold leading-tight text-[#f0913c]">
                     {SALARY_SNAPSHOT.potential}
                   </p>
@@ -191,7 +207,9 @@ export default function PersonaSection() {
                     >
                       <span
                         className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-manrope text-sm font-bold transition-colors duration-200 sm:size-[34px] sm:text-[15px] ${
-                          active ? "bg-[#2563eb] text-white" : "bg-[#e8effc] text-[#2563eb]"
+                          active
+                            ? "bg-[#2563eb] text-white"
+                            : "bg-[#e8effc] text-[#2563eb]"
                         }`}
                       >
                         ✓
