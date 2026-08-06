@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { FAQS, FAQ_PREVIEW_COUNT } from "@/data/faqs";
+import { KeyboardArrowDown, KeyboardArrowRight } from "@/components/icons/Chevron";
 
 const HELPFUL_LINKS = [
   "Program Brochures",
@@ -94,13 +95,7 @@ export default function FaqSection() {
                     href="#"
                     className="group flex items-center gap-2 border-b border-[#e8edf5] py-3"
                   >
-                    <Image
-                      src="/figma/chevron-right-blue.svg"
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                    />
+                    <KeyboardArrowRight className="size-4 shrink-0 text-[#2563eb] transition-transform duration-300 group-hover:translate-x-1" />
                     <span className="text-sm font-semibold leading-5 text-[#1e293b] transition-colors duration-300 group-hover:text-[#2563eb]">
                       {link}
                     </span>
@@ -140,22 +135,17 @@ export default function FaqSection() {
                     <span className="font-display text-[clamp(0.9375rem,0.85rem+0.4vw,1.125rem)] font-bold leading-[1.3] text-[#0f172a] transition-colors duration-200 group-hover:text-[#2563eb]">
                       {faq.question}
                     </span>
+                    {/* Rotating the down glyph 180° gives the exact up glyph —
+                        the two Material arrows are vertical mirrors — so the
+                        swap stays animated instead of cutting between files. */}
                     <span
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-250 ${
-                        open ? "bg-[#2563eb]" : "bg-[#f8fafc] group-hover:bg-[#e8effc]"
+                      className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-250 ${
+                        open ? "bg-[#2563eb]" : "bg-[#f1f5f9] group-hover:bg-[#e8effc]"
                       }`}
                     >
-                      <Image
-                        src={
-                          open
-                            ? "/figma/chevron-down-white.svg"
-                            : "/figma/chevron-down-slate.svg"
-                        }
-                        alt=""
-                        width={16}
-                        height={16}
-                        className={`size-4 transition-transform duration-300 ${
-                          open ? "rotate-180" : ""
+                      <KeyboardArrowDown
+                        className={`size-5 transition-transform duration-300 ${
+                          open ? "rotate-180 text-white" : "text-[#475467] group-hover:text-[#2563eb]"
                         }`}
                       />
                     </span>
