@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import StarRating from "@/components/StarRating";
 
@@ -9,6 +10,8 @@ type Program = {
   faculty: string;
   tags: string[];
   cta: string;
+  /** Category page the whole card links to. */
+  href: string;
   accent: string;
   accentBg: string;
 };
@@ -21,6 +24,7 @@ const PROGRAMS: Program[] = [
     faculty: "· IIT Patna + IBM Faculty",
     tags: ["RAG", "LLMOps", "Agents"],
     cta: "View program",
+    href: "/genai-agentic-ai",
     accent: "#2563eb",
     accentBg: "rgba(37, 99, 235, 0.08)",
   },
@@ -31,6 +35,7 @@ const PROGRAMS: Program[] = [
     faculty: "· Executive Faculty",
     tags: ["K8s", "CI/CD", "AIOps"],
     cta: "Enter Track",
+    href: "/cloud-devops",
     accent: "#10b981",
     accentBg: "rgba(16, 185, 129, 0.08)",
   },
@@ -41,6 +46,7 @@ const PROGRAMS: Program[] = [
     faculty: "· Executive Faculty",
     tags: ["DSA", "AI SDE", "Platform Eng"],
     cta: "Enter Track",
+    href: "/sde-track",
     accent: "#10b981",
     accentBg: "rgba(16, 185, 129, 0.08)",
   },
@@ -61,10 +67,11 @@ function ProgramCard({
   onActivate: () => void;
 }) {
   return (
-    <article
+    <Link
+      href={program.href}
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className={`program-card group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border bg-white hover:z-30 focus-within:z-30 ${
+      className={`program-card group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border bg-white hover:z-30 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] ${
         expanded
           ? "border-[#dbe4f2] p-6 shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-8 md:col-span-2 lg:col-span-1 lg:p-10"
           : "border-[#e8edf5] p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:p-7"
@@ -110,14 +117,11 @@ function ProgramCard({
         ))}
       </div>
 
-      <a
-        href="#"
-        className="mt-5 flex items-center gap-1 font-display text-[13px] font-semibold leading-5 text-[#2563eb]"
-      >
+      <span className="mt-5 flex items-center gap-1 font-display text-[13px] font-semibold leading-5 text-[#2563eb]">
         {program.cta}
         <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-      </a>
-    </article>
+      </span>
+    </Link>
   );
 }
 
