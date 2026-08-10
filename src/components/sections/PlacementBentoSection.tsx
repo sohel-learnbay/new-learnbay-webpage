@@ -74,7 +74,7 @@ function BentoCard({
 }) {
   return (
     <article
-      className={`lift flex flex-col gap-5 rounded-[20px] border border-[#e2e8f0] bg-white p-6 sm:p-[27px] ${className}`}
+      className={`lift flex min-w-0 flex-col gap-5 rounded-[20px] border border-[#e2e8f0] bg-white p-6 sm:p-[27px] ${className}`}
     >
       {children}
     </article>

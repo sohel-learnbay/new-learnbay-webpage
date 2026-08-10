@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
 import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 export default function CloudDevOpsCategoryPage() {
   return (
     <div className="relative w-full">
-      <Nav />
       <main>
         {/* Placeholder until the Cloud & DevOps category design lands. */}
         <section className="flex w-full items-center bg-[#0b1120] pb-24 pt-40 lg:min-h-[70vh]">

@@ -30,8 +30,10 @@ const COUNSELLORS = [
 export default function CourseFinderBanner() {
   return (
     <section className="w-full bg-[#f8fafc] py-16">
-      <div className="shell">
-        <div className="reveal flex flex-col gap-10 rounded-3xl bg-[#0f172a] px-6 py-10 shadow-[0_24px_48px_rgba(15,23,42,0.25)] sm:px-11 xl:flex-row xl:items-center">
+      {/* This strip is wider than the standard `shell`: Figma draws the card
+          1328px inside a 1440 frame (145:923), so it gets its own container. */}
+      <div className="mx-auto w-full max-w-[1424px] px-5 sm:px-8 lg:px-12">
+        <div className="reveal flex flex-col gap-10 rounded-3xl bg-[#0f172a] px-6 py-10 shadow-[0_24px_48px_rgba(15,23,42,0.25)] sm:px-11 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
           {/* Copy */}
           <div className="flex min-w-0 flex-col items-start gap-3.5 xl:w-[360px] xl:shrink-0">
             <span className="flex items-center gap-2 rounded-full border border-[rgba(37,99,235,0.35)] bg-[rgba(37,99,235,0.12)] px-3.5 py-[7px]">
@@ -55,34 +57,40 @@ export default function CourseFinderBanner() {
 
           <span className="hidden h-[110px] w-px shrink-0 bg-white/[0.08] xl:block" aria-hidden />
 
-          {/* Features */}
-          <div className="flex min-w-0 flex-1 flex-wrap items-start justify-center gap-y-8">
+          {/* Features — one row, columns sized by their own content as in
+              Figma (126 / 180 / 147px), not split evenly. Each column carries
+              its own divider so they stay aligned despite the middle column's
+              extra note line. */}
+          <div className="no-scrollbar flex items-stretch justify-center overflow-x-auto xl:shrink-0">
             {FEATURES.map((feature, i) => (
-              <div key={feature.glyph} className="flex items-start">
-                {i > 0 && (
-                  <span className="mr-0 hidden h-20 w-px shrink-0 bg-white/[0.08] sm:mr-0 sm:block" aria-hidden />
-                )}
-                <div className="flex flex-col items-center gap-2.5 px-5 sm:px-[22px]">
-                  <span
-                    className="flex size-10 shrink-0 items-center justify-center rounded-[11px] font-display text-2xl font-bold"
-                    style={{ backgroundColor: feature.bg, color: feature.color }}
-                    aria-hidden
-                  >
-                    {feature.glyph}
-                  </span>
-                  <p className="text-center font-display text-[13px] font-semibold leading-[1.45] text-[#e2e8f0]">
-                    {feature.lines.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
+              <div
+                key={feature.glyph}
+                className={`flex shrink-0 flex-col items-center gap-2.5 px-3 sm:px-[22px] ${
+                  i > 0 ? "border-l border-white/[0.08]" : ""
+                }`}
+              >
+                <span
+                  className="flex size-10 shrink-0 items-center justify-center rounded-[11px] font-display text-2xl font-bold"
+                  style={{ backgroundColor: feature.bg, color: feature.color }}
+                  aria-hidden
+                >
+                  {feature.glyph}
+                </span>
+                {/* Line breaks come from the data, so the labels must never
+                    re-wrap on their own — that is what pushed them to three
+                    lines and stacked the columns */}
+                <p className="text-center font-display text-[13px] font-semibold leading-[1.45] text-[#e2e8f0]">
+                  {feature.lines.map((line) => (
+                    <span key={line} className="block whitespace-nowrap">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+                {feature.note && (
+                  <p className="whitespace-nowrap text-center font-space-mono text-[8.5px] uppercase leading-none tracking-[1.02px] text-[#94a3b8]">
+                    {feature.note}
                   </p>
-                  {feature.note && (
-                    <p className="text-center font-space-mono text-[8.5px] uppercase leading-none tracking-[1.02px] text-[#94a3b8]">
-                      {feature.note}
-                    </p>
-                  )}
-                </div>
+                )}
               </div>
             ))}
           </div>
@@ -90,7 +98,7 @@ export default function CourseFinderBanner() {
           <span className="hidden h-[110px] w-px shrink-0 bg-white/[0.08] xl:block" aria-hidden />
 
           {/* Proof + CTA */}
-          <div className="flex min-w-0 flex-col items-start gap-3.5 xl:shrink-0">
+          <div className="flex min-w-0 flex-col items-start gap-3.5 xl:w-[298px] xl:shrink-0">
             <div className="flex items-center gap-3">
               <span className="flex items-center">
                 {COUNSELLORS.map((person, i) => (

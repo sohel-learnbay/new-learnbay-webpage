@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import { useCallback, useState } from "react";
+import VideoLightbox from "@/components/VideoLightbox";
 
 /** Explicit lg placement so the two tall video cards land in columns 2 and 4. */
 type Placed = { place: string };
@@ -27,6 +31,8 @@ type VideoCard = Placed & {
   src: string;
   name: string;
   role: string;
+  /** YouTube id opened in the lightbox. */
+  youtubeId: string;
   /** The Figma fill is a square crop offset inside the tall card. */
   contain: boolean;
 };
@@ -58,6 +64,7 @@ const CARDS: Card[] = [
     kind: "video",
     place: "lg:col-start-2 lg:row-start-1 lg:row-span-2",
     src: "/figma/alumni-video-1.png",
+    youtubeId: "oBAVbqKybCo",
     name: "Amish Baskaran",
     role: "Data Analyst",
     contain: false,
@@ -86,16 +93,28 @@ const CARDS: Card[] = [
     kind: "video",
     place: "lg:col-start-4 lg:row-start-1 lg:row-span-2",
     src: "/figma/alumni-video-2.png",
+    // TODO(learnbay): confirm — taken from the id mapped to this card in the
+    // reference page you shared. Replace if this testimonial differs.
+    youtubeId: "-TBQx69gCak",
     name: "Gagan Goavi",
     role: "Associate Consultant",
     contain: true,
   },
 ];
 
-function VideoStory({ card }: { card: VideoCard }) {
+function VideoStory({
+  card,
+  onPlay,
+}: {
+  card: VideoCard;
+  onPlay: (card: VideoCard) => void;
+}) {
   return (
-    <div
-      className={`lift group relative min-h-[380px] min-w-0 cursor-pointer overflow-hidden rounded-[18px] sm:min-h-[440px] lg:min-h-0 ${card.place}`}
+    <button
+      type="button"
+      onClick={() => onPlay(card)}
+      aria-label={`Play ${card.name}'s video testimonial`}
+      className={`lift group relative min-h-[380px] min-w-0 cursor-pointer overflow-hidden rounded-[18px] text-left sm:min-h-[440px] lg:min-h-0 ${card.place}`}
       style={{
         backgroundImage: "linear-gradient(142.69deg, #1b3052 8.5%, #0b1f3a 91.5%)",
       }}
@@ -115,7 +134,7 @@ function VideoStory({ card }: { card: VideoCard }) {
         <p className="text-lg font-semibold leading-7 text-white">{card.name}</p>
         <p className="mt-1 text-[13px] leading-5 text-[#7fd8ff]">{card.role}</p>
       </div>
-    </div>
+    </button>
   );
 }
 
@@ -159,6 +178,9 @@ function QuoteStory({ card }: { card: QuoteCard }) {
 }
 
 export default function AlumniSection() {
+  const [playing, setPlaying] = useState<VideoCard | null>(null);
+  const close = useCallback(() => setPlaying(null), []);
+
   return (
     <section className="section-y w-full bg-[#f8fafc]">
       <div className="shell">
@@ -173,12 +195,19 @@ export default function AlumniSection() {
 
         <div className="fx-stagger mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {CARDS.map((card, i) => {
-            if (card.kind === "video") return <VideoStory key={i} card={card} />;
+            if (card.kind === "video")
+              return <VideoStory key={i} card={card} onPlay={setPlaying} />;
             if (card.kind === "outcome") return <OutcomeStory key={i} card={card} />;
             return <QuoteStory key={i} card={card} />;
           })}
         </div>
       </div>
+
+      <VideoLightbox
+        videoId={playing?.youtubeId ?? null}
+        title={playing ? `${playing.name} — ${playing.role}` : ""}
+        onClose={close}
+      />
     </section>
   );
 }

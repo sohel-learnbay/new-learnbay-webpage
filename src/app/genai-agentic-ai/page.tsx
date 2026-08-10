@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
 import ScrollFx from "@/components/ScrollFx";
 import CategoryHero from "@/components/sections/CategoryHero";
 import TrustSection from "@/components/sections/TrustSection";
@@ -27,7 +26,6 @@ export default function GenAiAgenticAiCategoryPage() {
   return (
     <div className="relative w-full">
       <ScrollFx />
-      <Nav />
       <main>
         <CategoryHero />
         <TrustSection />

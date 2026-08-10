@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
@@ -12,6 +13,15 @@ const NAV_LINKS = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Lift the bar off the page once it starts overlapping content.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Lock body scroll while the drawer is open.
   useEffect(() => {
@@ -32,11 +42,19 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="absolute inset-x-0 top-3 z-50 sm:top-4">
+    <header className="fixed inset-x-0 top-3 z-50 sm:top-4">
       <div className="shell-wide">
-        <nav className="relative flex h-16 items-center gap-6 rounded-2xl border border-[#e8edf5] bg-white/80 px-4 backdrop-blur-md transition-shadow duration-300 sm:h-[70px] sm:rounded-[20px] sm:px-6 lg:gap-10 lg:px-[29px] hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)]">
+        <nav className={`relative flex h-16 items-center gap-6 rounded-2xl border border-[#e8edf5] px-4 backdrop-blur-md transition-[background-color,box-shadow] duration-300 sm:h-[70px] sm:rounded-[20px] sm:px-6 lg:gap-10 lg:px-[29px] ${
+            scrolled
+              ? "bg-white/90 shadow-[0_10px_34px_rgba(15,23,42,0.10)]"
+              : "bg-white/80 hover:shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
+          }`}>
           {/* Logo — 146x30 clip window over a 159.664x74.773 source, per design */}
-          <a href="#" className="relative block h-[26px] w-[126px] shrink-0 overflow-hidden sm:h-[30px] sm:w-[146px]">
+          <Link
+            href="/"
+            aria-label="Learnbay — go to homepage"
+            className="relative block h-[26px] w-[126px] shrink-0 overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563eb] sm:h-[30px] sm:w-[146px]"
+          >
             <Image
               src="/figma/learnbay-logo.png"
               alt="Learnbay"
@@ -45,7 +63,7 @@ export default function Nav() {
               priority
               className="absolute left-[-5.12%] top-[-79.1%] h-[249.24%] w-[109.36%] max-w-none object-cover"
             />
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <div className="hidden items-center gap-1.5 lg:flex">
@@ -136,11 +154,11 @@ export default function Nav() {
           aria-hidden={!open}
           className={`overflow-hidden rounded-2xl transition-[max-height,opacity,margin,visibility] duration-300 ease-out lg:hidden ${
             open
-              ? "visible mt-2 max-h-[520px] opacity-100"
+              ? "visible mt-2 max-h-[calc(100dvh-6rem)] opacity-100"
               : "invisible mt-0 max-h-0 opacity-0"
           }`}
         >
-          <div className="rounded-2xl border border-[#e8edf5] bg-white/95 p-3 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.25)] backdrop-blur-md">
+          <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#e8edf5] bg-white/95 p-3 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.25)] backdrop-blur-md">
             <ul className="flex flex-col">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
