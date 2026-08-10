@@ -140,7 +140,7 @@ function VideoStory({
 
 function OutcomeStory({ card }: { card: OutcomeCard }) {
   return (
-    <div className={`lift flex min-w-0 flex-col rounded-[18px] border border-[#e4eaf2] bg-white p-6 hover:border-[#c7d7f0] hover:shadow-[0_18px_40px_-12px_rgba(11,31,58,0.18)] ${card.place}`}>
+    <div className={`lift flex min-w-0 flex-col rounded-[18px] border border-[#e4eaf2] bg-white p-6 hover:border-[#c7d7f0] hover:shadow-[0_22px_48px_-10px_rgba(11,31,58,0.30)] ${card.place}`}>
       <p className="flex items-baseline gap-1">
         <span className="font-grotesk text-[clamp(2rem,1.4rem+1.6vw,2.35rem)] font-bold leading-none tracking-[-0.04em] text-[#ff8a3d]">
           {card.hike}
@@ -168,7 +168,7 @@ function OutcomeStory({ card }: { card: OutcomeCard }) {
 
 function QuoteStory({ card }: { card: QuoteCard }) {
   return (
-    <div className={`lift flex min-w-0 flex-col rounded-[18px] border border-[#e4eaf2] bg-[#f1f5fb] p-6 hover:border-[#c7d7f0] hover:shadow-[0_18px_40px_-12px_rgba(11,31,58,0.18)] ${card.place}`}>
+    <div className={`lift flex min-w-0 flex-col rounded-[18px] border border-[#e4eaf2] bg-[#f1f5fb] p-6 hover:border-[#c7d7f0] hover:shadow-[0_22px_48px_-10px_rgba(11,31,58,0.30)] ${card.place}`}>
       <p className="text-[14.5px] leading-[23.2px] text-[#0a1a33]">{card.quote}</p>
       <p className="mt-auto pt-5 text-sm leading-6 text-[#ff8a3d]">★★★★★</p>
       <p className="mt-2 text-[15px] font-semibold leading-6 text-[#0a1a33]">{card.name}</p>

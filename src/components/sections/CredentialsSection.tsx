@@ -17,7 +17,7 @@ function CheckPill() {
 function CardTab({ icon, label }: { icon: string; label: string }) {
   return (
     <div
-      className="relative -mt-[13px] mb-5 flex h-[43px] items-center justify-center gap-2 rounded-[11px] px-4 drop-shadow-[0_5px_6px_rgba(30,95,214,0.14)]"
+      className="relative -mt-[13px] mb-5 flex h-[43px] items-center justify-center gap-2 rounded-[11px] px-4 drop-shadow-[0_7px_14px_rgba(30,95,214,0.26)]"
       style={{
         backgroundImage: "linear-gradient(180deg, #eaf1fd 0%, #e4edfc 50%, #dbe8fb 100%)",
       }}
@@ -70,7 +70,7 @@ export default function CredentialsSection() {
         </div>
 
         {/* Trust strip */}
-        <div className="mx-auto mt-10 flex max-w-[940px] flex-col divide-y divide-[#e4eaf2] rounded-3xl border border-[#e4eaf2] bg-white px-6 py-3 drop-shadow-[0_10px_20px_rgba(11,31,58,0.07)] sm:flex-row sm:divide-x sm:divide-y-0 sm:rounded-full sm:py-0">
+        <div className="mx-auto mt-10 flex max-w-[940px] flex-col divide-y divide-[#e4eaf2] rounded-3xl border border-[#e4eaf2] bg-white px-6 py-3 drop-shadow-[0_12px_26px_rgba(11,31,58,0.15)] sm:flex-row sm:divide-x sm:divide-y-0 sm:rounded-full sm:py-0">
           {TRUST_ITEMS.map((label) => (
             <div
               key={label}
@@ -85,7 +85,7 @@ export default function CredentialsSection() {
         {/* Credential cards */}
         <div className="fx-stagger mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Card 1 */}
-          <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0_20px_36px_rgba(11,31,58,0.14)]">
+          <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_12px_26px_rgba(11,31,58,0.15)] hover:drop-shadow-[0_24px_46px_rgba(11,31,58,0.24)]">
             <CardTab icon="/figma/cred-tab-icon-1.svg" label="Industry-Recognized Certifications" />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#eef2f8] pb-4">
               <span className="font-grotesk text-[23px] font-bold leading-9 tracking-[0.04em] text-[#1f70c1]">
@@ -120,7 +120,7 @@ export default function CredentialsSection() {
           </div>
 
           {/* Card 2 */}
-          <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0_20px_36px_rgba(11,31,58,0.14)]">
+          <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_12px_26px_rgba(11,31,58,0.15)] hover:drop-shadow-[0_24px_46px_rgba(11,31,58,0.24)]">
             <CardTab icon="/figma/cred-tab-icon-2.svg" label="Globally Recognized Credentials" />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#eef2f8] pb-4">
               <span className="text-[21px] font-extrabold leading-9 text-[#0a1a33]">WOOLF/</span>
@@ -156,7 +156,7 @@ export default function CredentialsSection() {
           </div>
 
           {/* Card 3 */}
-          <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_10px_20px_rgba(11,31,58,0.07)] hover:drop-shadow-[0_20px_36px_rgba(11,31,58,0.14)] md:col-span-2 lg:col-span-1">
+          <div className="lift min-w-0 rounded-2xl border border-[#e4eaf2] bg-white px-6 pb-6 drop-shadow-[0_12px_26px_rgba(11,31,58,0.15)] hover:drop-shadow-[0_24px_46px_rgba(11,31,58,0.24)] md:col-span-2 lg:col-span-1">
             <CardTab icon="/figma/cred-tab-icon-3.svg" label="Co-Designed with Industry Leaders" />
             <div className="border-b border-[#eef2f8] pb-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">

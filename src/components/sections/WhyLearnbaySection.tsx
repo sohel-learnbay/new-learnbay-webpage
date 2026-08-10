@@ -20,7 +20,7 @@ function FeatureCard({
 }) {
   return (
     <div
-      className={`lift flex min-w-0 flex-col items-start rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] hover:drop-shadow-[0_18px_30px_rgba(15,23,42,0.12)] sm:p-[24.8px] ${
+      className={`lift flex min-w-0 flex-col items-start rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] p-5 drop-shadow-[0_6px_14px_rgba(15,23,42,0.12)] hover:drop-shadow-[0_22px_40px_rgba(15,23,42,0.22)] sm:p-[24.8px] ${
         dark ? "bg-[#0047e0]" : "bg-white"
       } ${hoverBlue ? "b-hoverblue" : ""} ${span ? "md:col-span-2" : ""}`}
     >
@@ -458,7 +458,7 @@ export default function WhyLearnbaySection() {
           </FeatureCard>
 
           {/* Global reach */}
-          <div className="lift flex min-w-0 flex-col rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] bg-white p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] sm:p-[24.8px]">
+          <div className="lift flex min-w-0 flex-col rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] bg-white p-5 drop-shadow-[0_6px_14px_rgba(15,23,42,0.12)] sm:p-[24.8px]">
             <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.1em] text-[#9ca3af]">
               Global reach
             </p>

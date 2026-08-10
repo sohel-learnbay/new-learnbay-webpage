@@ -40,7 +40,7 @@ export default function PersonaSection() {
           <div
             role="tablist"
             aria-label="Choose your background"
-            className="mx-auto flex w-max items-center gap-1.5 rounded-full bg-white p-1.5 drop-shadow-[0_4px_9px_rgba(16,24,40,0.06)]"
+            className="mx-auto flex w-max items-center gap-1.5 rounded-full bg-white p-1.5 drop-shadow-[0_6px_14px_rgba(16,24,40,0.13)]"
           >
             {PERSONAS.map((item, i) => {
               const active = i === personaIndex;
@@ -71,7 +71,7 @@ export default function PersonaSection() {
           id={`${tabsId}-panel`}
           role="tabpanel"
           aria-labelledby={`${tabsId}-tab-${persona.id}`}
-          className="mt-10 grid gap-8 rounded-3xl border border-[#eef0f4] bg-[#fbfbfc] p-6 drop-shadow-[0_6px_15px_rgba(16,24,40,0.04)] sm:p-10 lg:grid-cols-2 lg:gap-9 lg:p-14 xl:gap-12 xl:p-16"
+          className="mt-10 grid gap-8 rounded-3xl border border-[#eef0f4] bg-[#fbfbfc] p-6 drop-shadow-[0_8px_20px_rgba(16,24,40,0.11)] sm:p-10 lg:grid-cols-2 lg:gap-9 lg:p-14 xl:gap-12 xl:p-16"
         >
           {/* Left column */}
           <div className="flex min-w-0 flex-col items-start">
@@ -92,7 +92,7 @@ export default function PersonaSection() {
               </p>
             </div>
 
-            <div className="mt-8 flex w-full max-w-[440px] items-center gap-4 rounded-2xl border border-[#eaecf0] bg-white px-5 py-4 transition-shadow duration-300 hover:shadow-[0_8px_20px_rgba(16,24,40,0.08)] sm:gap-[18px] sm:px-[26px]">
+            <div className="mt-8 flex w-full max-w-[440px] items-center gap-4 rounded-2xl border border-[#eaecf0] bg-white px-5 py-4 transition-shadow duration-300 hover:shadow-[0_12px_28px_rgba(16,24,40,0.16)] sm:gap-[18px] sm:px-[26px]">
               <Image
                 src="/figma/icon-book.svg"
                 alt=""

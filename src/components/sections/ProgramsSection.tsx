@@ -74,7 +74,7 @@ function ProgramCard({
       className={`program-card group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border bg-white hover:z-30 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] ${
         expanded
           ? "border-[#dbe4f2] p-6 shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-8 md:col-span-2 lg:col-span-1 lg:p-10"
-          : "border-[#e8edf5] p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:p-7"
+          : "border-[#e8edf5] p-6 shadow-[0_4px_16px_rgba(15,23,42,0.10)] sm:p-7"
       }`}
     >
       <div

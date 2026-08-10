@@ -192,7 +192,7 @@ export default function CoLabSection() {
           </div>
 
           {/* Terminal */}
-          <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[rgba(255,255,255,0.06)] bg-[#0d1117] p-px shadow-[0_40px_100px_rgba(15,23,42,0.25)]">
+          <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[rgba(255,255,255,0.06)] bg-[#0d1117] p-px shadow-[0_44px_110px_rgba(15,23,42,0.38)]">
             <div className="flex items-center gap-2 border-b border-[rgba(255,255,255,0.05)] bg-[#161b22] px-4 py-3.5 sm:px-5">
               <span className="size-2.5 shrink-0 rounded-full bg-[#ff5f57]" />
               <span className="size-2.5 shrink-0 rounded-full bg-[#febc2e]" />

@@ -99,7 +99,7 @@ function GlassChip({
 }: (typeof GLASS_CHIPS)[number]) {
   return (
     <div
-      className={`animate-float absolute z-10 hidden items-center gap-1.5 rounded-full bg-white/80 px-4 py-2 shadow-[0_4px_20px_rgba(15,23,42,0.07)] backdrop-blur-sm md:flex ${className}`}
+      className={`animate-float absolute z-10 hidden items-center gap-1.5 rounded-full bg-white/80 px-4 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.15)] backdrop-blur-sm md:flex ${className}`}
       style={{ border: `1px solid ${color}30`, animationDelay: `${delay}s` }}
     >
       <span
@@ -118,7 +118,7 @@ function GlassChip({
 
 function HeroDashboard() {
   return (
-    <div className="lift w-full overflow-hidden rounded-3xl border border-[#e8edf5] bg-white shadow-[0_40px_100px_rgba(15,23,42,0.12),0_8px_30px_rgba(15,23,42,0.06)] hover:shadow-[0_52px_120px_rgba(15,23,42,0.18)]">
+    <div className="lift w-full overflow-hidden rounded-3xl border border-[#e8edf5] bg-white shadow-[0_44px_110px_rgba(15,23,42,0.22),0_10px_34px_rgba(15,23,42,0.12)] hover:shadow-[0_56px_130px_rgba(15,23,42,0.30)]">
       {/* Browser chrome */}
       <div className="flex items-center gap-2 bg-[#0f172a] px-4 py-3.5 sm:px-5">
         <span className="size-2.5 shrink-0 rounded-full bg-[#ff5f57]" />
@@ -328,7 +328,7 @@ function HeroDashboard() {
 
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-12 pt-28 sm:pt-32 lg:pb-20 lg:pt-[152px]">
+    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-[152px]">
       {/* Ambient gradient blobs */}
       <Blob
         className="right-[-20%] top-[-30%] size-[min(900px,110vw)] blur-[50px]"
@@ -386,7 +386,7 @@ export default function Hero() {
               projects.
             </p>
 
-            <div className="mt-7 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#e8edf5] bg-white/90 px-4 py-3 shadow-[0_4px_20px_rgba(15,23,42,0.07)]">
+            <div className="mt-7 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#e8edf5] bg-white/90 px-4 py-3 shadow-[0_8px_24px_rgba(15,23,42,0.15)]">
               <span className="shrink-0 text-sm font-bold leading-5 text-[#2563eb]">
                 ▸
               </span>
@@ -423,7 +423,7 @@ export default function Hero() {
 
               <a
                 href="#"
-                className="group flex h-14 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#e8edf5] bg-white px-8 drop-shadow-[0_2px_5px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#2563eb]"
+                className="group flex h-14 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#e8edf5] bg-white px-8 drop-shadow-[0_3px_8px_rgba(15,23,42,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#2563eb]"
               >
                 <span className="whitespace-nowrap font-display text-[15px] font-semibold text-[#0f172a]">
                   Find My Program
