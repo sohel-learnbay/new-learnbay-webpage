@@ -1,44 +1,31 @@
 import Image from "next/image";
 import CountUp from "@/components/CountUp";
 
-type MarqueeItem =
-  | { kind: "text"; label: string }
-  | {
-      kind: "image";
-      label: string;
-      src: string;
-      /** Design width at a 30px logo height — used to keep the aspect ratio fluid. */
-      ratio: number;
-      /** Inner crop geometry captured from the Figma image fill. */
-      inner: string;
-      dim?: boolean;
-    };
+/**
+ * Every hiring partner shows as its own logo — no name-in-text fallbacks.
+ *
+ * The `mark-*.png` files are the brand exports trimmed to their content box, so
+ * each one can simply `object-contain` into its slot instead of carrying the
+ * hand-tuned inner-crop percentages the padded originals needed.
+ *
+ * `w` is the slot width at a 30px slot height, carried over from the Figma
+ * frame. It is the optical balance, not the logo's own aspect ratio: a mark
+ * wider than its slot (Salesforce, Oracle) contains down to a shorter height,
+ * which is what keeps a long wordmark from towering over a compact one.
+ */
+type Brand = { label: string; src: string; w: number };
 
-const MARQUEE: MarqueeItem[] = [
-  { kind: "text", label: "Google" },
-  { kind: "text", label: "Microsoft" },
-  { kind: "text", label: "Amazon" },
-  { kind: "text", label: "IBM" },
-  { kind: "text", label: "Adobe" },
-  { kind: "image", label: "Salesforce", src: "/figma/brand-salesforce.png", ratio: 144 / 30, inner: "h-[512.82%] left-[-3.74%] top-[-203.42%] w-[106.95%]" },
-  { kind: "image", label: "Oracle", src: "/figma/brand-oracle.png", ratio: 127 / 30, inner: "h-[250%] left-[-2.29%] top-[-75%] w-[104.58%]" },
-  { kind: "image", label: "Accenture", src: "/figma/brand-accenture.png", ratio: 93 / 30, inner: "inset-0 size-full object-cover" },
-  { kind: "image", label: "Flipkart", src: "/figma/brand-flipkart.png", ratio: 105 / 30, inner: "h-[350.68%] left-0 top-[-124.66%] w-full", dim: false },
-  { kind: "image", label: "Razorpay", src: "/figma/brand-razorpay.png", ratio: 127 / 30, inner: "h-[423.14%] left-0 top-[-160.33%] w-full", dim: false },
-  { kind: "image", label: "Freshworks", src: "/figma/brand-freshworks.png", ratio: 132 / 30, inner: "h-[476.19%] left-[-2.7%] top-[-192.86%] w-[108.11%]" },
-  { kind: "image", label: "Meesho", src: "/figma/brand-meesho.png", ratio: 128 / 30, inner: "h-[426.67%] left-0 top-[-165%] w-full" },
-  { kind: "image", label: "Google", src: "/figma/brand-google.png", ratio: 92 / 30, inner: "inset-0 size-full object-cover" },
-  { kind: "image", label: "Microsoft", src: "/figma/brand-microsoft.png", ratio: 134 / 30, inner: "h-[538.46%] left-[-10.69%] top-[-220%] w-[120.69%]" },
-  { kind: "text", label: "Amazon" },
-  { kind: "text", label: "IBM" },
-  { kind: "text", label: "Adobe" },
-  { kind: "text", label: "Salesforce" },
-  { kind: "text", label: "Oracle" },
-  { kind: "text", label: "Accenture" },
-  { kind: "text", label: "Flipkart" },
-  { kind: "text", label: "Razorpay" },
-  { kind: "text", label: "Freshworks" },
-  { kind: "text", label: "Meesho" },
+const BRANDS: Brand[] = [
+  { label: "Google", src: "/figma/mark-google.png", w: 92 },
+  { label: "Microsoft", src: "/figma/mark-microsoft.png", w: 134 },
+  { label: "IBM", src: "/figma/mark-ibm.png", w: 76 },
+  { label: "Oracle", src: "/figma/mark-oracle.png", w: 127 },
+  { label: "Salesforce", src: "/figma/mark-salesforce.png", w: 144 },
+  { label: "Accenture", src: "/figma/mark-accenture.png", w: 93 },
+  { label: "Flipkart", src: "/figma/mark-flipkart.png", w: 105 },
+  { label: "Razorpay", src: "/figma/mark-razorpay.png", w: 127 },
+  { label: "Freshworks", src: "/figma/mark-freshworks.png", w: 132 },
+  { label: "Meesho", src: "/figma/mark-meesho.png", w: 128 },
 ];
 
 const STATS = [
@@ -48,28 +35,19 @@ const STATS = [
   { value: 450, suffix: "+", label: "Hiring partners" },
 ];
 
-function MarqueeLogo({ item, index }: { item: MarqueeItem; index: number }) {
-  if (item.kind === "text") {
-    return (
-      <span className="shrink-0 whitespace-nowrap font-display text-lg font-extrabold leading-[30px] tracking-[-0.4px] text-[#0f172a] opacity-35 sm:text-xl">
-        {item.label}
-      </span>
-    );
-  }
+function MarqueeLogo({ brand, eager }: { brand: Brand; eager: boolean }) {
   return (
     <span
-      className={`relative block h-[22px] shrink-0 overflow-hidden transition-opacity duration-300 hover:opacity-100 sm:h-[30px] ${
-        item.dim === false ? "" : "opacity-35"
-      }`}
-      style={{ aspectRatio: item.ratio }}
+      className="relative block h-5.5 shrink-0 opacity-70 transition-opacity duration-300 hover:opacity-100 sm:h-7.5"
+      style={{ aspectRatio: brand.w / 30 }}
     >
       <Image
-        src={item.src}
-        alt={item.label}
-        width={160}
-        height={30}
-        priority={index < 6}
-        className={`pointer-events-none absolute max-w-none ${item.inner}`}
+        src={brand.src}
+        alt={brand.label}
+        fill
+        sizes="160px"
+        priority={eager}
+        className="pointer-events-none object-contain"
       />
     </span>
   );
@@ -88,24 +66,45 @@ export default function TrustSection() {
           </p>
         </div>
 
-        {/* Logo marquee */}
-        <div className="marquee-host mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] lg:mt-14">
-          <div className="animate-marquee flex w-max">
-            {[0, 1].map((copy) => (
-              <div
-                key={copy}
-                className="flex items-center gap-10 pr-10 sm:gap-[60px] sm:pr-[60px]"
-              >
-                {MARQUEE.map((item, i) => (
-                  <MarqueeLogo
-                    key={`${copy}-${item.label}-${i}`}
-                    item={item}
-                    index={copy === 0 ? i : 99}
-                  />
-                ))}
-              </div>
-            ))}
+        {/* Logo marquee — sharp through the middle, blurring out to both edges */}
+        <div className="relative mt-12 lg:mt-14">
+          <div
+            className="marquee-host overflow-hidden mask-[linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)]"
+            style={{ "--marquee-duration": "19s" } as React.CSSProperties}
+          >
+            <div className="animate-marquee flex w-max">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className="flex items-center gap-10 pr-10 sm:gap-15 sm:pr-15"
+                >
+                  {BRANDS.map((brand) => (
+                    <MarqueeLogo
+                      key={`${copy}-${brand.label}`}
+                      brand={brand}
+                      eager={copy === 0}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
+
+          {/*
+            Real depth-of-field rather than a plain fade: each overlay blurs the
+            marquee behind it, and its own mask ramps that blur from full at the
+            outer edge to nothing by the time it reaches the middle. Kept as
+            siblings of the masked track — nesting a backdrop-filter inside the
+            masked element makes it sample its own already-masked layer.
+          */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 w-[24%] backdrop-blur-[5px] mask-[linear-gradient(to_right,#000,#000_18%,transparent)]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 w-[24%] backdrop-blur-[5px] mask-[linear-gradient(to_left,#000,#000_18%,transparent)]"
+          />
         </div>
 
         {/* Stat counters */}

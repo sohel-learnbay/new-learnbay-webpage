@@ -311,7 +311,9 @@ h4 {
  * ---------------------------------------------------------------- */
 
 .animate-marquee {
-  animation: marquee-left 40s linear infinite;
+  /* Duration is per-track: it has to scale with the track's width, or a shorter
+     list of logos drifts by more slowly for the same number of seconds. */
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
 }
 
 .marquee-host:hover .animate-marquee {
