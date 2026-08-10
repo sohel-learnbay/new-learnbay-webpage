@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
   title: "SDE Track | Learnbay",
@@ -26,7 +25,6 @@ export default function SdeTrackCategoryPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

@@ -11,7 +11,6 @@ import AlumniSection from "@/components/sections/AlumniSection";
 import CredentialsSection from "@/components/sections/CredentialsSection";
 import BlogSection from "@/components/sections/BlogSection";
 import FaqSection from "@/components/sections/FaqSection";
-import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -31,7 +30,6 @@ export default function Home() {
         <BlogSection />
         <FaqSection />
       </main>
-      <Footer />
     </div>
   );
 }

@@ -14,7 +14,6 @@ import AiReadyStrip from "@/components/sections/AiReadyStrip";
 import AlumniSection from "@/components/sections/AlumniSection";
 import BlogSection from "@/components/sections/BlogSection";
 import FaqSection from "@/components/sections/FaqSection";
-import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
   title: "GenAI & Agentic AI Programs | Learnbay",
@@ -42,7 +41,6 @@ export default function GenAiAgenticAiCategoryPage() {
         <BlogSection />
         <FaqSection />
       </main>
-      <Footer />
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
   title: "Cloud & DevOps Programs | Learnbay",
@@ -26,7 +25,6 @@ export default function CloudDevOpsCategoryPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

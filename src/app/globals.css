@@ -79,6 +79,24 @@ h4 {
   }
 }
 
+/* The footer frame runs a narrower band than the rest of the page: 1144px of
+   content inside 148px gutters at 1440. 1240 = 1144 + the 48px lg padding, so
+   the content edge lands on 148 without a second set of breakpoints. */
+@utility footer-shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 640px) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
 /* Wider band used by the nav and hero: the design runs those edge-to-edge on
    a 1280 grid (80px gutters at 1440), not inset a further 48px like the
    content sections below them. */
