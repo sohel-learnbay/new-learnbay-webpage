@@ -2,7 +2,16 @@ export type PersonaId = "techie" | "non-tech" | "leader";
 
 export type Role = {
   id: string;
+  /** Shown in the Career Outcomes list. */
   title: string;
+  /**
+   * Headline on the persona card. The design writes these as a transition
+   * ("Level up from developer to AI engineer") rather than the bare role name;
+   * roles without one supplied fall back to `title`.
+   */
+  headline?: string;
+  /** Potential salary for this specific role, shown beside it in the list. */
+  salary?: string;
   description: string;
 };
 
@@ -48,18 +57,22 @@ export const PERSONAS: Persona[] = [
       {
         id: "ai-engineer",
         title: "AI Engineer",
+        headline: "Level up from developer to AI engineer",
+        salary: "₹38L",
         description:
-          "You develop code. Now incorporate LLMs, vector databases, agent frameworks, and MLOps to deploy production-ready AI systems.",
+          "You write code. Now add LLMs, vector DBs, agent frameworks, and MLOps to ship production-grade AI systems.",
       },
       {
         id: "ml-engineer",
         title: "ML Engineer",
+        salary: "₹34L",
         description:
           "You've perfected your Machine Learning skills. Now, create AI agents, LLM-driven applications, RAG systems, and enterprise-ready AI solutions using cutting-edge AI frameworks.",
       },
       {
         id: "llmops-specialist",
         title: "LLMOps Specialist",
+        salary: "₹35L",
         description:
           "Take LLMs from prototype to production. Learn RAG pipelines, AI agents, vector databases, evaluation, monitoring, and cloud-native LLMOps.",
       },

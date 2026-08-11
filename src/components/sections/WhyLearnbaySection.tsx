@@ -148,8 +148,8 @@ export default function WhyLearnbaySection() {
           </h2>
         </div>
 
-        {/* Bento grid */}
-        <div className="fx-stagger mt-12 grid gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        {/* Bento grid — the frame insets this to 1090px inside the 1200 header band */}
+        <div className="fx-stagger mx-auto mt-12 grid max-w-[1090px] gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {/* AI Labs Access */}
           <FeatureCard
             span

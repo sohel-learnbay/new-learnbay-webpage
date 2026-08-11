@@ -3,12 +3,6 @@ import Image from "next/image";
 /** Inner crop geometry captured from each Figma image fill (145:2273–2277). */
 const PARTNER_LOGOS = [
   {
-    src: "/figma/logo-nasscom.png",
-    alt: "nasscom",
-    ratio: 178 / 30,
-    inner: "inset-0 size-full object-cover",
-  },
-  {
     src: "/figma/logo-ibm.png",
     alt: "IBM",
     ratio: 80 / 30,
@@ -328,7 +322,7 @@ function HeroDashboard() {
 
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-[152px]">
+    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-[185px]">
       {/* Ambient gradient blobs */}
       <Blob
         className="right-[-20%] top-[-30%] size-[min(900px,110vw)] blur-[50px]"
@@ -352,12 +346,12 @@ export default function Hero() {
             so the band is deliberately asymmetric on large screens. */}
         <div className="grid items-start gap-10 lg:-mr-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0 lg:pl-7 xl:gap-x-[112px]">
           {/* Copy */}
-          <div className="min-w-0 max-w-[620px] lg:col-start-1 lg:row-start-1">
+          <div className="min-w-0 max-w-[620px] lg:col-start-1 lg:row-start-1 lg:mt-[63px]">
             <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.18em] text-[#ff8a3d]">
               AI Is Now a Core Workplace Skill
             </p>
 
-            <h1 className="mt-5 font-display text-hero font-semibold tracking-[-0.035em] text-[#0f172a]">
+            <h1 className="mt-7 font-display text-hero font-extrabold leading-[1.008] tracking-[-0.039em] text-[#0f172a]">
               Build{" "}
               <span
                 className="bg-clip-text text-transparent"
@@ -371,7 +365,7 @@ export default function Hero() {
               Skills with Domain-Specific Training
             </h1>
 
-            <p className="mt-6 text-lead text-[#64748b]">
+            <p className="mt-[26px] text-lead leading-[1.65] text-[#64748b]">
               Achieve{" "}
               <span className="font-semibold text-[#0f172a]">AI readiness</span>{" "}
               with{" "}
@@ -386,7 +380,7 @@ export default function Hero() {
               projects.
             </p>
 
-            <div className="mt-7 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#e8edf5] bg-white/90 px-4 py-3 shadow-[0_8px_24px_rgba(15,23,42,0.15)]">
+            <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-[14px] border border-[#e8edf5] bg-white/90 px-4 py-3 shadow-[0_8px_24px_rgba(15,23,42,0.15)]">
               <span className="shrink-0 text-sm font-bold leading-5 text-[#2563eb]">
                 ▸
               </span>
@@ -398,7 +392,7 @@ export default function Hero() {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#"
                 className="sheen group flex h-14 items-center justify-center gap-2.5 rounded-full px-8 drop-shadow-[0_8px_14px_rgba(37,99,235,0.32)] transition-all duration-300 hover:-translate-y-1"
@@ -440,16 +434,19 @@ export default function Hero() {
           </div>
 
           {/* Dashboard — spans both rows so the logos tuck in beside it */}
-          <div className="relative z-10 w-full min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[65px] lg:justify-self-end">
+          <div className="relative z-10 w-full min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-end">
             <HeroDashboard />
           </div>
 
           {/* Accreditation logos — under the copy, beside the dashboard */}
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-6 sm:gap-x-12 lg:col-start-1 lg:row-start-2 lg:-ml-8 lg:mt-[69px] lg:w-max lg:flex-nowrap">
+          {/* Sized to fit the copy column at lg: the row is one line there, and
+              the dashboard beside it is opaque, so anything wider than the
+              column disappears underneath rather than wrapping. */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-6 sm:gap-x-12 lg:col-start-1 lg:row-start-2 lg:-ml-8 lg:mt-[69px] lg:gap-x-6 xl:w-max xl:flex-nowrap">
             {PARTNER_LOGOS.map((logo) => (
               <span
                 key={logo.alt}
-                className="group/logo relative block h-6 shrink-0 overflow-hidden sm:h-[30px]"
+                className="relative block h-6 shrink-0 overflow-hidden sm:h-[30px]"
                 style={{ aspectRatio: logo.ratio }}
               >
                 <Image
@@ -457,7 +454,7 @@ export default function Hero() {
                   alt={logo.alt}
                   width={200}
                   height={30}
-                  className={`pointer-events-none absolute max-w-none opacity-70 grayscale transition duration-300 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 ${logo.inner}`}
+                  className={`pointer-events-none absolute max-w-none ${logo.inner}`}
                 />
               </span>
             ))}

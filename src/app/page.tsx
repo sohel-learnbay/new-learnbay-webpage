@@ -9,6 +9,7 @@ import PlacementSection from "@/components/sections/PlacementSection";
 import AiReadyStrip from "@/components/sections/AiReadyStrip";
 import AlumniSection from "@/components/sections/AlumniSection";
 import CredentialsSection from "@/components/sections/CredentialsSection";
+import MediaSpotlightSection from "@/components/sections/MediaSpotlightSection";
 import BlogSection from "@/components/sections/BlogSection";
 import FaqSection from "@/components/sections/FaqSection";
 
@@ -27,6 +28,7 @@ export default function Home() {
         <AiReadyStrip />
         <AlumniSection />
         <CredentialsSection />
+        <MediaSpotlightSection />
         <BlogSection />
         <FaqSection />
       </main>

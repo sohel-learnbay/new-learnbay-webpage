@@ -67,7 +67,7 @@ export default function TrustSection() {
         </div>
 
         {/* Logo marquee — sharp through the middle, blurring out to both edges */}
-        <div className="relative mt-12 lg:mt-14">
+        <div className="relative mt-12 lg:mt-[60px]">
           <div
             className="marquee-host overflow-hidden mask-[linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)]"
             style={{ "--marquee-duration": "19s" } as React.CSSProperties}

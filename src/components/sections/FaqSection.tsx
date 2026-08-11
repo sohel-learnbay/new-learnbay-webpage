@@ -6,10 +6,12 @@ import { FAQS, FAQ_PREVIEW_COUNT } from "@/data/faqs";
 import { KeyboardArrowDown, KeyboardArrowRight } from "@/components/icons/Chevron";
 
 const HELPFUL_LINKS = [
-  "Program Brochures",
-  "Curriculum Download",
-  "Free Counselling",
-  "Student Reviews",
+  "Courses & Curriculum",
+  "Domain Specialization",
+  "Mentorship & Career Guidance",
+  "Projects & AI Co-Lab",
+  "Placements And Certifications",
+  "Support And Payment",
 ];
 
 export default function FaqSection() {
@@ -86,7 +88,7 @@ export default function FaqSection() {
 
             <div className="mt-8 w-full">
               <p className="font-mono text-[11px] uppercase leading-4 tracking-[0.08em] text-[#64748b]">
-                Helpful Links
+                All you need to know.
               </p>
               <div className="mt-4">
                 {HELPFUL_LINKS.map((link) => (

@@ -21,14 +21,14 @@ export default function PersonaSection() {
     <section className="section-y w-full bg-white">
       <div className="shell">
         {/* Heading */}
-        <div className="reveal mx-auto max-w-[720px] text-center">
+        <div className="reveal mx-auto max-w-[820px] text-center">
           <p className="font-mono text-eyebrow font-medium uppercase tracking-[0.3em] text-[#98a2b3]">
             Who is this for · Salary Intelligence
           </p>
-          <h2 className="mt-5 font-manrope text-section-lg font-semibold tracking-[-0.035em] text-[#101828]">
-            AI Programs Designed to Support Your Career
+          <h2 className="mt-4 font-manrope text-section-lg font-extrabold tracking-[-0.033em] text-[#101828]">
+            AI Programs Built for Your Career
           </h2>
-          <p className="mt-5 text-lead text-[#667085]">
+          <p className="mt-6 text-lead leading-8 text-[#667085]">
             Discover AI-ready skills compensation in your role with
             industry-verified salary data from over 50 companies, updated
             quarterly from our placement database.
@@ -85,7 +85,7 @@ export default function PersonaSection() {
               className="w-full animate-[reveal-up_0.4s_ease-out_both]"
             >
               <h3 className="mt-5 font-manrope text-h3 font-extrabold tracking-[-0.032em] text-[#101828]">
-                {role.title}
+                {role.headline ?? role.title}
               </h3>
               <p className="mt-4 max-w-[46ch] text-lead text-[#667085]">
                 {role.description}
@@ -207,9 +207,7 @@ export default function PersonaSection() {
                     >
                       <span
                         className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] font-manrope text-sm font-bold transition-colors duration-200 sm:size-[34px] sm:text-[15px] ${
-                          active
-                            ? "bg-[#2563eb] text-white"
-                            : "bg-[#e8effc] text-[#2563eb]"
+                          active ? "bg-[#e8effc] text-[#2563eb]" : "bg-[#e8effc] text-[#2563eb]"
                         }`}
                       >
                         ✓
@@ -222,7 +220,7 @@ export default function PersonaSection() {
                           active ? "text-[#2563eb]" : "text-[#98a2b3]"
                         }`}
                       >
-                        {SALARY_SNAPSHOT.potential}
+                        {item.salary ?? SALARY_SNAPSHOT.potential}
                       </span>
                     </button>
                   );

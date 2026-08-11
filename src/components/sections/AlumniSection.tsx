@@ -55,7 +55,7 @@ const CARDS: Card[] = [
     kind: "quote",
     place: "lg:col-start-1 lg:row-start-2",
     quote:
-      "A remarkable combination of practical projects and real-world artificial intelligence work — it prepared me to make contributions from the very first day.",
+      "A remarkable combination of practical projects and real-world artificial intelligence work it prepared me to make contributions from the very first day.",
     name: "Amish Baskaran",
     role: "Data Analyst · Intervue",
     tone: "tint",

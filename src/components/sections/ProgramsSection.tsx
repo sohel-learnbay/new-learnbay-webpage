@@ -131,27 +131,27 @@ export default function ProgramsSection() {
   return (
     <section className="section-y w-full bg-[#0f172a]">
       <div className="shell">
-        <div className="reveal mx-auto max-w-[640px] text-center">
+        <div className="reveal mx-auto max-w-[900px] text-center">
           <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.15em] text-[#7fd8ff]">
             Our Programs
           </p>
-          <h2 className="mt-5 font-display text-section font-extrabold tracking-[-0.04em] text-white">
+          <h2 className="mt-6 font-display text-section font-extrabold tracking-[-0.04em] text-white">
             Choose{" "}
             <span
               className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "linear-gradient(to right, #f97316 60%, #a57bff 100%)" }}
+              style={{ backgroundImage: "linear-gradient(to right, #f97316 76%, #a57bff 100%)" }}
             >
               Your Path
             </span>
           </h2>
           <p className="mt-5 text-lead text-white/55">
-            Hover over any track to bring it to the front and view details immediately without
-            needing to sign up.
+            Hover over any track to bring it forward and access details instantly without signing
+            up.
           </p>
         </div>
 
         <div
-          className="program-grid fx-stagger mt-12 lg:mt-14"
+          className="program-grid fx-stagger mt-12 lg:mt-[53px]"
           style={{ "--program-cols": TRACKS[active] } as React.CSSProperties}
           onMouseLeave={() => setActive(0)}
         >

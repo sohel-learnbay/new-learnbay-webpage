@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     step: "STEP 02",
-    title: "Portfolio Development",
+    title: "Portfolio Build",
     body: "A GitHub profile and project portfolio curated by career coaches.",
     icon: "/figma/journey-02.svg",
     color: "#7c3aed",
@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     step: "STEP 03",
-    title: "Capstone",
+    title: "Capstone Project",
     body: "An industry-partnered project that will be the centrepiece of your portfolio.",
     icon: "/figma/journey-03.svg",
     color: "#06b6d4",
