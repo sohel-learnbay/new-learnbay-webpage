@@ -40,7 +40,11 @@ export default function PersonaSection() {
           <div
             role="tablist"
             aria-label="Choose your background"
-            className="mx-auto flex w-max items-center gap-1.5 rounded-full bg-white p-1.5 drop-shadow-[0_6px_14px_rgba(16,24,40,0.13)]"
+            /* box-shadow, not drop-shadow: the filter renders from the composited
+               alpha of the whole subtree, so it re-shadowed the active pill's blue
+               glow and ringed it with grey. box-shadow follows only this element's
+               border-box and radius. */
+            className="mx-auto flex w-max items-center gap-1.5 rounded-full bg-white p-1.5 shadow-[0_4px_12px_rgba(16,24,40,0.10)]"
           >
             {PERSONAS.map((item, i) => {
               const active = i === personaIndex;
@@ -71,7 +75,11 @@ export default function PersonaSection() {
           id={`${tabsId}-panel`}
           role="tabpanel"
           aria-labelledby={`${tabsId}-tab-${persona.id}`}
-          className="mt-10 grid gap-8 rounded-3xl border border-[#eef0f4] bg-[#fbfbfc] p-6 drop-shadow-[0_8px_20px_rgba(16,24,40,0.11)] sm:p-10 lg:grid-cols-2 lg:gap-9 lg:p-14 xl:gap-12 xl:p-16"
+          /* Centred rather than top-aligned: the two columns are driven by
+             different content (copy vs. a role list that runs 3–6 rows), so
+             whichever is shorter would otherwise leave a long tail of dead
+             space under it. */
+          className="mt-10 grid gap-8 rounded-3xl border border-[#eef0f4] bg-[#fbfbfc] p-6 shadow-[0_8px_20px_rgba(16,24,40,0.11)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-9 lg:p-14 xl:gap-12 xl:p-16"
         >
           {/* Left column */}
           <div className="flex min-w-0 flex-col items-start">

@@ -315,7 +315,7 @@ export default function WhyLearnbaySection() {
 
           {/* Real World Projects */}
           <FeatureCard
-            dark
+            hoverBlue
             icon="/figma/bento-icon-projects.svg"
             title="Real World Projects"
             description="Collaborate on real business issues with our partner companies. Your completed projects will attract the attention of potential employers."
@@ -327,7 +327,7 @@ export default function WhyLearnbaySection() {
               ].map((project) => (
                 <div
                   key={project.name}
-                  className="flex items-center justify-between gap-2 rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-3 py-2.5"
+                  className="b-panel flex items-center justify-between gap-2 rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-3 py-2.5"
                 >
                   <span className="text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#374151]">
                     {project.name}

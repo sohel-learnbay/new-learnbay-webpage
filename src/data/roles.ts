@@ -128,24 +128,6 @@ export const PERSONAS: Persona[] = [
         description:
           "Incorporate Generative AI, AI agents, and automation into your product roadmap to build AI-powered solutions and offer your users an experience with greater intelligence, as well as provide higher business value.",
       },
-      {
-        id: "ai-transformation-lead",
-        title: "AI Transformation Lead",
-        description:
-          "Drive AI-centric changes in your organization by finding significant areas where AI can be used, applying Generative AI along with Agentic AI solutions, and creating innovation that brings a clear business advantage.",
-      },
-      {
-        id: "chief-ai-officer",
-        title: "Chief AI Officer (CAIO)",
-        description:
-          "Formulating an enterprise AI strategy involves leading organization-wide AI adoption and transforming the business with Generative AI, agentic AI, and responsible AI governance.",
-      },
-      {
-        id: "vp-ai-initiatives",
-        title: "VP – AI Initiatives",
-        description:
-          "Lead enterprise AI efforts by establishing AI strategy, expanding Generative AI usage, and fostering organization-wide change through smart automation and innovation.",
-      },
     ],
   },
 ];
