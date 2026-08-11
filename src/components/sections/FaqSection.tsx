@@ -166,8 +166,10 @@ export default function FaqSection() {
             )}
 
             <div className="mt-8 w-full">
+              {/* The frame's label is the active category's tagline — "All you
+                  need to know." is simply Courses & Curriculum's. */}
               <p className="font-mono text-[11px] uppercase leading-4 tracking-[0.08em] text-[#64748b]">
-                All you need to know.
+                {category.tagline}
               </p>
               <div className="mt-4">
                 {FAQ_CATEGORIES.map((item) => {
@@ -201,10 +203,6 @@ export default function FaqSection() {
 
           {/* Answers */}
           <div className="flex min-w-0 flex-col items-stretch">
-            {!searching && (
-              <p className="mb-2 text-[15px] leading-6 text-[#64748b]">{category.tagline}</p>
-            )}
-
             {searching && matches.length === 0 && (
               <p className="py-6 text-[15px] leading-6 text-[#64748b]">
                 No questions match “{query.trim()}”. Try a different keyword, or{" "}

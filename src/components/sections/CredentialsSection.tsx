@@ -200,9 +200,6 @@ export default function CredentialsSection() {
                   className="h-[18px] w-[38px]"
                 />
               </div>
-              <p className="mt-2 text-[9.5px] font-semibold leading-3 text-[#5c6b80]">
-                AI-CoLab partnered with 30+ real AI startups
-              </p>
             </div>
             <ul className="mt-5 flex flex-col gap-4">
               <Bullet tint="#f0ecff" icon="/figma/cred-check-purple.svg">

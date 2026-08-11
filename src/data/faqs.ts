@@ -323,7 +323,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "domain-specialization",
     title: "Domain Specialization",
-    tagline: "How Learnbay maps AI skills onto the industry you already work in.",
+    tagline: "Pick the industry you already work in.",
     groups: [
       {
         faqs: [
@@ -353,7 +353,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "mentorship-career",
     title: "Mentorship & Career Guidance",
-    tagline: "Who teaches you, and how they help you move.",
+    tagline: "Who teaches you, and how they help.",
     groups: [
       {
         faqs: [
@@ -382,7 +382,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "projects-colab",
     title: "Projects & AI Co-Lab",
-    tagline: "The build environment and the infrastructure behind it.",
+    tagline: "Where you build, and on what.",
     groups: [
       {
         faqs: [
@@ -405,7 +405,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "placements-certifications",
     title: "Placements And Certifications",
-    tagline: "What you walk away with, and the support that gets you there.",
+    tagline: "What you walk away with.",
     groups: [
       {
         faqs: [
@@ -447,7 +447,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "support-payment",
     title: "Support And Payment",
-    tagline: "Schedules, formats, fees and how they fit around a full-time job.",
+    tagline: "Schedules, formats and fees.",
     groups: [
       {
         faqs: [

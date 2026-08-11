@@ -18,9 +18,11 @@ type Brand = { label: string; src: string; w: number };
 const BRANDS: Brand[] = [
   { label: "Google", src: "/figma/mark-google.png", w: 92 },
   { label: "Microsoft", src: "/figma/mark-microsoft.png", w: 134 },
-  { label: "IBM", src: "/figma/mark-ibm.png", w: 76 },
-  { label: "Oracle", src: "/figma/mark-oracle.png", w: 127 },
+  { label: "Amazon", src: "/figma/mark-amazon.png", w: 99 },
+  { label: "IBM", src: "/figma/mark-ibm.png", w: 74 },
+  { label: "Adobe", src: "/figma/mark-adobe.png", w: 111 },
   { label: "Salesforce", src: "/figma/mark-salesforce.png", w: 144 },
+  { label: "Oracle", src: "/figma/mark-oracle.png", w: 127 },
   { label: "Accenture", src: "/figma/mark-accenture.png", w: 93 },
   { label: "Flipkart", src: "/figma/mark-flipkart.png", w: 105 },
   { label: "Razorpay", src: "/figma/mark-razorpay.png", w: 127 },
@@ -38,7 +40,7 @@ const STATS = [
 function MarqueeLogo({ brand, eager }: { brand: Brand; eager: boolean }) {
   return (
     <span
-      className="relative block h-5.5 shrink-0 opacity-70 transition-opacity duration-300 hover:opacity-100 sm:h-7.5"
+      className="relative block h-5.5 shrink-0 sm:h-7.5"
       style={{ aspectRatio: brand.w / 30 }}
     >
       <Image
@@ -66,45 +68,28 @@ export default function TrustSection() {
           </p>
         </div>
 
-        {/* Logo marquee — sharp through the middle, blurring out to both edges */}
-        <div className="relative mt-12 lg:mt-[60px]">
-          <div
-            className="marquee-host overflow-hidden mask-[linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)]"
-            style={{ "--marquee-duration": "19s" } as React.CSSProperties}
-          >
-            <div className="animate-marquee flex w-max">
-              {[0, 1].map((copy) => (
-                <div
-                  key={copy}
-                  className="flex items-center gap-10 pr-10 sm:gap-15 sm:pr-15"
-                >
-                  {BRANDS.map((brand) => (
-                    <MarqueeLogo
-                      key={`${copy}-${brand.label}`}
-                      brand={brand}
-                      eager={copy === 0}
-                    />
-                  ))}
-                </div>
-              ))}
-            </div>
+        {/* Logo marquee — the frame clips flat at the container edge, with no
+            mask or blur overlay on the track. */}
+        <div
+          className="marquee-host relative mt-12 overflow-hidden lg:mt-[60px]"
+          style={{ "--marquee-duration": "23s" } as React.CSSProperties}
+        >
+          <div className="animate-marquee flex w-max">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                className="flex items-center gap-10 pr-10 sm:gap-15 sm:pr-15"
+              >
+                {BRANDS.map((brand) => (
+                  <MarqueeLogo
+                    key={`${copy}-${brand.label}`}
+                    brand={brand}
+                    eager={copy === 0}
+                  />
+                ))}
+              </div>
+            ))}
           </div>
-
-          {/*
-            Real depth-of-field rather than a plain fade: each overlay blurs the
-            marquee behind it, and its own mask ramps that blur from full at the
-            outer edge to nothing by the time it reaches the middle. Kept as
-            siblings of the masked track — nesting a backdrop-filter inside the
-            masked element makes it sample its own already-masked layer.
-          */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 w-[24%] backdrop-blur-[5px] mask-[linear-gradient(to_right,#000,#000_18%,transparent)]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-[24%] backdrop-blur-[5px] mask-[linear-gradient(to_left,#000,#000_18%,transparent)]"
-          />
         </div>
 
         {/* Stat counters */}

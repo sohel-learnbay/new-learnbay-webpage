@@ -12,6 +12,29 @@ export default function PersonaSection() {
   const persona = PERSONAS[personaIndex];
   const role = persona.roles[roleIndex];
 
+  /**
+   * The dark panel reads from the selected role, not one shared block.
+   *
+   * `hike` and the bar fill are computed from current → potential rather than
+   * stored, so they can never drift out of step with the salary shown in the
+   * Career Outcomes list. The fill is scaled against the AI Engineer case the
+   * frame specifies (+171% drawn at 48%), keeping every role on one scale.
+   */
+  const lakhs = (v: string) => Number(v.replace(/[^\d.]/g, "")) || 0;
+  const current = lakhs(SALARY_SNAPSHOT.current);
+  const potential = role.salary ?? SALARY_SNAPSHOT.potential;
+  const hikePct = current ? Math.round(((lakhs(potential) - current) / current) * 100) : 0;
+  const snapshot = {
+    potential,
+    hike: `+${hikePct}%`,
+    progress: Math.max(0.12, Math.min(0.92, (hikePct / 171) * 0.48)),
+    stats: [
+      { value: role.demand ?? SALARY_SNAPSHOT.stats[0].value, color: "#2ee6a8", label: "Demand" },
+      { value: role.openJobs ?? SALARY_SNAPSHOT.stats[1].value, color: "#f0913c", label: "Open Jobs" },
+      { value: role.confidence ?? SALARY_SNAPSHOT.stats[2].value, color: "#3ed3e8", label: "AI Confidence" },
+    ],
+  };
+
   const selectPersona = (index: number) => {
     setPersonaIndex(index);
     setRoleIndex(0);
@@ -21,14 +44,16 @@ export default function PersonaSection() {
     <section className="section-y w-full bg-white">
       <div className="shell">
         {/* Heading */}
-        <div className="reveal mx-auto max-w-[820px] text-center">
+        {/* The heading takes the full band so it stays on one line as drawn;
+            only the paragraph is narrowed to the frame's 820px measure. */}
+        <div className="reveal text-center">
           <p className="font-mono text-eyebrow font-medium uppercase tracking-[0.3em] text-[#98a2b3]">
             Who is this for · Salary Intelligence
           </p>
           <h2 className="mt-4 font-manrope text-section-lg font-extrabold tracking-[-0.033em] text-[#101828]">
             AI Programs Built for Your Career
           </h2>
-          <p className="mt-6 text-lead leading-8 text-[#667085]">
+          <p className="mx-auto mt-6 max-w-[820px] text-lead leading-8 text-[#667085]">
             Discover AI-ready skills compensation in your role with
             industry-verified salary data from over 50 companies, updated
             quarterly from our placement database.
@@ -36,7 +61,7 @@ export default function PersonaSection() {
         </div>
 
         {/* Persona tabs — scrollable rail on narrow screens */}
-        <div className="-mx-5 mt-9 overflow-x-auto px-5 no-scrollbar sm:mx-0 sm:px-0">
+        <div className="-mx-5 mt-6 overflow-x-auto px-5 no-scrollbar sm:mx-0 sm:px-0">
           <div
             role="tablist"
             aria-label="Choose your background"
@@ -79,7 +104,7 @@ export default function PersonaSection() {
              different content (copy vs. a role list that runs 3–6 rows), so
              whichever is shorter would otherwise leave a long tail of dead
              space under it. */
-          className="mt-10 grid gap-8 rounded-3xl border border-[#eef0f4] bg-[#fbfbfc] p-6 shadow-[0_8px_20px_rgba(16,24,40,0.11)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-9 lg:p-14 xl:gap-12 xl:p-16"
+          className="mt-6 grid gap-8 rounded-3xl border border-[#eef0f4] bg-[#fbfbfc] p-6 shadow-[0_8px_20px_rgba(16,24,40,0.11)] sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-9 lg:p-14 xl:gap-12 xl:p-16"
         >
           {/* Left column */}
           <div className="flex min-w-0 flex-col items-start">
@@ -159,8 +184,11 @@ export default function PersonaSection() {
                   <p className="text-sm text-[#94a3b8]">
                     {SALARY_SNAPSHOT.potentialLabel}
                   </p>
-                  <p className="font-manrope text-[clamp(1.75rem,1rem+2.4vw,2.5rem)] font-extrabold leading-tight text-[#f0913c]">
-                    {SALARY_SNAPSHOT.potential}
+                  <p
+                    key={snapshot.potential}
+                    className="animate-[reveal-up_0.35s_ease-out_both] font-manrope text-[clamp(1.75rem,1rem+2.4vw,2.5rem)] font-extrabold leading-tight text-[#f0913c]"
+                  >
+                    {snapshot.potential}
                   </p>
                 </div>
               </div>
@@ -168,20 +196,25 @@ export default function PersonaSection() {
               <div className="mt-4 flex items-center gap-3">
                 <div className="h-[5px] min-w-0 flex-1 overflow-hidden rounded-full bg-[#26334c]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#2563eb] to-[#3ed3e8] transition-[width] duration-700 ease-out"
-                    style={{ width: `${SALARY_SNAPSHOT.progress * 100}%` }}
+                    key={role.id}
+                    className="bar-fill h-full rounded-full bg-gradient-to-r from-[#2563eb] to-[#3ed3e8]"
+                    style={{ width: `${snapshot.progress * 100}%` }}
                   />
                 </div>
-                <span className="shrink-0 font-manrope text-[17px] font-extrabold text-[#2ee6a8]">
-                  {SALARY_SNAPSHOT.hike}
+                <span
+                  key={snapshot.hike}
+                  className="shrink-0 animate-[reveal-up_0.35s_ease-out_both] font-manrope text-[17px] font-extrabold text-[#2ee6a8]"
+                >
+                  {snapshot.hike}
                 </span>
               </div>
 
               <div className="mt-5 grid grid-cols-3 border-t border-[#223252] pt-4">
-                {SALARY_SNAPSHOT.stats.map((stat) => (
+                {snapshot.stats.map((stat) => (
                   <div key={stat.label} className="text-center">
                     <p
-                      className="font-manrope text-[17px] font-extrabold leading-6 sm:text-lg"
+                      key={String(stat.value)}
+                      className="animate-[reveal-up_0.3s_ease-out_both] font-manrope text-[17px] font-extrabold leading-6 sm:text-lg"
                       style={{ color: stat.color }}
                     >
                       {stat.value}

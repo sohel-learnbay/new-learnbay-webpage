@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 /** Inner crop geometry captured from each Figma image fill (145:2273–2277). */
 const PARTNER_LOGOS = [
@@ -7,12 +10,6 @@ const PARTNER_LOGOS = [
     alt: "IBM",
     ratio: 80 / 30,
     inner: "inset-0 size-full object-cover",
-  },
-  {
-    src: "/figma/logo-woolf.png",
-    alt: "Woolf",
-    ratio: 138 / 30,
-    inner: "h-[241.02%] left-0 top-[-72.6%] w-full",
   },
   {
     src: "/figma/logo-microsoft.png",
@@ -26,7 +23,48 @@ const PARTNER_LOGOS = [
     ratio: 104 / 30,
     inner: "inset-0 size-full object-cover",
   },
+  {
+    src: "/figma/logo-woolf.png",
+    alt: "Woolf",
+    ratio: 138 / 30,
+    inner: "h-[241.02%] left-0 top-[-72.6%] w-full",
+  },
 ];
+
+/**
+ * Faces of the rotating credential cube. Wording follows the credentials copy
+ * already on the page: IBM + Microsoft are the joint certifications, Woolf is
+ * the EU-credit accredited MSc, IIT Patna is the Vishlesan i-Hub framework.
+ */
+const CREDENTIALS = [
+  {
+    logo: "/figma/ibm-skillsbuild.svg",
+    alt: "IBM SkillsBuild",
+    title: "IBM SkillsBuild Certificate",
+    detail: "Applied AI Professional · Issued upon graduation",
+  },
+  {
+    logo: "/figma/badge-microsoft.png",
+    alt: "Microsoft",
+    title: "Microsoft Certification",
+    detail: "Azure AI Fundamentals · Industry-recognised",
+  },
+  {
+    logo: "/figma/badge-iitpatna-hub.png",
+    alt: "IIT Patna Vishlesan i-Hub",
+    title: "IIT Patna Certification",
+    detail: "Vishlesan i-Hub · Academic framework",
+  },
+  {
+    logo: "/figma/logo-woolf-small.png",
+    alt: "Woolf University",
+    title: "Woolf University Credential",
+    detail: "EU-credit accredited · Globally recognised MSc",
+  },
+];
+
+/** Card height in px — the cube's face offset is half of this. */
+const CUBE_H = 88;
 
 const SKILL_BARS = [
   { label: "Prompt Eng.", pct: 92, color: "#2563eb" },
@@ -57,19 +95,25 @@ const GLASS_CHIPS = [
   {
     label: "GenAI",
     color: "#2563eb",
-    className: "left-[44%] top-[118px]",
+    className: "left-[45.4%] top-[126px]",
     delay: 0,
   },
   {
     label: "Agentic AI",
     color: "#7c3aed",
-    className: "right-[3%] top-[116px]",
+    className: "right-[10.4%] top-[112px]",
     delay: 1.2,
+  },
+  {
+    label: "NASSCOM",
+    color: "#ff8a3d",
+    className: "left-[48.5%] top-[590px]",
+    delay: 1.8,
   },
   {
     label: "LLMOps",
     color: "#06b6d4",
-    className: "left-[51%] bottom-[4%]",
+    className: "left-[51.3%] bottom-[46px]",
     delay: 2.4,
   },
 ];
@@ -111,6 +155,19 @@ function GlassChip({
 }
 
 function HeroDashboard() {
+  const [credential, setCredential] = useState(0);
+
+  /* Faces advance on a timer; paused for reduced-motion so the card just rests
+     on the first credential. */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(
+      () => setCredential((i) => (i + 1) % CREDENTIALS.length),
+      3200,
+    );
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="lift w-full overflow-hidden rounded-3xl border border-[#e8edf5] bg-white shadow-[0_44px_110px_rgba(15,23,42,0.22),0_10px_34px_rgba(15,23,42,0.12)] hover:shadow-[0_56px_130px_rgba(15,23,42,0.30)]">
       {/* Browser chrome */}
@@ -247,57 +304,48 @@ function HeroDashboard() {
           </div>
         </div>
 
-        {/* IBM SkillsBuild certificate */}
-        <div className="flex items-center gap-4 rounded-2xl border-2 border-[#e8edf5] bg-white p-4 sm:p-5">
-          <Image
-            src="/figma/ibm-skillsbuild.svg"
-            alt="IBM SkillsBuild"
-            width={48}
-            height={48}
-            className="size-12 shrink-0"
-          />
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-[13px] font-bold leading-5 text-[#0f172a]">
-              IBM SkillsBuild Certificate
-            </p>
-            <p className="mt-0.5 text-[11px] leading-4 text-[#64748b]">
-              Applied AI Professional · Issued upon graduation
-            </p>
+        {/* Credential cube — faces rotate on the X axis */}
+        <div className="cube-3d" style={{ height: CUBE_H }}>
+          <div
+            className="cube-3d__inner"
+            style={{ transform: `rotateX(${-90 * credential}deg)` }}
+          >
+            {CREDENTIALS.map((cred, i) => (
+              <div
+                key={cred.title}
+                className="cube-3d__face"
+                style={{ transform: `rotateX(${90 * i}deg) translateZ(${CUBE_H / 2}px)` }}
+                aria-hidden={i !== credential}
+              >
+                <div className="flex h-full items-center gap-4 rounded-2xl border-2 border-[#e8edf5] bg-white p-4 sm:p-5">
+                  <Image
+                    src={cred.logo}
+                    alt={cred.alt}
+                    width={48}
+                    height={48}
+                    className="size-12 shrink-0 object-contain"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[13px] font-bold leading-5 text-[#0f172a]">
+                      {cred.title}
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] leading-4 text-[#64748b]">
+                      {cred.detail}
+                    </p>
+                  </div>
+                  <Image
+                    src="/figma/icon-award.svg"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="size-[18px] shrink-0"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
-          <Image
-            src="/figma/icon-award.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="size-[18px] shrink-0"
-          />
         </div>
 
-        {/* Latest placement */}
-        <div
-          className="rounded-2xl border border-[rgba(37,99,235,0.15)] p-4 sm:p-[19px]"
-          style={{
-            backgroundImage:
-              "linear-gradient(168.79deg, rgba(37,99,235,0.05) 0%, rgba(124,58,237,0.05) 100%)",
-          }}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase leading-4 tracking-[1px] text-[#2563eb]">
-                Latest Placement
-              </p>
-              <p className="mt-1 font-display text-[15px] font-bold leading-6 text-[#0f172a]">
-                Offer Letter Received
-              </p>
-              <p className="mt-0.5 text-xs leading-[18px] text-[#64748b]">
-                Priya K. → Senior ML Engineer, Razorpay
-              </p>
-            </div>
-            <span className="shrink-0 whitespace-nowrap rounded-full bg-[#10b981] px-3.5 py-1.5 font-mono text-[11px] font-bold leading-4 text-white">
-              ₹28L CTC
-            </span>
-          </div>
-        </div>
       </div>
 
       {/* Hiring partners */}
@@ -322,7 +370,7 @@ function HeroDashboard() {
 
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-[185px]">
+    <section className="relative w-full overflow-hidden bg-[#f8fafc] pb-10 pt-28 sm:pt-32 lg:pb-[46px] lg:pt-[157px]">
       {/* Ambient gradient blobs */}
       <Blob
         className="right-[-20%] top-[-30%] size-[min(900px,110vw)] blur-[50px]"
@@ -346,7 +394,7 @@ export default function Hero() {
             so the band is deliberately asymmetric on large screens. */}
         <div className="grid items-start gap-10 lg:-mr-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,552px)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0 lg:pl-7 xl:gap-x-[112px]">
           {/* Copy */}
-          <div className="min-w-0 max-w-[620px] lg:col-start-1 lg:row-start-1 lg:mt-[63px]">
+          <div className="min-w-0 max-w-[620px] lg:col-start-1 lg:row-start-1">
             <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.18em] text-[#ff8a3d]">
               AI Is Now a Core Workplace Skill
             </p>
