@@ -139,12 +139,16 @@ export default function WhyLearnbaySection() {
     <section className="section-y w-full bg-[#f8fafc]">
       <div className="shell">
         {/* Heading */}
-        <div className="reveal mx-auto max-w-[760px] text-center">
+        <div className="reveal mx-auto max-w-[1000px] text-center">
           <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-[#9ca3af]">
             Why Learnbay
           </p>
-          <h2 className="mt-4 font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a]">
-            Everything You Need to Build, Deploy, and Lead with an AI-first approach.
+          {/* Two lines from lg up, breaking after "Build," as drawn; below that
+              the measure is too narrow to hold the second line, so it wraps
+              naturally instead of leaving an orphan. */}
+          <h2 className="mt-4 font-display text-[clamp(1.75rem,1.1rem+2.4vw,2.75rem)] font-extrabold leading-[1.15] tracking-[-0.04em] text-[#0f172a]">
+            Everything You Need to Build,
+            <br className="hidden lg:block" /> Deploy, and Lead with an AI-first approach.
           </h2>
         </div>
 
