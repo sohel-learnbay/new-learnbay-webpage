@@ -57,14 +57,16 @@ export default function CredentialsSection() {
     <section className="section-y w-full bg-white">
       <div className="shell">
         {/* Heading */}
-        <div className="reveal mx-auto max-w-[640px] text-center">
+        {/* Heading spans the band so it stays on one line as drawn; only the
+            supporting line is held to the frame's narrower measure. */}
+        <div className="reveal text-center">
           <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.15em] text-[#ff8a3d]">
             Industry recognized Credentials
           </p>
-          <h2 className="mt-5 font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a]">
+          <h2 className="mt-5 whitespace-nowrap font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a] max-sm:whitespace-normal">
             Credentials That Actually Matter
           </h2>
-          <p className="mt-5 text-lead text-[#64748b]">
+          <p className="mx-auto mt-5 max-w-[640px] text-lead text-[#64748b]">
             Earn industry-recognized AI certifications backed by real projects.
           </p>
         </div>
@@ -160,45 +162,27 @@ export default function CredentialsSection() {
             <CardTab icon="/figma/cred-tab-icon-3.svg" label="Co-Designed with Industry Leaders" />
             <div className="border-b border-[#eef2f8] pb-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <Image
-                  src="/figma/cred-ms-squares.svg"
-                  alt="Microsoft"
-                  width={24}
-                  height={24}
-                  className="size-6"
-                />
-                <Image
-                  src="/figma/cred-netflix.svg"
-                  alt="Netflix"
-                  width={13}
-                  height={22}
-                  className="h-[22px] w-[13px]"
-                />
-                <span className="text-[19px] font-bold leading-8 tracking-[-0.02em]">
-                  <span className="text-[#4285f4]">G</span>
-                  <span className="text-[#ea4335]">o</span>
-                  <span className="text-[#fbbc05]">o</span>
-                  <span className="text-[#4285f4]">g</span>
-                  <span className="text-[#34a853]">l</span>
-                  <span className="text-[#ea4335]">e</span>
-                </span>
-                <span className="relative pb-2.5">
-                  <span className="text-base font-extrabold leading-4 text-[#232f3e]">amazon</span>
-                  <Image
-                    src="/figma/cred-amazon-smile.svg"
-                    alt=""
-                    width={50}
-                    height={10}
-                    className="absolute left-1 top-5 h-2.5 w-[50px]"
-                  />
-                </span>
-                <Image
-                  src="/figma/cred-meta.svg"
-                  alt="Meta"
-                  width={38}
-                  height={18}
-                  className="h-[18px] w-[38px]"
-                />
+                {[
+                  { src: "/figma/cred-microsoft-squares.png", alt: "Microsoft", w: 22 },
+                  { src: "/figma/cred-google.png", alt: "Google", w: 22 },
+                  { src: "/figma/cred-netflix.png", alt: "Netflix", w: 13 },
+                  { src: "/figma/cred-amazon.png", alt: "Amazon", w: 25 },
+                  { src: "/figma/cred-meta.png", alt: "Meta", w: 33 },
+                ].map((logo, i) => (
+                  <span key={logo.alt} className="flex items-center gap-x-4">
+                    {i > 0 && (
+                      <span aria-hidden className="h-5 w-px shrink-0 bg-[#e6ebf3]" />
+                    )}
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      width={logo.w}
+                      height={22}
+                      style={{ width: logo.w, height: 22 }}
+                      className="object-contain"
+                    />
+                  </span>
+                ))}
               </div>
             </div>
             <ul className="mt-5 flex flex-col gap-4">

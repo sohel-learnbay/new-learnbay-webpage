@@ -14,7 +14,6 @@ type OutcomeCard = Placed & {
   role: string;
   before: string;
   now: string;
-  cta: string;
   tone: "white" | "tint";
 };
 
@@ -48,7 +47,6 @@ const CARDS: Card[] = [
     role: "Computer Scientist · Adobe",
     before: "Backend Engineer",
     now: "Data Analyst, Intervue",
-    cta: "3 offers · Explore →",
     tone: "white",
   },
   {
@@ -86,7 +84,6 @@ const CARDS: Card[] = [
     role: "Data Engineer · Amazon",
     before: "Analyst",
     now: "Associate Consultant, Amazon",
-    cta: "View offer letter →",
     tone: "white",
   },
   {
@@ -161,7 +158,6 @@ function OutcomeStory({ card }: { card: OutcomeCard }) {
           <span className="text-[#5c6b80]">{card.now}</span>
         </p>
       </div>
-      <p className="mt-4 text-[12.5px] font-semibold leading-5 text-[#1e5fd6]">{card.cta}</p>
     </div>
   );
 }

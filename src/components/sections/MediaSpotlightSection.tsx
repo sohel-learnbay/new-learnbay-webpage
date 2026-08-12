@@ -88,16 +88,6 @@ const ARTICLES: Article[] = [
   },
 ];
 
-const ALSO_FEATURED = [
-  "Financial Express",
-  "Business Standard",
-  "Manufacturing Today",
-  "DataQuest",
-  "Your Story",
-  "Analytics India",
-  "The Print",
-  "CXO Today",
-];
 
 export default function MediaSpotlightSection() {
   const railRef = useRef<HTMLDivElement>(null);
@@ -216,31 +206,6 @@ export default function MediaSpotlightSection() {
           ))}
         </div>
 
-        {/* Also featured in */}
-        <div className="mt-8 flex flex-col items-center gap-3.5">
-          <p className="font-space-mono text-[9.5px] uppercase leading-none tracking-[0.16em] text-[#94a3b8]">
-            Also featured in
-          </p>
-          <div
-            className="marquee-host w-full overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white py-6 mask-[linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
-            style={{ "--marquee-duration": "26s" } as React.CSSProperties}
-          >
-            <div className="animate-marquee flex w-max">
-              {[0, 1].map((copy) => (
-                <div key={copy} className="flex items-center gap-14 pr-14">
-                  {ALSO_FEATURED.map((name) => (
-                    <span
-                      key={`${copy}-${name}`}
-                      className="whitespace-nowrap font-display text-[15px] font-extrabold leading-none tracking-[-0.15px] text-[#94a3b8]"
-                    >
-                      {name}
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

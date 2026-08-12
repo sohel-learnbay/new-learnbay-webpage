@@ -2,12 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import {
-  ALL_FAQS,
-  FAQ_CATEGORIES,
-  FAQ_PREVIEW_COUNT,
-  type Faq,
-} from "@/data/faqs";
+import { ALL_FAQS, FAQ_CATEGORIES, type Faq } from "@/data/faqs";
 import { KeyboardArrowDown, KeyboardArrowRight } from "@/components/icons/Chevron";
 
 /**
@@ -43,7 +38,6 @@ export default function FaqSection() {
   const [query, setQuery] = useState("");
   const [categoryId, setCategoryId] = useState(FAQ_CATEGORIES[0].id);
   const [openKey, setOpenKey] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState(false);
 
   const searching = query.trim().length > 0;
   const category =
@@ -84,30 +78,13 @@ export default function FaqSection() {
     });
   }, [searching, matches, category]);
 
-  // Cut the list after N questions, not N rows, so headings don't eat the preview.
-  const visible = useMemo(() => {
-    if (searching || expanded) return rows;
-    let count = 0;
-    const out: Row[] = [];
-    for (const row of rows) {
-      if (row.kind === "faq") {
-        if (count >= FAQ_PREVIEW_COUNT) break;
-        count += 1;
-      }
-      out.push(row);
-    }
-    // never end on a dangling heading
-    while (out.length && out[out.length - 1].kind === "heading") out.pop();
-    return out;
-  }, [rows, searching, expanded]);
-
-  const totalFaqs = rows.filter((r) => r.kind === "faq").length;
-  const hiddenCount = totalFaqs - visible.filter((r) => r.kind === "faq").length;
+  // Every question in the chosen category is shown. Choosing a category IS the
+  // filter, so a second "view more" step would hide the content twice over.
+  const visible = rows;
 
   const selectCategory = (id: string) => {
     setCategoryId(id);
     setOpenKey(null);
-    setExpanded(false);
     setQuery("");
   };
 
@@ -271,15 +248,6 @@ export default function FaqSection() {
               ),
             )}
 
-            {!searching && (hiddenCount > 0 || expanded) && (
-              <button
-                type="button"
-                onClick={() => setExpanded((value) => !value)}
-                className="mt-4 cursor-pointer self-end text-[15px] font-semibold leading-6 text-[#2563eb] underline-offset-4 hover:underline"
-              >
-                {expanded ? "View less−" : `View more+ (${hiddenCount})`}
-              </button>
-            )}
           </div>
         </div>
       </div>

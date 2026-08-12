@@ -314,36 +314,37 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     ],
   },
 
-  /*
-   * The five categories below hold the questions the site already answered,
-   * sorted into the headings the design introduces. Only "Courses & Curriculum"
-   * has been supplied as authored copy — these groupings are a best fit for the
-   * existing answers and are worth a review pass.
-   */
   {
     id: "domain-specialization",
     title: "Domain Specialization",
-    tagline: "Pick the industry you already work in.",
+    tagline: "How domain expertise fits into your track.",
     groups: [
       {
         faqs: [
           {
-            question: "What are the possible domains of specialization in Learnbay?",
+            question: "What is domain specialization?",
             answer: [
-              "Learnbay offers various domains of specialization in BFSI, healthcare/pharma, retail/ecommerce, manufacturing/supply chain, telecom, and Product/Process Management, among several others. This approach targets real-world applications of AI and data science within their profession and builds contextual solutions, rather than providing learners with general or abstract solutions to help them learn.",
+              "Domain specialization refers to the process of gaining expertise in a specific subject or area of interest within an industry. Domain-specific learning is vital for experts who want to advance their careers and secure enhanced benefits (hikes, bonuses, promotions, etc.).",
             ],
           },
           {
-            question:
-              "Does Learnbay offer programs for non-technical professionals like managers, HR, or sales teams?",
+            question: "Does Learnbay provide domain-specific courses?",
             answer: [
-              "Yes. Learnbay's Applied AI Practitioner track is a no-code/low-code program for non-technical professionals, including those working in sales and marketing, HR, BFSI, healthcare, and manufacturing. This program focuses on applying AI in their respective fields.",
+              "Yes. Learnbay provides domain-specific programs to help professionals refine existing knowledge. The trending domains that you can find here are –",
+            ],
+            bullets: [
+              "BFSI (Banking, Financial Services, Insurance) specialization",
+              "Healthcare analytics domain elective",
+              "Retail and e-commerce specialization",
+              "Manufacturing domain learning",
+              "Technology sector specialization",
+              "Consulting domain specialization",
             ],
           },
           {
-            question: "Do I require a coding background to enroll in Learnbay's AI courses?",
+            question: "Is domain-specific training optional or built into every track?",
             answer: [
-              "Not at all! Learnbay's coding and no-code/low-code learning tracks are available to all enrollees. Tech specialists, such as developers and engineers, may enrol in the Python-based GenAI and Agentic AI tracks. Non-tech specialists in sales, HR, BFSI, and healthcare may enrol in the no-coding-required Applied AI Practitioner track.",
+              "Domain specialization is typically offered as an elective or track-specific module within the broader curriculum, allowing learners to align their projects with their industry of interest.",
             ],
           },
         ],
@@ -358,21 +359,44 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         faqs: [
           {
-            question: "Who are the mentors and faculty at Learnbay?",
+            question: "Can I choose my mentor, or does Learnbay allocate them?",
             answer: [
-              "Mentors at Learnbay include professionals from Google, Amazon, and Microsoft, as well as faculty from IIT Patna's Vishlesan i-Hub. Mentorship includes building technical skills, resume assistance, salary negotiation, and a personalized career roadmap.",
+              "Yes. Learnbay allocates experienced mentors for your chosen course. However, if you're not satisfied with the training methods, you can request a change with a specific reason.",
             ],
           },
           {
-            question: "Can you build a career in AI or Data Science with Learnbay?",
+            question: "What is career counselling at Learnbay?",
             answer: [
-              "Learnbay is designed for career switchers with industry-specific, domain-focused tracks (e.g., BFSI, healthcare, manufacturing) that integrate newly acquired AI skills into the learner's former industry, eliminating the need to start from scratch. All tracks include built-in career coaching and portfolio work.",
+              "Career counselling at Learnbay helps learners choose the program that best aligns with their career goals. Our counsellor provides a comprehensive report to help you choose the right program.",
             ],
           },
           {
-            question: "In what way is Learnbay a unique online learning platform?",
+            question: "How reliable are our mentors?",
             answer: [
-              "Learnbay focuses on domain-specific upskilling and is built on a foundation of real-time projects to prepare for high-paying roles. This is unlike general courses, which are targeted to the masses. Unlike self-paced courses, the learning structure is built on live cohorts, industry capstone projects, and dedicated career support.",
+              "Learnbay appoints industry experts as mentors with 6–8 years of real-world industry experience. Additionally, in some courses, you will get trained by IIT experts with relevant expertise. Hence, you can learn from reliable mentors who will empower you to tackle industry challenges.",
+            ],
+          },
+          {
+            question: "What does a mentor's role look like at Learnbay?",
+            answer: ["A mentor at Learnbay has diversified roles and responsibilities, such as –"],
+            bullets: [
+              "Training learners with respect to enrolled courses",
+              "Making learners aware of the real-time industry insights",
+              "Supporting throughout the live project handling sessions",
+              "Helping learners clear their course and project doubts",
+              "Assisting learners through placement support",
+            ],
+          },
+          {
+            question: "Do mentors take live training sessions or play recorded modules?",
+            answer: [
+              "Mentors at Learnbay provide 100% live training sessions to help learners grasp real-time knowledge. Even if you choose hybrid training sessions, our mentors offer live online classes to enhance understanding.",
+            ],
+          },
+          {
+            question: "How long can I access the mentorship program at Learnbay?",
+            answer: [
+              "Once you enrol in a course, you can avail the mentorship program till you land a promising job. Additionally, you can opt for a 3-year flexible subscription that provides mentorship benefits and lifetime access to course materials.",
             ],
           },
         ],
@@ -387,15 +411,39 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         faqs: [
           {
-            question: "What is Learnbay's AI Co-Lab?",
+            question: "How to get real-time project experience?",
             answer: [
-              "The AI Co-Lab is a build environment that is focused on learning by doing and offers the opportunity to work with real frameworks (LangChain, LlamaIndex, CrewAI, AutoGen) for building, testing, and deploying GenAI applications and tools for RAG and agent workflows, thereby moving beyond the traditional approach of learning through slide decks.",
+              "Anyone enrolling in data science, Generative AI, or other courses will participate in a live learning experience. Here, learners will work on real-time projects, case studies, and group projects to refine their skills. Each term of your course module will guide you through some practical exercises.",
             ],
           },
           {
-            question: "Does Learnbay provide GPU or cloud infrastructure for training?",
+            question: "What are real-world projects/capstone projects?",
             answer: [
-              "Yes. With Learnbay's AI CoLab, learners can access GPU cloud infrastructure to run notebooks, work with cutting-edge models, and build production-level ML pipelines. This empowers learners to go beyond the limitations of working on a personal laptop.",
+              "Capstone projects serve as a means of assessing a learner's practical knowledge when working with real-world datasets. Such projects are developed in a specialised domain or field to help you gain the ability to tackle real cases. You work on the given projects under your mentors' guidance and refine their skills.",
+            ],
+          },
+          {
+            question: "What are domain-specific projects?",
+            answer: [
+              "Domain-specific projects are tailored to real-world cases or datasets designed to address a domain-specific problem. It allows learners from different domains to work on live cases and refine their existing domain knowledge.",
+            ],
+          },
+          {
+            question: "What is AI Co-Lab?",
+            answer: [
+              "AI Co-Lab is a unique learning platform that enables you to work together with AI startups on real-world cases. Learners get a platform to tackle real-time GenAI and Agentic AI problems and co-create better solutions with concerned AI startups.",
+            ],
+          },
+          {
+            question: "Why does working at AI Co-Lab matter to you?",
+            answer: [
+              "AI Co-Lab offers you real-world experience that today's recruiters mostly search for among professionals. Project handling with AI Co-Labs enables you to gain real-world insights into industry problems and tackle them.",
+            ],
+          },
+          {
+            question: "Will working at AI Co-Lab help me as a working professional?",
+            answer: [
+              "Yes. Working on projects at AI Co-Lab will give you hands-on experience with cutting-edge GenAI and Agentic AI tools. You will gain firsthand experience with AI startups and earn relevant certifications to support significant career growth.",
             ],
           },
         ],
@@ -408,36 +456,89 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
     tagline: "What you walk away with.",
     groups: [
       {
+        label: "Placement Assistance",
         faqs: [
           {
-            question: "Is job placement after the course guaranteed?",
+            question:
+              "What is Learnbay's reliable placement assistance for working professionals?",
             answer: [
-              "Learnbay offers a 100% reliable job placement assistance program for eligible learners, helping them make a hassle-free career change. The services include –",
+              "Placement assistance is an after-learning service offered by Learnbay that prepares professionals to meet upcoming career challenges. At Learnbay, you'll get –",
             ],
             bullets: [
-              "Mock interview preparation course",
-              "Resume-building career services",
-              "1:1 doubt-clearing sessions availability",
-              "Endless job calls from MNCs",
+              "1:1 doubt-clearing assistance",
+              "1:1 mock interview sessions",
+              "Resume Buildup",
+              "Endless interview calls with feedback and support",
             ],
           },
           {
-            question: "What is included in Learnbay's placement support?",
+            question: "When can I access placement assistance?",
             answer: [
-              "Placement support includes help with resumes, interview preparation, and portfolio creation through guided live projects with Learnbay's industry partners. The placement team offers one-on-one mock interviews, unlimited job calls, and ongoing support during negotiations.",
+              "You can access placement assistance once you have completed the coursework and project tasks.",
             ],
           },
           {
-            question: "What do I earn after completion of the Learnbay course?",
+            question: "Who is eligible for the job assistance program at Learnbay?",
             answer: [
-              "After the course, learners will receive a Learnbay program completion certificate and full access to skill credentials in their desired industries through Learnbay's academic and industry guests.",
-              "(Note: Learners will need to wait for the current contract restrictions on partner-issued certificates (IBM, Microsoft, Woolf University Credentials, etc.) to be lifted before these become available. Until then, these will appear as illustrative/partner marks on the page.)",
+              "Learners with a minimum of 70% marks in coursework and projects are eligible to take part in our career support services.",
             ],
           },
           {
-            question: "What is the Advanced Data Science and GenAI Master Certification Program?",
+            question: "How many interview calls will I receive during the assistance period?",
             answer: [
-              "This is a 13-month, working-professional-friendly flagship program at Learnbay that incorporates the foundational elements of the Data Science domain with applied GenAI and Agentic AI. It includes live cohorts, domain-specific capstone projects, and career support, and is offered at ₹1,59,000 + GST.",
+              "You will get endless interview calls from our 350+ allied industry partners until you land a job.",
+            ],
+          },
+          {
+            question: "Which companies hire Learnbay learners?",
+            answer: [
+              "Our 350+ allied industry partners hire Learnbay learners with attractive perks. Some notable hires come from Amazon, IBM, TCS, Accenture, Capgemini, and KPMG.",
+            ],
+          },
+        ],
+      },
+      {
+        label: "Certifications",
+        faqs: [
+          {
+            question: "What is an industry-recognized certification?",
+            answer: [
+              "An industry-recognized certification validates your skills and empowers you to crack promising roles in your domain. Professionals with relevant certifications can demonstrate their domain expertise and prove their ability to tackle business challenges effectively. Additionally, such certifications enhance your chances of securing a job at top-tier companies.",
+            ],
+          },
+          {
+            question: "What certifications can I earn after completing my course?",
+            answer: ["Once you complete a course, you can earn –"],
+            bullets: [
+              "Course completion certificate",
+              "Project certification",
+              "AI startup certificate (In specific courses, not all)",
+              "GenAI certificate (In specific programs, not all)",
+            ],
+          },
+          {
+            question:
+              "Who are the major collaborators with the certifications provided by Learnbay?",
+            answer: [
+              "IBM, Microsoft, IITs, NASSCOM, and AI Startups are the major collaborators that provide industry-recognized certifications.",
+            ],
+          },
+          {
+            question: "Is the IBM Certification worth it?",
+            answer: [
+              "Yes. IBM certifications are crucial for professionals to lead a rewarding career in Data Science or Generative AI. These certifications are promising, given IBM's global position, which creates numerous opportunities.",
+            ],
+          },
+          {
+            question: "Are IIT-backed certifications applicable for definite career growth?",
+            answer: [
+              "Yes. Learning from the prestigious IITs can be expensive. However, we offer IIT-backed certifications that drive growth. Professionals learn directly from IIT experts and validate their skills via their certifications.",
+            ],
+          },
+          {
+            question: "What is the uniqueness of an AI startup certificate?",
+            answer: [
+              "We offer an AI startup certificate when you work directly with emerging AI startup projects. Such certifications validate your real-time work experience, enabling a seamless career transition in your domain.",
             ],
           },
         ],
@@ -447,39 +548,99 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "support-payment",
     title: "Support And Payment",
-    tagline: "Schedules, formats and fees.",
+    tagline: "Support, admissions, fees and payment options.",
     groups: [
       {
+        label: "Support",
         faqs: [
           {
+            question: "How can I contact Learnbay support?",
+            answer: [
+              // TODO(learnbay): the supplied copy carried a placeholder number
+              // ("+91 xxxxxx"); using the number already published in the footer.
+              "You can email us at contacts@learnbay.co or call us at +91 77956 87988. Our technical support team is available 7 days a week.",
+            ],
+          },
+          {
+            question: "What is the response time for technical support queries?",
+            answer: [
+              "Our 24/7 learner support system will reach out to you within 15–20 minutes of receiving your query ticket. Our experts are here to provide you with the most feasible solutions.",
+            ],
+          },
+          {
+            question: "How can I contact Learnbay for course-related questions?",
+            answer: [
+              "You can raise your queries through our Learnbay app, and our 24/7 learner support system will resolve your course-related questions within a few minutes.",
+            ],
+          },
+        ],
+      },
+      {
+        label: "Admissions",
+        faqs: [
+          {
+            question: "What is the admission procedure at Learnbay?",
+            answer: [
+              "We have a 3-step admission process that assesses your eligibility, helps you select the right course through career counselling, and completes your enrollment. In short, it is a continuous process that goes through an evaluation call, a screening call, and blocking your seat.",
+            ],
+          },
+          {
+            question: "Can I get a demo class before finalizing and blocking my seat?",
+            answer: [
+              "Yes. You can request a demo class for your preferred course to assess its relevance to today's work environment.",
+            ],
+          },
+        ],
+      },
+      {
+        label: "Fees & Payment",
+        faqs: [
+          {
+            question: "How much do data science courses cost?",
+            answer: [
+              "The data science course fees in India have a different cost structure. However, it costs between INR 75,000 and INR 3,25,000 plus 18% GST at Learnbay.",
+            ],
+          },
+          {
             question:
-              "What is the cost of Learnbay's courses? Do they offer flexible payment schemes?",
+              "Are there any special offers or discounts available when enrolling in a course?",
             answer: [
-              "The price varies by course; the flagship course, the Advanced Data Science and GenAI Master Certification Program, is fixed at ₹1,59,000 + GST. To get a detailed overview of the courses, contact the career counsellors.",
+              "We offer a 15%–20% discount to early birds on special occasions. Yet, a group discount is available for learners who join with one or more friends.",
+            ],
+            bullets: [
+              "Group of 2: 5% extra discount",
+              "Group of 3: 8% additional discount",
+              "Group of 4+: Max 10% discount",
             ],
           },
           {
-            question: "What is the training mode for Learnbay?",
+            question: "What payment options are available?",
             answer: [
-              "Committing to Learnbay means you have complete autonomy over your timetable. You may choose either 100% live online classes or a hybrid training program without needing to resign from your full-time employment.",
+              "We offer multiple payment options, including debit/credit cards, no-cost EMI plans, UPI payments, and interest-free loans.",
             ],
           },
           {
-            question: "Is Learnbay compatible with full-time employment?",
+            question: "What is the no-cost EMI option?",
             answer: [
-              "Yes. Learnbay's programs are specifically tailored for full-time working professionals. They include live weekend sessions, recorded content for further study, and flexible assignment deadlines, allowing students to continue their full-time jobs without interruption.",
+              "There are promising no-cost EMI options available at Learnbay to help learners afford a career transition. It means that you can pay course fees without incurring any additional interest.",
             ],
           },
           {
-            question: "Are Learnbay programs available in online and in-person formats?",
+            question: "What are the alternatives to no-cost EMI?",
             answer: [
-              "Learnbay programs are available in both online and hybrid formats. In-person offerings are available in Bengaluru, with additional presence in Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, and Kolkata. Most full-time professionals choose the online live-cohort format, which provides access to the same mentors and project support as the hybrid cohorts.",
+              "As an alternative to no-cost EMI, learners can opt for interest-free loans with minimal documentation.",
             ],
           },
           {
-            question: "In what timeframe does Learnbay complete the AI and Data Science courses?",
+            question: "What is the eligibility for a scholarship?",
             answer: [
-              "This will vary by track; however, courses may span 12–18 months for the globally accredited MSc pathway. Overall, advanced courses for working professionals are designed to be completed alongside a full-time job.",
+              "Anyone enrolling in a course can be eligible for a scholarship. Career counsellors will assess your skills, expertise, and industry experience to determine next steps. Hence, eligible learners will get a 25% scholarship.",
+            ],
+          },
+          {
+            question: "Is there any refund policy if I wish to withdraw from a course?",
+            answer: [
+              "Yes. Learners opting for any program at Learnbay are advised to review the Refund/Cancellation Policy before enrolling.",
             ],
           },
         ],
@@ -494,6 +655,3 @@ export const ALL_FAQS: (Faq & { category: string })[] = FAQ_CATEGORIES.flatMap((
     group.faqs.map((faq) => ({ ...faq, category: category.title })),
   ),
 );
-
-/** How many questions show before the visitor expands the list. */
-export const FAQ_PREVIEW_COUNT = 6;

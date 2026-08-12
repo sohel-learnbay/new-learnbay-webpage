@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 const STEPS = [
   {
@@ -71,6 +74,41 @@ const SUMMARY = [
 ];
 
 export default function PlacementSection() {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  /**
+   * Walks the six steps on a loop so the journey reads as a sequence without
+   * needing a pointer. Driven off an IntersectionObserver so it only runs while
+   * the row is on screen, and skipped entirely for reduced-motion.
+   */
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const stop = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !timer) {
+          timer = setInterval(() => setActive((i) => (i + 1) % STEPS.length), 1400);
+        } else if (!entry.isIntersecting) {
+          stop();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop();
+    };
+  }, []);
+
   return (
     <section className="section-y w-full bg-white">
       <div className="shell">
@@ -99,15 +137,20 @@ export default function PlacementSection() {
             }}
           />
 
-          <div className="fx-stagger relative grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
-            {STEPS.map((s) => (
+          <div
+            ref={railRef}
+            className="fx-stagger relative grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-6"
+          >
+            {STEPS.map((s, i) => (
               <div key={s.step} className="group flex min-w-0 flex-col items-center text-center">
                 <div
-                  className="relative flex size-[76px] shrink-0 items-center justify-center rounded-[26px] border-2 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 sm:size-[88px]"
+                  className={`relative flex size-[76px] shrink-0 items-center justify-center rounded-[26px] border-2 transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-105 sm:size-[88px] ${
+                    i === active ? "-translate-y-1.5 scale-105" : ""
+                  }`}
                   style={{
                     backgroundColor: s.tint,
                     borderColor: s.border,
-                    boxShadow: `0 0 34px ${s.glow}`,
+                    boxShadow: i === active ? `0 0 46px ${s.glow}` : `0 0 34px ${s.glow}`,
                   }}
                 >
                   <Image
@@ -115,7 +158,7 @@ export default function PlacementSection() {
                     alt=""
                     width={34}
                     height={34}
-                    className="size-[30px] sm:size-[34px]"
+                    className="size-[30px] object-contain sm:size-[34px]"
                   />
                 </div>
                 <p className="mt-6 font-mono text-[11px] uppercase leading-4 tracking-[0.25em] text-[#98a2b3] sm:text-xs">
