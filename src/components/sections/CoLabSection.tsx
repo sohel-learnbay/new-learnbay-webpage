@@ -79,11 +79,53 @@ export default function CoLabSection() {
   const [lines, setLines] = useState(0);
   const [running, setRunning] = useState(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const pipelineRef = useRef<HTMLDivElement>(null);
+  /** Cleared the moment someone picks a stage — their choice outranks the loop. */
+  const [autoPlay, setAutoPlay] = useState(true);
 
   useEffect(() => {
     const pending = timers.current;
     return () => pending.forEach(clearTimeout);
   }, []);
+
+  /**
+   * Walk the stages on their own, Prompt → Deploy, looping.
+   *
+   * Driven off an IntersectionObserver rather than mount so the sequence is
+   * actually on screen when it plays — this section sits well down the page,
+   * and a loop that ran on load would be over before anyone scrolled to it.
+   */
+  useEffect(() => {
+    const el = pipelineRef.current;
+    if (!el || !autoPlay) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const stop = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !timer) {
+          timer = setInterval(
+            () => setActiveStep((step) => (step + 1) % PIPELINE.length),
+            900,
+          );
+        } else if (!entry.isIntersecting) {
+          stop();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      stop();
+    };
+  }, [autoPlay]);
 
   const run = () => {
     timers.current.forEach(clearTimeout);
@@ -192,7 +234,7 @@ export default function CoLabSection() {
           </div>
 
           {/* Terminal */}
-          <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[rgba(255,255,255,0.06)] bg-[#0d1117] p-px shadow-[0_40px_100px_rgba(15,23,42,0.25)]">
+          <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[rgba(255,255,255,0.06)] bg-[#0d1117] p-px shadow-[0_44px_110px_rgba(15,23,42,0.38)]">
             <div className="flex items-center gap-2 border-b border-[rgba(255,255,255,0.05)] bg-[#161b22] px-4 py-3.5 sm:px-5">
               <span className="size-2.5 shrink-0 rounded-full bg-[#ff5f57]" />
               <span className="size-2.5 shrink-0 rounded-full bg-[#febc2e]" />
@@ -216,6 +258,7 @@ export default function CoLabSection() {
 
               {/* Pipeline */}
               <div
+                ref={pipelineRef}
                 className="mt-5 flex items-center gap-1.5"
                 role="tablist"
                 aria-label="Co-Lab pipeline stages"
@@ -231,7 +274,10 @@ export default function CoLabSection() {
                         type="button"
                         role="tab"
                         aria-selected={active}
-                        onClick={() => setActiveStep(i)}
+                        onClick={() => {
+                          setAutoPlay(false);
+                          setActiveStep(i);
+                        }}
                         className="flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1.5 rounded-xl px-2 py-2.5 transition-all duration-300 hover:-translate-y-0.5 sm:px-3"
                         style={{
                           border: `1px solid ${active ? step.accent : step.border}`,

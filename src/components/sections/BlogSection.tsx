@@ -32,7 +32,7 @@ export default function BlogSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-stretch">
           {/* Featured post */}
           <a
             href="#"
@@ -62,7 +62,7 @@ export default function BlogSection() {
           </a>
 
           {/* Side posts */}
-          <div className="flex flex-col gap-6 sm:flex-row lg:flex-col lg:gap-10">
+          <div className="flex flex-col gap-6 sm:flex-row lg:h-full lg:flex-col lg:gap-6">
             {SIDE_POSTS.map((post) => (
               <a
                 href="#"

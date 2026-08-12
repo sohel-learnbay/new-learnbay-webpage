@@ -2,27 +2,52 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { FAQS, FAQ_PREVIEW_COUNT } from "@/data/faqs";
+import { ALL_FAQS, FAQ_CATEGORIES, type Faq } from "@/data/faqs";
 import { KeyboardArrowDown, KeyboardArrowRight } from "@/components/icons/Chevron";
 
-const HELPFUL_LINKS = [
-  "Program Brochures",
-  "Curriculum Download",
-  "Free Counselling",
-  "Student Reviews",
-];
+/**
+ * Rows are flattened so a sub-heading and its questions share one list, which
+ * lets the preview cut fall anywhere without stranding a heading above nothing.
+ */
+type Row =
+  | { kind: "heading"; label: string; key: string }
+  | { kind: "faq"; faq: Faq; key: string };
+
+function AnswerBody({ faq }: { faq: Faq }) {
+  return (
+    <div className="flex flex-col gap-2.5 pb-6">
+      {faq.answer.map((paragraph) => (
+        <p key={paragraph} className="text-[15px] leading-[25.5px] text-[#64748b]">
+          {paragraph}
+        </p>
+      ))}
+      {faq.bullets && (
+        <ul className="flex list-disc flex-col gap-0.5 pl-5">
+          {faq.bullets.map((bullet) => (
+            <li key={bullet} className="text-[15px] leading-[25.5px] text-[#64748b]">
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 export default function FaqSection() {
   const [query, setQuery] = useState("");
-  const [openIndex, setOpenIndex] = useState<number | null>(5);
-  const [expanded, setExpanded] = useState(false);
+  const [categoryId, setCategoryId] = useState(FAQ_CATEGORIES[0].id);
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   const searching = query.trim().length > 0;
+  const category =
+    FAQ_CATEGORIES.find((c) => c.id === categoryId) ?? FAQ_CATEGORIES[0];
 
+  /** Search spans every category — a visitor shouldn't have to guess the tab. */
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return FAQS;
-    return FAQS.filter((faq) =>
+    if (!q) return [];
+    return ALL_FAQS.filter((faq) =>
       [faq.question, ...faq.answer, ...(faq.bullets ?? [])]
         .join(" ")
         .toLowerCase()
@@ -30,8 +55,38 @@ export default function FaqSection() {
     );
   }, [query]);
 
-  const visible = searching || expanded ? matches : matches.slice(0, FAQ_PREVIEW_COUNT);
-  const hiddenCount = matches.length - visible.length;
+  const rows: Row[] = useMemo(() => {
+    if (searching) {
+      return matches.map((faq, i) => ({
+        kind: "faq" as const,
+        faq,
+        key: `s-${i}-${faq.question}`,
+      }));
+    }
+    return category.groups.flatMap((group, gi) => {
+      const heading: Row[] = group.label
+        ? [{ kind: "heading", label: group.label, key: `h-${gi}` }]
+        : [];
+      return [
+        ...heading,
+        ...group.faqs.map((faq, i) => ({
+          kind: "faq" as const,
+          faq,
+          key: `${category.id}-${gi}-${i}`,
+        })),
+      ];
+    });
+  }, [searching, matches, category]);
+
+  // Every question in the chosen category is shown. Choosing a category IS the
+  // filter, so a second "view more" step would hide the content twice over.
+  const visible = rows;
+
+  const selectCategory = (id: string) => {
+    setCategoryId(id);
+    setOpenKey(null);
+    setQuery("");
+  };
 
   return (
     <section className="section-y w-full bg-white">
@@ -61,7 +116,10 @@ export default function FaqSection() {
               <input
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setOpenKey(null);
+                }}
                 placeholder="Search FAQ…"
                 aria-label="Search frequently asked questions"
                 className="min-w-0 flex-1 bg-transparent text-sm text-[#0f172a] outline-none placeholder:text-[rgba(15,23,42,0.5)]"
@@ -80,34 +138,49 @@ export default function FaqSection() {
 
             {searching && (
               <p className="mt-3 font-mono text-[11px] leading-4 text-[#64748b]">
-                {matches.length} {matches.length === 1 ? "result" : "results"}
+                {matches.length} {matches.length === 1 ? "result" : "results"} across all topics
               </p>
             )}
 
             <div className="mt-8 w-full">
+              {/* The frame's label is the active category's tagline — "All you
+                  need to know." is simply Courses & Curriculum's. */}
               <p className="font-mono text-[11px] uppercase leading-4 tracking-[0.08em] text-[#64748b]">
-                Helpful Links
+                {category.tagline}
               </p>
               <div className="mt-4">
-                {HELPFUL_LINKS.map((link) => (
-                  <a
-                    key={link}
-                    href="#"
-                    className="group flex items-center gap-2 border-b border-[#e8edf5] py-3"
-                  >
-                    <KeyboardArrowRight className="size-4 shrink-0 text-[#2563eb] transition-transform duration-300 group-hover:translate-x-1" />
-                    <span className="text-sm font-semibold leading-5 text-[#1e293b] transition-colors duration-300 group-hover:text-[#2563eb]">
-                      {link}
-                    </span>
-                  </a>
-                ))}
+                {FAQ_CATEGORIES.map((item) => {
+                  const active = !searching && item.id === category.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => selectCategory(item.id)}
+                      aria-current={active}
+                      className="group flex w-full cursor-pointer items-center gap-2 border-b border-[#e8edf5] py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]"
+                    >
+                      <KeyboardArrowRight
+                        className={`size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${
+                          active ? "translate-x-1 text-[#2563eb]" : "text-[#2563eb]"
+                        }`}
+                      />
+                      <span
+                        className={`text-sm font-semibold leading-5 transition-colors duration-300 ${
+                          active ? "text-[#2563eb]" : "text-[#1e293b] group-hover:text-[#2563eb]"
+                        }`}
+                      >
+                        {item.title}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          {/* Accordion */}
+          {/* Answers */}
           <div className="flex min-w-0 flex-col items-stretch">
-            {visible.length === 0 && (
+            {searching && matches.length === 0 && (
               <p className="py-6 text-[15px] leading-6 text-[#64748b]">
                 No questions match “{query.trim()}”. Try a different keyword, or{" "}
                 <button
@@ -121,31 +194,40 @@ export default function FaqSection() {
               </p>
             )}
 
-            {visible.map((faq) => {
-              const index = FAQS.indexOf(faq);
-              const open = openIndex === index;
-              return (
-                <div key={faq.question} className="border-b border-[#e8edf5]">
+            {visible.map((row) =>
+              row.kind === "heading" ? (
+                <p
+                  key={row.key}
+                  className="mt-7 pb-1 font-mono text-[11px] uppercase leading-4 tracking-[0.12em] text-[#94a3b8] first:mt-0"
+                >
+                  {row.label}
+                </p>
+              ) : (
+                <div key={row.key} className="border-b border-[#e8edf5]">
                   <button
                     type="button"
-                    aria-expanded={open}
-                    onClick={() => setOpenIndex(open ? null : index)}
+                    aria-expanded={openKey === row.key}
+                    onClick={() => setOpenKey(openKey === row.key ? null : row.key)}
                     className="group flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left sm:py-6"
                   >
                     <span className="font-display text-[clamp(0.9375rem,0.85rem+0.4vw,1.125rem)] font-bold leading-[1.3] text-[#0f172a] transition-colors duration-200 group-hover:text-[#2563eb]">
-                      {faq.question}
+                      {row.faq.question}
                     </span>
                     {/* Rotating the down glyph 180° gives the exact up glyph —
                         the two Material arrows are vertical mirrors — so the
                         swap stays animated instead of cutting between files. */}
                     <span
                       className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-250 ${
-                        open ? "bg-[#2563eb]" : "bg-[#f1f5f9] group-hover:bg-[#e8effc]"
+                        openKey === row.key
+                          ? "bg-[#2563eb]"
+                          : "bg-[#f1f5f9] group-hover:bg-[#e8effc]"
                       }`}
                     >
                       <KeyboardArrowDown
                         className={`size-5 transition-transform duration-300 ${
-                          open ? "rotate-180 text-white" : "text-[#475467] group-hover:text-[#2563eb]"
+                          openKey === row.key
+                            ? "rotate-180 text-white"
+                            : "text-[#475467] group-hover:text-[#2563eb]"
                         }`}
                       />
                     </span>
@@ -154,45 +236,18 @@ export default function FaqSection() {
                   <div
                     className="grid transition-[grid-template-rows,opacity] duration-350 ease-out"
                     style={{
-                      gridTemplateRows: open ? "1fr" : "0fr",
-                      opacity: open ? 1 : 0,
+                      gridTemplateRows: openKey === row.key ? "1fr" : "0fr",
+                      opacity: openKey === row.key ? 1 : 0,
                     }}
                   >
                     <div className="overflow-hidden">
-                      <div className="flex flex-col gap-2.5 pb-6">
-                        {faq.answer.map((paragraph) => (
-                          <p key={paragraph} className="text-[15px] leading-[25.5px] text-[#64748b]">
-                            {paragraph}
-                          </p>
-                        ))}
-                        {faq.bullets && (
-                          <ul className="flex list-disc flex-col gap-0.5 pl-5">
-                            {faq.bullets.map((bullet) => (
-                              <li
-                                key={bullet}
-                                className="text-[15px] leading-[25.5px] text-[#64748b]"
-                              >
-                                {bullet}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
+                      <AnswerBody faq={row.faq} />
                     </div>
                   </div>
                 </div>
-              );
-            })}
-
-            {!searching && (hiddenCount > 0 || expanded) && (
-              <button
-                type="button"
-                onClick={() => setExpanded((value) => !value)}
-                className="mt-4 cursor-pointer self-end text-[15px] font-semibold leading-6 text-[#2563eb] underline-offset-4 hover:underline"
-              >
-                {expanded ? "View less−" : `View more+ (${hiddenCount})`}
-              </button>
+              ),
             )}
+
           </div>
         </div>
       </div>

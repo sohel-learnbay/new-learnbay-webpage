@@ -23,7 +23,7 @@ const PROGRAMS: Program[] = [
       "Build GenAI apps, RAG pipelines and multi-agent systems - the deepest, most in-demand AI track",
     faculty: "· IIT Patna + IBM Faculty",
     tags: ["RAG", "LLMOps", "Agents"],
-    cta: "View program",
+    cta: "View Programs",
     href: "/genai-agentic-ai",
     accent: "#2563eb",
     accentBg: "rgba(37, 99, 235, 0.08)",
@@ -34,7 +34,7 @@ const PROGRAMS: Program[] = [
       "Kubernetes, CI/CD and AIOps Ship and run AI-ready infrastructure that scales.",
     faculty: "· Executive Faculty",
     tags: ["K8s", "CI/CD", "AIOps"],
-    cta: "Enter Track",
+    cta: "View Programs",
     href: "/cloud-devops",
     accent: "#10b981",
     accentBg: "rgba(16, 185, 129, 0.08)",
@@ -45,7 +45,7 @@ const PROGRAMS: Program[] = [
       "System Design and AI engineering for developers who ship production software.",
     faculty: "· Executive Faculty",
     tags: ["DSA", "AI SDE", "Platform Eng"],
-    cta: "Enter Track",
+    cta: "View Programs",
     href: "/sde-track",
     accent: "#10b981",
     accentBg: "rgba(16, 185, 129, 0.08)",
@@ -74,7 +74,7 @@ function ProgramCard({
       className={`program-card group relative z-10 flex min-w-0 flex-col items-start overflow-hidden rounded-[28px] border bg-white hover:z-30 focus-visible:z-30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb] ${
         expanded
           ? "border-[#dbe4f2] p-6 shadow-[0_28px_60px_-12px_rgba(2,6,23,0.55)] sm:p-8 md:col-span-2 lg:col-span-1 lg:p-10"
-          : "border-[#e8edf5] p-6 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:p-7"
+          : "border-[#e8edf5] p-6 shadow-[0_4px_16px_rgba(15,23,42,0.10)] sm:p-7"
       }`}
     >
       <div
@@ -131,27 +131,27 @@ export default function ProgramsSection() {
   return (
     <section className="section-y w-full bg-[#0f172a]">
       <div className="shell">
-        <div className="reveal mx-auto max-w-[640px] text-center">
+        <div className="reveal mx-auto max-w-[900px] text-center">
           <p className="font-mono text-eyebrow font-bold uppercase tracking-[0.15em] text-[#7fd8ff]">
             Our Programs
           </p>
-          <h2 className="mt-5 font-display text-section font-extrabold tracking-[-0.04em] text-white">
+          <h2 className="mt-6 font-display text-section font-extrabold tracking-[-0.04em] text-white">
             Choose{" "}
             <span
               className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "linear-gradient(to right, #f97316 60%, #a57bff 100%)" }}
+              style={{ backgroundImage: "linear-gradient(to right, #f97316 76%, #a57bff 100%)" }}
             >
               Your Path
             </span>
           </h2>
           <p className="mt-5 text-lead text-white/55">
-            Hover over any track to bring it to the front and view details immediately without
-            needing to sign up.
+            Hover over any track to bring it forward and access details instantly without signing
+            up.
           </p>
         </div>
 
         <div
-          className="program-grid fx-stagger mt-12 lg:mt-14"
+          className="program-grid fx-stagger mt-12 lg:mt-[53px]"
           style={{ "--program-cols": TRACKS[active] } as React.CSSProperties}
           onMouseLeave={() => setActive(0)}
         >

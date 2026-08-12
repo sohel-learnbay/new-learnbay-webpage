@@ -1,6 +1,6 @@
 export default function AiReadyStrip() {
   return (
-    <section className="w-full bg-white pb-12 lg:pb-16">
+    <section className="w-full bg-white py-10 lg:py-[60px]">
       <div className="shell">
         <div
           className="reveal flex flex-col gap-6 overflow-hidden rounded-[18px] px-6 py-7 sm:px-9 md:flex-row md:items-center md:justify-between md:py-6"

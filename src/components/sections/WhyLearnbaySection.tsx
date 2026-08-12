@@ -20,7 +20,7 @@ function FeatureCard({
 }) {
   return (
     <div
-      className={`lift flex min-w-0 flex-col items-start rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] hover:drop-shadow-[0_18px_30px_rgba(15,23,42,0.12)] sm:p-[24.8px] ${
+      className={`lift flex min-w-0 flex-col items-start rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] p-5 drop-shadow-[0_6px_14px_rgba(15,23,42,0.12)] hover:drop-shadow-[0_22px_40px_rgba(15,23,42,0.22)] sm:p-[24.8px] ${
         dark ? "bg-[#0047e0]" : "bg-white"
       } ${hoverBlue ? "b-hoverblue" : ""} ${span ? "md:col-span-2" : ""}`}
     >
@@ -139,17 +139,21 @@ export default function WhyLearnbaySection() {
     <section className="section-y w-full bg-[#f8fafc]">
       <div className="shell">
         {/* Heading */}
-        <div className="reveal mx-auto max-w-[760px] text-center">
+        <div className="reveal mx-auto max-w-[1000px] text-center">
           <p className="text-eyebrow font-semibold uppercase tracking-[0.12em] text-[#9ca3af]">
             Why Learnbay
           </p>
-          <h2 className="mt-4 font-display text-section font-extrabold tracking-[-0.04em] text-[#0f172a]">
-            Everything You Need to Build, Deploy, and Lead with an AI-first approach.
+          {/* Two lines from lg up, breaking after "Build," as drawn; below that
+              the measure is too narrow to hold the second line, so it wraps
+              naturally instead of leaving an orphan. */}
+          <h2 className="mt-4 font-display text-[clamp(1.75rem,1.1rem+2.4vw,2.75rem)] font-extrabold leading-[1.15] tracking-[-0.04em] text-[#0f172a]">
+            Everything You Need to Build,
+            <br className="hidden lg:block" /> Deploy, and Lead with an AI-first approach.
           </h2>
         </div>
 
-        {/* Bento grid */}
-        <div className="fx-stagger mt-12 grid gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+        {/* Bento grid — the frame insets this to 1090px inside the 1200 header band */}
+        <div className="fx-stagger mx-auto mt-8 grid max-w-[1090px] gap-3.5 md:grid-cols-2 lg:mt-8 lg:grid-cols-3">
           {/* AI Labs Access */}
           <FeatureCard
             span
@@ -315,7 +319,7 @@ export default function WhyLearnbaySection() {
 
           {/* Real World Projects */}
           <FeatureCard
-            dark
+            hoverBlue
             icon="/figma/bento-icon-projects.svg"
             title="Real World Projects"
             description="Collaborate on real business issues with our partner companies. Your completed projects will attract the attention of potential employers."
@@ -327,7 +331,7 @@ export default function WhyLearnbaySection() {
               ].map((project) => (
                 <div
                   key={project.name}
-                  className="flex items-center justify-between gap-2 rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-3 py-2.5"
+                  className="b-panel flex items-center justify-between gap-2 rounded-[10px] border-[0.5px] border-[rgba(15,23,42,0.04)] bg-[#fafafa] px-3 py-2.5"
                 >
                   <span className="text-xs font-semibold leading-[18px] tracking-[-0.12px] text-[#374151]">
                     {project.name}
@@ -458,7 +462,7 @@ export default function WhyLearnbaySection() {
           </FeatureCard>
 
           {/* Global reach */}
-          <div className="lift flex min-w-0 flex-col rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] bg-white p-5 drop-shadow-[0_4px_6px_rgba(15,23,42,0.05)] sm:p-[24.8px]">
+          <div className="lift flex min-w-0 flex-col rounded-[20px] border-[0.5px] border-[rgba(15,23,42,0.06)] bg-white p-5 drop-shadow-[0_6px_14px_rgba(15,23,42,0.12)] sm:p-[24.8px]">
             <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.1em] text-[#9ca3af]">
               Global reach
             </p>
